@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same Table</title>
+<meta name="claude:search" content="A history seating puzzle for the phone, called Same Table or 宴請親朋. You arrange the seating in a royal dining hall and place seven historical guests along one long table so that neighbours share a lifetime, a region or a field. Two hundred people take turns at the table in random meals that never repeat a guest until everyone has been, and guests can be dragged from chair to chair. Lively Baroque-style music plays in the background and can be switched off. A guest map shows the regions and centuries of the people met so far. Everything looks made of layered cut paper, with stamp portraits, red drapes and arched windows; guests eat and chat when the order is right. Gold coins buy decorations and guests leave keepsakes. In English and Traditional Chinese.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Cormorant+Garamond:wght@700&family=Noto+Sans+HK:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/lisu.css">
+<style>
+:root{color-scheme:light;--tan:#d9a466;--paper:#f6ecd8;--paper2:#ecdcbd;--ink:#33231d;--soft:#6d5444;--red:#b92f2a;--teal:#1f6468;--gold:#e6a92f;
+--tex:url(assets/paper.webp);--lift:0 0 0 .5px #ffffff80 inset,1px 1px 1px #2a140855,2px 4px 6px #2a14084d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--tan) var(--tex);background-blend-mode:multiply;color:var(--ink);font:17.500px/1.28 "EB Garamond","LiSu Table",Georgia,serif}
+:root{--cler:"Cormorant Garamond","LiSu Table","Noto Sans HK",serif}
+/* Chinese: clerical script for titles, names and buttons; a plain font for reading. */
+:lang(zh) body{font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.5}
+:lang(zh) :is(.bt,.n,#bars span){font-family:"EB Garamond","LiSu Table","Noto Sans HK",serif}
+:lang(zh) .bt{font-size:17.500px}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,h3{font-family:"Cormorant Garamond","LiSu Table",Georgia,serif;font-weight:700;margin:0;line-height:1.1}
+:lang(zh) :is(h1,h2,h3){font-weight:400}
+b{font-weight:700}:lang(zh) :is(p,.say) b{font-weight:700}
+p{margin:0}
+[hidden]{display:none!important}
+.pp{background:var(--paper) var(--tex);background-blend-mode:multiply;box-shadow:var(--lift);border-radius:9px}
+.bt{background:var(--red) var(--tex);background-blend-mode:multiply;box-shadow:var(--lift);border-radius:9px;color:#fff;font-weight:600}
+:lang(zh) .bt{font-weight:400}
+.bt.alt{background-color:var(--teal)}
+.bt:active{transform:translate(1px,2px);box-shadow:0 1px 1px #2a140866}
+.bt:disabled{background-color:#c08f57;color:#4d3322;box-shadow:none;cursor:default;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{min-height:100%;max-width:1240px;margin:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:10px}
+@media(min-width:860px){#app{display:grid;grid-template:auto 1fr/minmax(0,1.6fr) minmax(0,1fr);column-gap:24px;padding:0 24px 24px;align-items:center}#app header{grid-column:1/-1;padding-inline:0}}
+/* A phone on its side: table and card next to each other. */
+@media(orientation:landscape) and (max-height:520px) and (max-width:1100px){#app{display:grid;grid-template:auto 1fr/minmax(0,1.150fr) minmax(0,1fr);column-gap:12px;padding:0 12px 8px;align-items:start;gap:4px 12px}#app header{grid-column:1/-1;padding:0}#app header button{height:40px}#app #scene{max-width:min(100%,calc((100vh - 58px)*1.250))}#app #panel{padding:0;gap:6px;height:calc(100vh - 58px)}#app #card{flex:1 1 0;height:auto;min-height:0;max-height:none;padding:8px 12px;font-size:16px}#app #card h2{font-size:25px}#app #card .st{width:64px;margin-right:9px}#app #card .st~p{font-size:15.500px;line-height:1.200}:lang(zh) #app #card .st~p{font-size:15px;line-height:1.380}#app #card .st~.role{font-size:14px}#app #tray{height:54px}#app #tray button{height:54px;width:45px}#app #tray>span{height:46px;width:38px}#app #story{margin:0;padding:12px 16px;gap:8px;font-size:16px}#app #story h2{font-size:30px}}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+header{display:flex;align-items:center;gap:0;padding:4px 8px 0 16px}
+header h1{font-size:31px;flex:1;white-space:nowrap}
+:lang(zh) header h1{font-size:29px}
+header button{min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;font-weight:700}
+header button:disabled{opacity:.35}
+#snd .off{display:none}#snd[aria-pressed=false] .off{display:inline}#snd[aria-pressed=false] svg{opacity:.6}
+@media(max-width:430px){header{padding-inline:12px 4px}header h1{font-size:27px}header button{padding:0 3px}}
+#purse img{width:27px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<header><h1 id="title">Same Table</h1>
+<button id="purse"><img src="assets/coin.webp" alt=""><span id="tips">0</span></button>
+<button id="snd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg></button>
+<button id="reset"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M5 11a8 8 0 1 1 0 5"/></svg></button>
+<button id="lang">中文</button></header>
+<style>
+#scene{position:relative;aspect-ratio:700/560;width:100%;max-width:min(100%,calc((100vh - 80px)*1.25));margin:0 auto;overflow:hidden;container-type:inline-size;background:#6f9c94;box-shadow:0 3px 8px #2a14085c}
+#scene>div,#scene>img{position:absolute;inset:0;width:100%;height:100%}
+.sp{display:block;background-repeat:no-repeat}
+#scene :is(img,.sp){position:absolute;display:block;user-select:none}
+.g{position:absolute;inset:0}
+#scene .n{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(17px,4.900cqw,34px);font-weight:700;line-height:1}
+#scene .n.lg{font-size:clamp(14px,3.900cqw,28px)}#scene .n.xs{font-size:clamp(12.500px,3.400cqw,24px)}
+:lang(zh) #scene .n{font-weight:400}
+#scene .n.l,#scene .n.r{transform:translateY(-50%)}
+#scene .n.y{font-size:clamp(12px,3.200cqw,21px);font-weight:400;color:var(--red)}
+#hit button{position:absolute}
+#hit .s{width:14.2857%;top:16%;height:72%}
+#hit .c{width:44px;height:54px;top:58%;transform:translateX(-50%);z-index:2}
+#hit .s .bt{position:absolute;left:50%;top:44%;width:36px;height:36px;margin-left:-18px;border-radius:50%;display:grid;place-items:center}
+.dr{touch-action:none;cursor:grab;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.dragging,.dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.away{opacity:.22}
+#scene>#spot{right:auto;bottom:auto;top:12%;width:14.2857%;height:76%;background:#ffe39a66;border:3px solid #ffd24a;border-radius:12px}
+#ghost{position:fixed;left:0;top:0;aspect-ratio:290/321;z-index:9;pointer-events:none;filter:drop-shadow(6px 12px 8px #2a140866)}
+.head,.talk,.sad,.shy,.mad{transform-origin:50% 72%;transform:scaleX(var(--f)) rotate(1.500deg)}
+.on .sp{filter:drop-shadow(0 0 3px #ffd24a) drop-shadow(0 0 2px #ffd24a)}
+.talk,.up,.bubble,.steam{opacity:0}
+.pop{animation:pop .3s steps(4)}
+@keyframes pop{from{transform:translateY(9%)}}
+.fresh .candle{animation:lit .36s steps(4)}
+@keyframes lit{from{transform:translateY(12%)}}
+.party .up{animation:on 2.800s step-end infinite}
+.party .down{animation:off 2.800s step-end infinite}
+.party .talk{animation:on .56s step-end infinite,nod 2s step-end infinite}
+.party .head{animation:off .56s step-end infinite,nod 2s step-end infinite}
+.party .bubble{animation:on 4.200s step-end infinite}
+.party .steam{animation:rise 1.800s steps(6) infinite}
+.party .f1 .sp{animation-delay:-1.400s,-.7s}.party .f2 .sp{animation-delay:-.7s,-1.200s}.party .f3 .sp{animation-delay:-2.100s,-1.700s}
+.party .b{animation-delay:-1.400s}.party .c{animation-delay:-2.800s}
+#floor .cat{transform-origin:50% 90%;animation:cat 3.200s step-end infinite}
+.fresh .sad{animation:sag .5s steps(4)}.fresh .shy,.fresh .mad{animation:shake .45s steps(6)}
+@keyframes sag{from{transform:scaleX(var(--f)) translateY(-3%)}}
+@keyframes shake{25%{transform:scaleX(var(--f)) translateX(-4%) rotate(-3deg)}75%{transform:scaleX(var(--f)) translateX(4%) rotate(4deg)}}
+@keyframes on{0%{opacity:0}50%{opacity:1}}
+@keyframes off{0%{opacity:1}50%{opacity:0}}
+@keyframes nod{0%{transform:scaleX(var(--f)) rotate(1.500deg)}35%{transform:scaleX(var(--f)) rotate(5deg)}70%{transform:scaleX(var(--f)) rotate(-2deg)}}
+@keyframes rise{from{opacity:.9;transform:none}to{opacity:0;transform:translateY(-35%)}}
+@keyframes cat{0%,100%{transform:none}70%{transform:rotate(-2.500deg)}80%{transform:none}}
+@media(prefers-reduced-motion:reduce){.party .bubble,.party .f1 .up,.party .f3 .up{opacity:1}.party .f1 .down,.party .f3 .down{opacity:0}}
+</style>
+<div id="scene"><img id="hall" src="assets/hall.webp" alt=""><div id="hang"></div><div id="folk"></div><img id="table" src="assets/table.webp" alt="" style="inset:auto;left:0;top:60.714%;height:auto"><div id="arms"></div><div id="things"></div><div id="floor"></div><div id="spot" hidden></div><div id="hit"></div></div>
+<style>
+#panel{display:flex;flex-direction:column;gap:8px;padding:0 12px;flex:1}
+#card{padding:9px 12px;height:150px;flex:1 0 150px;max-height:236px;overflow-y:auto}
+#card .st{float:left;width:74px;margin:-2px 10px 0 -5px}
+#card .st~p{font-size:16px;line-height:1.2}
+:lang(zh) #card .st~p{font-size:15.500px;line-height:1.4}
+#card.tight .st~p{font-size:15px;line-height:1.13}#card.tight{padding-block:6px}#card.tight .say{gap:4px;font-size:15.500px;line-height:1.16}:lang(zh) #card.tight .say{font-size:14.500px;line-height:1.36}#card.more{mask-image:linear-gradient(#000 calc(100% - 30px),#0003)}#card:focus{outline:none}#card h2{font-size:30px;line-height:1.02}
+#card .st~.role{color:var(--soft);font-size:14.500px;line-height:1.18;margin:1px 0 4px}
+#card .role+p{overflow:hidden}
+#card .say{display:grid;gap:7px}
+.bad{color:var(--red)}
+.yrs{font-weight:700;color:var(--red);white-space:nowrap}
+.got{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;padding:0 9px;border-radius:6px;justify-self:start}
+#tray{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;height:60px;flex:none;justify-items:center}
+#tray button,#tray>span{height:60px;width:50px;display:block;border-radius:4px}
+#tray>span{border:2px dashed #8a5c3099;width:42px;height:50px;margin-top:4px}
+#tray .sp{height:100%;width:100%;margin:0;border:0;background-color:transparent}
+#card h2+p{margin-top:4px}
+#tray .on{transform:translateY(-5px) rotate(-3deg);filter:drop-shadow(0 0 0 #fff) drop-shadow(0 5px 4px #2a140880)}
+#acts{display:flex;gap:7px;flex:none}
+#acts button{height:46px;flex:1;padding:0 4px}
+#acts .sm{flex:0 0 44px;display:grid;place-items:center}
+#b2{flex:1.25!important}
+#story{padding:20px;display:grid;gap:12px;margin:4px 12px 0}
+#story h2{font-size:42px}
+.go{height:50px;padding:0 22px;font-size:19px}
+#card.tight h2{font-size:24px}
+@media(max-width:359px){header h1{font-size:22px}#acts button{font-size:14.500px}#story{padding:14px;gap:8px}#story h2{font-size:32px}.bar .bt{padding-right:9px}.tab{padding:0 5px}#ic h3{font-size:28px}.who h2{font-size:24px;overflow-wrap:anywhere}}
+@media(max-height:660px) and (max-width:859px){#card .st{width:58px;margin-right:8px}#card h2{font-size:25px}#card .st~.role{font-size:13.500px;line-height:1.1;margin-bottom:2px}#card.tight h2{font-size:21px}#card.tight .st~p{font-size:14.500px;line-height:1.1}:lang(zh) #card.tight .st~p{font-size:14px;line-height:1.26}#story{padding:14px 16px;gap:8px}#story h2{font-size:34px}}
+@media(min-width:860px){#panel{padding:0;gap:14px}#card{flex:none;height:auto;min-height:250px;max-height:44vh;padding:20px;font-size:19px}#card .st{width:128px;margin-right:18px}#card h2{font-size:42px}#card .st~p{font-size:19px;line-height:1.35}:lang(zh) #card .st~p{font-size:17.500px;line-height:1.5}#card .st~.role{font-size:18px}#story{margin:0;padding:28px;font-size:20px}#tray{height:82px}#tray button{height:82px;width:68px}#tray>span{height:70px;width:58px}}
+</style>
+<section id="story" class="pp"><h2 id="sh"></h2><div id="sp" aria-hidden="true"></div><button id="sgo" class="go bt"></button></section>
+<section id="panel" hidden>
+<div id="card" class="pp" aria-live="polite" tabindex="-1"></div>
+<div id="tray"></div>
+<div id="acts"><button id="left" class="sm bt alt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button id="right" class="sm bt alt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button><button id="b1" class="bt alt"></button><button id="b2" class="bt"></button></div>
+</section>
+</div>
+<div id="ghost" hidden></div>
+<div id="demo" aria-hidden="true" hidden></div>
+<style>
+.sheet{position:fixed;inset:0;background:var(--paper) var(--tex);background-blend-mode:multiply;overflow-y:auto;z-index:5;padding:0 16px 36px;scroll-padding-top:74px}
+.sheet>div{max-width:860px;margin:auto;display:grid;gap:18px}
+.sheet h2{font-size:42px}.sheet h3{font-size:31px}
+.bar{position:sticky;top:0;z-index:2;display:flex;gap:7px;align-items:center;margin:0 -16px;padding:9px 16px;background:var(--paper) var(--tex);background-blend-mode:multiply;box-shadow:0 2px 5px #2a140838}
+.bar .bt{height:46px;padding:0 13px 0 9px;display:flex;align-items:center;gap:5px;white-space:nowrap}.bar .sp0{flex:1}.bar #nx{padding:0 20px}
+.tab{height:44px;padding:0 9px;font-weight:700;color:var(--soft);border-bottom:4px solid transparent;white-space:nowrap}.tab[aria-pressed=true]{color:var(--ink);border-color:var(--red)}:lang(zh) .tab{font:400 18px/1 "EB Garamond","LiSu Table","Noto Sans HK",serif}
+#motto{background-color:var(--teal);color:#fff;padding:18px 20px}
+#motto b{display:block;font:700 27px/1.25 "Cormorant Garamond","LiSu Table",serif;color:#fff}
+:lang(zh) #motto b{font-weight:400;font-size:32px}
+#axis{position:relative;height:22px;font-size:15px;color:var(--soft)}
+#axis span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
+#bars{display:grid;gap:6px;position:relative}
+#bars u{position:absolute;inset-block:0;width:1px;background:#d8c39c}
+#bars div{height:42px;position:relative}
+#bars i{position:absolute;top:23px;bottom:0;background-image:var(--tex);background-blend-mode:multiply;box-shadow:var(--lift);border-radius:4px}
+#bars span{position:absolute;top:0;height:22px;display:flex;align-items:center;gap:6px;font-size:18px;font-weight:700;white-space:nowrap;background:var(--paper);padding-right:4px}
+:lang(zh) #bars span{font-weight:400}
+#bars em{font-style:normal;font-weight:400;font-size:15px}
+#ws,#facts,#keeps,#shop,#meds{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#facts li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:baseline}
+#facts strong{font:700 26px/1 "Cormorant Garamond",serif;color:var(--red)}
+#facts small{display:block;color:var(--soft);font-size:15.500px}
+.top{display:flex;align-items:center;gap:8px}.top h2{flex:1}.top img{width:30px}.top b,.top span{font-size:22px;font-weight:700}
+#ws{gap:6px!important}#shop,#keeps,#meds{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:9px}
+#shop button,#keeps button,#meds button{width:100%;aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:9px}
+#shop .pp{background-color:#fff7e4}
+.no{border:2px dashed #c9b083}
+#shop button>img:not(.cn){position:absolute;inset:12%;width:76%;height:76%;object-fit:contain}#shop .no>:not(.cn){opacity:.42}
+.cn{position:absolute;right:3px;top:3px;width:22px}
+.gi{display:block;width:88%;aspect-ratio:1;background:url(assets/gifts.webp)}
+.fc{display:block;width:100%;aspect-ratio:104/125;background:url(assets/faces.webp)}
+#vr,#vg{display:grid;gap:18px}
+#map{position:relative;border-radius:9px;overflow:hidden;box-shadow:var(--lift);aspect-ratio:1000/417;cursor:pointer}#map img{width:100%;height:100%;display:block}
+#pins{position:absolute;inset:0}#pins i{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:var(--red);border:1.500px solid #fff;box-shadow:1px 2px 2px #2a140880}
+#ages{display:flex;gap:2px;height:132px;padding:0 14px 24px 12px;cursor:pointer}#ages i{flex:1;position:relative;display:flex;align-items:flex-end;border-bottom:2px solid #c9b083}#ages u{width:100%;background:#dcc8a0;display:flex;align-items:flex-end;border-radius:3px 3px 0 0;text-decoration:none}#ages b{width:100%;background:var(--red);border-radius:3px 3px 0 0}#ages small{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13.500px;font-style:normal;color:var(--soft)}
+.seg{display:flex;gap:4px}
+#folks{display:grid;gap:20px}#folks h3 small{font:400 15.500px/1 "EB Garamond",serif;color:var(--soft);margin-left:5px}#folks section>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px 4px;margin-top:9px}#folks button{display:grid;gap:2px;justify-items:center;align-content:start}#folks .fc{width:64px;filter:drop-shadow(1px 2px 2px #2a140866)}.fn{font-size:15px;line-height:1.15;text-align:center;overflow-wrap:anywhere}.fn.sm{font-size:12.500px;letter-spacing:-.01em}.hi h3{color:var(--red)}
+.hint{color:var(--soft);font-size:15.500px}
+.gi.lock{filter:brightness(0);opacity:.13}
+.sw{display:block;width:72%;aspect-ratio:1;border-radius:7px;background-repeat:no-repeat;box-shadow:var(--lift)}.sw.hall{background-size:330%;background-position:6% 30%}.sw.table{background-color:#caa06d;background-size:560%;background-position:40% 62%}
+#item{position:fixed;inset:0;z-index:8;background:#2a1408b3;display:grid;place-items:center;padding:16px;overflow-y:auto}
+#ic{width:min(100%,400px);padding:20px;display:grid;gap:10px;position:relative;text-align:center;justify-items:center}
+#ic h3{font-size:34px}#ix{position:absolute;right:4px;top:4px;width:46px;height:46px;display:grid;place-items:center}
+.big{width:150px;height:150px;display:grid;place-items:center}.big .gi{width:150px}.big>img{max-width:150px;max-height:140px}.big .sw{width:130px}
+#ic .go{width:100%}
+.who{width:100%;text-align:left;border-top:2px solid #d8c39c;padding-top:14px;margin-top:4px;display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:12px;align-content:center;align-items:start}
+.who .st{grid-row:1/4;width:92px}.who h2{font-size:31px;align-self:end}.who .role{color:var(--soft);font-size:15.500px;line-height:1.3}.who .yrs,.who .ch{display:block}
+.ch b{display:inline-block;margin:3px 5px 0 0;padding:1px 8px;border-radius:5px;background:var(--teal);color:#fff;font-weight:700;font-size:14px;line-height:1.35;white-space:nowrap}.ch b+b{background:#7a3560}
+#card .ch{display:inline-flex;gap:4px;vertical-align:1px}#card .ch b{margin:0;font-size:13px;line-height:1.25;padding:0 7px}#card.tight .st~p:not(.role){font-size:14.500px;line-height:1.1}:lang(zh) #card.tight .st~p:not(.role){line-height:1.3}#card.tight .ch b{line-height:1.15}#card.tight .st~.role{line-height:1.08;margin-bottom:2px}
+.md{position:relative;display:block;width:62%;aspect-ratio:100/126}.md img{width:100%;height:100%;display:block}.md .gi{position:absolute;left:24%;top:41%;width:52%}
+.md.lock{opacity:.5}.md.lock img{filter:grayscale(1) opacity(.45)}.md.lock .gi{filter:brightness(0);opacity:.4}
+#meds .pp{background-color:#fff7e4}.mds{display:flex;gap:6px}.mds{flex-wrap:wrap;align-items:center}.mds b{margin-right:4px}.mds .md{width:44px}.tight .mds .md{width:30px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.tri>div{display:grid;justify-items:center}.tri .md{width:78px;margin-bottom:5px}.tri b{font-size:22px;line-height:1.1}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details a{color:var(--teal);display:block;padding:7px 0;overflow-wrap:anywhere}
+
+/* Pictures in place of sentences */
+#sp{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#card{position:relative}#aa{position:absolute;right:5px;top:5px;width:38px;height:38px;border-radius:50%;font-weight:700;font-size:16px;color:var(--soft);display:grid;place-items:center;z-index:1}#aa .ki img{width:26px}
+#card>h2{padding-right:34px}#card .row1{padding-right:36px}
+.row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:32px}.row1 .md{width:34px}
+.got{display:inline-flex;align-items:center;gap:4px;font-size:19px}.got img{width:22px}
+.tries{display:inline-flex}.tries i{width:26px;height:26px;margin-right:-5px;position:relative}.tries img{width:100%;display:block;filter:drop-shadow(1px 2px 1px #2a140855)}
+.tries .gone{border:2px dashed #b9955f;border-radius:50%;margin:0 4px 0 7px}.tries .gone img{opacity:0}.tries .roll img{animation:roll .9s ease-in both}
+@keyframes roll{from{opacity:1;transform:none}to{opacity:0;transform:translate(70px,16px) rotate(400deg)}}
+@media(prefers-reduced-motion:reduce){.tries .gone img{opacity:0}}
+.ki{display:inline-grid;justify-items:center;line-height:1}.ki img{width:34px;display:block}.ki small{font-size:15px;font-weight:700;margin-top:3px}.ki.dim img{filter:grayscale(1);opacity:.28}
+.kinds{display:flex;align-items:center;justify-content:space-between;gap:6px;max-width:330px}.kinds .ki img{width:52px}.kinds .fc{width:50px}
+.tiles{clear:both;display:flex;gap:7px;padding-top:7px}
+.tile{flex:1;min-width:0;height:86px;border-radius:8px;background:#fff7e4;box-shadow:0 0 0 1px #d8c39c inset;padding:5px 6px;display:flex;align-items:center;justify-content:center;gap:4px;max-width:260px}
+.tile .ob{width:42px;flex:none}.tile .fc{width:36px;flex:none}.tile .crop{flex:0 1 74px;width:0}.kk .fc{width:32px}.tile .cr{width:46px}
+.q{display:grid;place-items:center;aspect-ratio:1;border:2px dashed #b9955f;border-radius:7px;font:700 27px/1 "Cormorant Garamond",serif;color:var(--soft)}
+.and{font-weight:700;color:var(--soft);font-size:17px}
+.crop{position:relative;display:block;width:74px;aspect-ratio:1.6;border-radius:6px;overflow:hidden;background-image:url(assets/map.webp);background-repeat:no-repeat;box-shadow:0 0 0 1px #2a140833}
+.crop i{position:absolute;width:11px;height:11px;margin:-5.500px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 1px 2px #2a140880}
+.cr{display:block;flex:none;width:46px;border-radius:50%;background:var(--paper2);box-shadow:0 0 0 3px #7a3560 inset;padding:4px}.cr .gi{width:100%}
+.life{width:100%;height:100%;display:grid;grid-template:1fr 1fr/auto minmax(0,1fr);column-gap:6px}.life>div:nth-child(-n+2){display:grid;place-items:center;overflow:hidden;width:30px}.life .ob{width:28px!important;font-size:18px}.life .fc{width:25px!important}
+.lb{grid-area:1/2/3/3;position:relative}.lb i{position:absolute;height:28%;border-radius:3px;background:var(--teal) var(--tex);background-blend-mode:multiply;box-shadow:1px 1px 2px #2a140866}.lb .l0{top:8%}.lb .l1{bottom:8%;background-color:#c8762c}
+.lb u{position:absolute;inset-block:0;background:#ffd24a73;border-radius:4px}.gap .lb u{background:none;border-top:2px dashed #b9955f;top:50%}
+.lb b{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:14px;line-height:1.05;white-space:nowrap;background:var(--paper);border-radius:4px;padding:0 5px}
+.evt{display:grid;gap:1px;text-align:center}.evt b{font:700 21px/1 "Cormorant Garamond","LiSu Table",serif;color:var(--red)}.evt span{font-size:13.500px;line-height:1.08}
+:lang(zh) .evt span{line-height:1.25;font-size:13px}
+.own{float:left;clear:left;display:none!important}
+#card .ch b{display:inline-flex;align-items:center;gap:4px;padding-left:3px;min-height:22px}.who .ch b{display:inline-flex;align-items:center;gap:5px;padding-left:4px}.ch .crop{width:29px;border-radius:3px;margin:2px 0}.ch .crop i{width:7px;height:7px;margin:-3.500px;border-width:1px}.ch .cr{width:21px;padding:1px;box-shadow:none}
+.duos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.duo{display:flex;align-items:center;justify-content:center;gap:2px;height:46px;border-radius:8px;background:#fff7e4;box-shadow:0 0 0 1px #d8c39c inset}.duo .fc{width:33px}.duo .ki img{width:26px}
+.pair{display:grid;grid-template-columns:1fr auto;gap:6px}.pair>*{border-radius:8px;box-shadow:0 0 0 1px #d8c39c inset;background:#fff7e4}.pair .yes{box-shadow:0 0 0 3px var(--gold) inset}
+.pt{grid-column:1/-1;height:76px;padding:5px 8px}.pm{position:relative;height:72px;padding:3px;overflow:hidden}.pm img{width:100%;height:100%;object-fit:fill;border-radius:6px;display:block}.pm i{position:absolute;width:13px;height:13px;margin:-6.500px;border-radius:50%;border:2px solid #fff;background:var(--teal);box-shadow:0 1px 2px #2a140880}.pm .l1{background:#c8762c}
+.pf{display:flex;align-items:center;gap:6px;padding:3px 9px}.pf .cr{width:44px}.pair .pe{grid-column:1/-1;background:none;box-shadow:none;font-size:15.500px;line-height:1.2}.pe b{color:var(--red)}
+.left7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:420px}.left7 span span{width:100%}.left7>span{animation:pop2 .4s steps(4) both}.left7>span:nth-child(n+3){animation-delay:.15s}.left7>span:nth-child(n+5){animation-delay:.3s}@keyframes pop2{from{opacity:0;transform:translateY(-30%)}}
+#tray button{position:relative}#tray button .gi{position:absolute;right:-5px;bottom:-5px;width:29px;filter:drop-shadow(0 0 1px #fff) drop-shadow(1px 1px 1px #2a140880)}
+.hop button{animation:hop .5s steps(6)}.hop button:nth-child(even){animation-delay:.08s}@keyframes hop{40%{transform:translateY(-10px)}}
+.pulse{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 5px #ffd24a}}
+#demo{position:fixed;z-index:4;width:0;height:0;pointer-events:none;animation:demo 3.200s ease-in-out infinite}#demo .sp{position:absolute;width:46px;left:-23px;top:-28px;opacity:.85}#demo img{position:absolute;width:50px;left:-20px;top:4px}
+@keyframes demo{0%,12%{transform:none;opacity:1}65%,85%{transform:translate(var(--dx),var(--dy));opacity:1}95%{transform:translate(var(--dx),var(--dy));opacity:0}96%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+.flyc{position:fixed;left:0;top:0;width:26px;z-index:9;pointer-events:none}
+#ws{gap:0!important;justify-items:start}#ws .lp{display:flex;align-items:center;gap:10px}#ws .fc{width:46px}#ws .lp b{font-size:19px}#ws .lk{margin-left:22px;border-left:4px solid var(--gold);padding:7px 0 7px 18px;display:flex;flex-wrap:wrap;gap:6px 14px;min-height:44px}#ws .lk span:not([class]){display:inline-flex;align-items:center;gap:6px}#ws .crop{width:50px}#ws .cr{width:32px;padding:2px;box-shadow:0 0 0 2px #7a3560 inset}#ws .ki img{width:30px}
+#facts .wf{display:flex;gap:3px;margin-top:4px}#facts .fc{width:34px}
+#bars s{position:absolute;top:33px;width:8px;height:8px;margin:-4px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.500px var(--ink);text-decoration:none}
+#pins .un{background:transparent;box-shadow:none;border:1.500px dashed #33231daa}
+#shop em{position:absolute;right:3px;bottom:2px;display:flex;align-items:center;gap:2px;font:700 15px/1 "EB Garamond",serif;color:var(--soft);opacity:.75}#shop em img{position:static!important;width:15px!important;height:auto!important;filter:grayscale(1);opacity:1!important}#shop em.can{color:var(--ink);opacity:1!important}#shop em.can img{filter:none}
+.mini{position:relative;width:100%;aspect-ratio:700/560;overflow:hidden;border-radius:8px;box-shadow:var(--lift);margin-top:32px}.mini img{position:absolute;display:block}.mini .new{animation:newin 1.100s steps(8) 2;filter:drop-shadow(0 0 4px #ffd24a) drop-shadow(0 0 4px #ffd24a)}@keyframes newin{50%{transform:scale(1.150)}}
+.prog{position:relative;width:100%;height:26px;border-radius:13px;background:var(--paper2);overflow:hidden;box-shadow:0 0 0 1px #c9b083 inset}.prog i{position:absolute;inset:0 auto 0 0;background:var(--gold) var(--tex);background-blend-mode:multiply}.prog b{position:relative;line-height:26px}
+.go img{width:25px;vertical-align:-5px;margin-right:6px}.pr{display:flex;align-items:center;gap:3px}.pr img{width:18px}
+@media(max-width:359px){.tile .crop{flex-basis:50px}.tile .and{display:none}.kinds .ki img{width:42px}.kinds .fc{width:40px}}
+@media(max-height:660px) and (max-width:859px){.tile{height:58px;padding:4px 5px}.tile .ob{width:36px}.tile .cr{width:38px}.tile .fc{width:30px}.tiles{padding-top:4px}.pt{height:56px}.pm{height:48px}.pf .cr{width:36px}.duo{height:40px}}
+#card.tight .tile{height:56px;padding:3px 5px}#card.tight .tiles{padding-top:3px}#card.tight .life .fc{width:20px!important}#card.tight .life .ob{width:24px!important}#card.xt .tile{height:46px}#card.xt .st{width:58px}#card.xt .tile .ob{width:32px}#card.xt .tile .fc{width:27px}#card.xt .tile .cr{width:34px}#card.xt .life .ob{width:21px!important}#card.xt .life .fc{width:17px!important}#card.xt .evt b{font-size:17px}#card.xt .evt span{font-size:12px;line-height:1}#card.xt h2{font-size:21px;line-height:1}#card.xt{padding-block:5px}#card.xt .role{line-height:1.02!important}#card.xt .tiles{padding-top:2px}#card.xt .duo{height:33px}#card.xt .duo .fc{width:25px}#card.xt .pe{font-size:13px!important}#card.xt .pt{height:46px}#card.xt .pm{height:38px}#card.tight .evt span{font-size:12.500px}#card.tight .pt{height:52px}#card.tight .pm{height:44px}#card.tight .pf .cr{width:34px}#card.tight .pair{gap:4px}#card.tight .pair .pe{font-size:14px;line-height:1.1}#card.tight .duo{height:38px}#card.tight .duos{gap:4px}#card.tight .row1{min-height:26px}#card.tight .kinds .ki img{width:42px}
+@media(min-width:860px){.tile{height:92px}.tile .ob,.tile .cr{width:58px}.tile .fc{width:48px}.pt{height:88px}.pm{height:96px}}
+
+/* Clues: who to sit next to, and why */
+#card .row1,#card>h2{padding-right:0}
+#card h4{clear:both;margin:0;padding-top:6px;font:700 15px/1.2 "EB Garamond","Noto Sans HK",sans-serif;color:var(--red)}
+.tiles{display:grid;gap:5px;margin:0;padding:4px 0 0;list-style:none}
+.tiles li{display:flex;align-items:center;gap:9px;padding:5px 8px;border-radius:8px;background:#fff7e4;box-shadow:0 0 0 1px #d8c39c inset}
+.tiles .ob{width:38px;flex:none}.tiles li>div{min-width:0}.tiles .cw{display:block;font-size:17px;line-height:1.15}.tiles .cw+span{display:flex;align-items:center;gap:6px;font-size:15.500px;line-height:1.15;margin-top:2px}.tiles .ki img{width:20px}.yr{color:var(--red)}
+:lang(zh) .tiles .cw{font-size:16px;line-height:1.3}:lang(zh) .tiles .cw+span{font-size:14.500px;line-height:1.3}
+.kinds{max-width:280px;justify-content:space-around;padding:6px 0}.pair .pw{grid-column:1/-1;background:none;box-shadow:none;font-size:16.500px;line-height:1.2}
+.duo{justify-content:space-between;padding:0 6px}.duo.yes{box-shadow:0 0 0 2px var(--gold) inset}.dw{display:flex;align-items:center;gap:4px;min-width:0}.dw b{font-size:14px;line-height:1.05}.duo .dw .ki img{width:22px}.dx{color:var(--red);font:700 20px/1 sans-serif}
+#card.tight h4{padding-top:2px;font-size:14px}#card.tight .tiles{gap:3px;padding-top:2px}#card.tight .tiles li{padding:3px 7px}#card.tight .tiles .ob{width:32px}#card.tight .cw{font-size:15.500px}#card.tight .cw+span{font-size:14px;margin-top:0}#card.tight .kinds .ki img{width:36px}#card.tight .kinds{padding:2px 0}#card.tight .pw{font-size:15px}
+#card.xt .tiles li{padding:2px 6px}#card.xt .tiles .ob{width:27px}#card.xt .cw{font-size:14.500px;line-height:1.05}#card.xt .cw+span{font-size:13px;line-height:1.05}#card.xt .tiles .ki img{width:15px}#card.xt .q{font-size:19px}#card.xt .st{width:48px}#card.xt .role{font-size:14px}#card.xt .ch b{font-size:12px;min-height:18px}#card.xt .ch .crop{width:22px}#card.xt .ch .cr{width:17px}#card.xt h4{padding-top:0}#card.xt .kinds .ki img{width:28px}#card.xt .pw{font-size:14px;line-height:1.05}
+@media(max-height:700px) and (max-width:859px) and (orientation:portrait){#scene{margin-top:-8%;clip-path:inset(8% 0 0 0)}}
+
+/* Place cards on the tablecloth */
+#scene .n{font:600 clamp(12.500px,3.250cqw,20px)/1.1 "EB Garamond","LiSu Table","Noto Sans HK",serif;color:#4a372c;background:#fffaf0;border-radius:3px;padding:.2em .55em .24em;box-shadow:0 0 0 1px #d9b566,0 2px 3px #2a140840}
+:lang(zh) #scene .n{font-size:clamp(12.500px,3.300cqw,20px);font-weight:400}#scene .n.xs{font-size:clamp(11px,2.850cqw,17px);padding-inline:.35em}
+#scene .n.glow{background:#ffe08a;box-shadow:0 0 0 2px var(--gold),0 0 12px #ffd24a}
+#tray .glow{border-radius:5px;box-shadow:0 0 0 3px var(--gold),0 0 14px #ffd24a;animation:hop .6s steps(6) 2}
+/* Quieter guest card */
+#card .rf{display:block;font-weight:700;color:var(--teal)}#card .after{clear:both;padding-top:8px}
+.tiles .cw{font-weight:600}.tiles .cw+span{display:block}
+.pair{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;gap:6px 18px;text-align:center}.pair>*{background:none;box-shadow:none}.pair>.sp{width:76px}.pair .ps .ki img{width:46px}.pair .dx{font-size:34px}.pair p{grid-column:1/-1;font-size:17px;line-height:1.25;margin:0}
+#card.tight .pair>.sp{width:56px}#card.tight .pair p{font-size:15.500px}#card.xt .pair>.sp{width:44px}
+</style>
+<section id="end" class="sheet" role="dialog" aria-labelledby="eh" hidden><div>
+<div class="bar"><button id="back" class="bt alt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span></span></button><span class="sp0"></span><button id="nx" class="bt"></button></div>
+<h2 id="eh"></h2>
+<div><div id="axis"></div><div id="bars"></div></div>
+<h3 id="wh"></h3><ul id="ws"></ul>
+<h3 id="et"></h3><ul id="facts"></ul>
+<div id="motto" class="pp"><b id="m1"></b><span id="m2"></span></div>
+<div class="row"><button id="gifts" class="go bt alt"></button><button id="gmap" class="go bt alt"></button></div>
+<details><summary id="es"></summary><p id="en"></p><p id="gt"></p><div id="src"></div><p id="ff"></p></details>
+</div></section>
+<section id="shelf" class="sheet" role="dialog" aria-labelledby="rh" hidden><div>
+<div class="bar"><button id="shut" class="bt alt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span></span></button><span class="sp0"></span><button id="tr" class="tab"></button><button id="tg" class="tab"></button></div>
+<div id="vr">
+<div class="top"><h2 id="rh"></h2><img src="assets/coin.webp" alt=""><b id="rg"></b></div>
+<ul id="shop"></ul>
+<div class="top"><h2 id="me"></h2><span id="mc"></span></div>
+<ul id="meds"></ul>
+<div class="top"><h2 id="rk"></h2><span id="rn"></span></div>
+<ul id="keeps"></ul>
+</div>
+<div id="vg" hidden>
+<div class="top"><h2 id="gh"></h2><span id="gn"></span></div>
+<div class="seg"><button id="gl" class="tab"></button><button id="gc" class="tab"></button></div>
+<div id="map"><img src="assets/map.webp" alt="" loading="lazy"><div id="pins"></div></div>
+<div id="ages"></div>
+<div id="folks"></div>
+
+</div>
+</div></section>
+<div id="item" role="dialog" aria-modal="true" aria-labelledby="ih" hidden><div id="ic" class="pp"></div></div>
+<script id="data">
+// 200 guests. b/d: birth and death year (negative = BC). ub/ud: years of doubt. c: which dates are approximate. f: she. k: part of the world, see LANDS.
+// en/zh: short name, full name, who they are, keepsake, keepsake note.
+const GUESTS={
+leo:{"b":1452,"d":1519,"k":"italy","en":["Leonardo","Leonardo da Vinci","Italian painter and inventor","Bridge drawing","The bridge was never built. Five centuries later, engineers at MIT studied whether it could stand."],"zh":["達文西","達文西","愛發明的意大利畫家","一張橋樑草圖","這道橋始終沒有建成。五百年後，麻省理工的工程師還在研究它站不站得穩。"]},
+sul:{"b":1494,"d":1566,"k":"anat","en":["Suleiman","Suleiman the Magnificent","Ottoman sultan who rebuilt Jerusalem's walls","Golden cup","He had walls built around Jerusalem's Old City. They are still standing."],"zh":["蘇萊曼","蘇萊曼大帝","重修耶路撒冷城牆的鄂圖曼蘇丹","一隻金杯","耶路撒冷舊城的城牆是他下令興建的，今天仍然看得到。"]},
+eli:{"b":1533,"d":1603,"k":"britain","f":1,"en":["Elizabeth I","Elizabeth I","Queen of England","Golden orb","She ruled for 44 years and never married."],"zh":["伊利沙伯一世","伊利沙伯一世","一生沒有結婚的英格蘭女王","一顆金球","她在位四十四年，一生沒有結婚。"]},
+gal:{"b":1564,"d":1642,"k":"italy","en":["Galileo","Galileo Galilei","Italian astronomer who found Jupiter's moons","Telescope","The four moons he saw are now called Io, Europa, Ganymede and Callisto."],"zh":["伽利略","伽利略","發現木星衛星的意大利天文學家","一支望遠鏡","他看見的四顆衛星，如今叫木衛一、木衛二、木衛三和木衛四。"]},
+rem:{"b":1606,"d":1669,"k":"weur","en":["Rembrandt","Rembrandt van Rijn","Dutch painter of The Night Watch","Palette","The Night Watch is not a night scene. Dirty old varnish made it look dark."],"zh":["林布蘭","林布蘭","畫《夜巡》的荷蘭畫家","一塊調色板","《夜巡》畫的其實不是晚上，只是舊光油髒了，畫面才變得那麼暗。"]},
+new:{"b":1643,"d":1727,"k":"britain","en":["Newton","Isaac Newton","English scientist who explained gravity","Apple","His first mirror telescope was only about six inches long."],"zh":["牛頓","牛頓","發現萬有引力的英格蘭科學家","一個蘋果","他造的第一部反射望遠鏡，只有約十五厘米長。"]},
+bac:{"b":1685,"d":1750,"k":"ceur","en":["J. S. Bach","Johann Sebastian Bach","German composer of the Brandenburg Concertos","Sheet of music","He came from a family of musicians and had twenty children."],"zh":["巴赫","巴赫","寫《布蘭登堡協奏曲》的德國作曲家","一頁樂譜","他一家幾代都是樂手，自己有二十個孩子。"]},
+sus:{"b":1037,"d":1101,"k":"easia","en":["Su Shi","Su Shi","Song poet of the Red Cliff","Writing brush","He also loved food. Dongpo pork is named after him."],"zh":["蘇軾","蘇軾","寫《赤壁賦》的北宋詩人","一支毛筆","他也很愛吃，東坡肉就是用他的名號命名。"]},
+hil:{"b":1098,"d":1179,"k":"ceur","c":"b","f":1,"en":["Hildegard","Hildegard of Bingen","German abbess who wrote music","Healing herbs","She wrote books about medicine and the healing power of plants."],"zh":["希德嘉","希德嘉","會作曲的德國修女院院長","一束草藥","她寫過關於醫藥的書，記下植物怎樣治病。"]},
+gen:{"b":1162,"d":1227,"k":"steppe","ub":2,"c":"b","en":["Genghis Khan","Genghis Khan","founder of the Mongol Empire","Bow and arrow","Nobody has ever found his tomb."],"zh":["成吉思汗","成吉思汗","建立蒙古帝國的人","一副弓箭","他的陵墓在哪裏，至今沒有人找到。"]},
+kub:{"b":1215,"d":1294,"k":"steppe","en":["Kublai Khan","Kublai Khan","Mongol emperor who ruled all China","Paper money","His people paid with paper money, which amazed visitors from Europe."],"zh":["忽必烈","忽必烈","統治全中國的蒙古皇帝","一張紙鈔","當時的人用紙鈔買東西，歐洲來的客人看得目瞪口呆。"]},
+mar:{"b":1254,"d":1324,"k":"italy","en":["Marco Polo","Marco Polo","traveller from Venice","Travel book","He told his stories to a writer he met in prison."],"zh":["馬可孛羅","馬可孛羅","從威尼斯出發的旅行家","一本遊記","他坐牢時認識了一位作家，把見聞講給他聽，才有了這本書。"]},
+ibn:{"b":1304,"d":1368,"k":"nafrica","ud":1,"c":"d","en":["Ibn Battuta","Ibn Battuta","traveller from Morocco","Worn-out sandal","He covered about 120,000 kilometres, much further than Marco Polo."],"zh":["伊本巴圖塔","伊本巴圖塔","從摩洛哥出發的旅行家","一隻舊涼鞋","他走了大約十二萬公里，比馬可孛羅遠得多。"]},
+zhu:{"b":1328,"d":1398,"k":"easia","en":["Hongwu","The Hongwu Emperor","first emperor of the Ming dynasty","Begging bowl","As an orphan he lived as a monk and begged for his food."],"zh":["朱元璋","朱元璋","明朝開國皇帝","一個飯缽","他少年時父母雙亡，做過和尚，靠化緣過活。"]},
+sha:{"b":1564,"d":1616,"k":"britain","en":["Shakespeare","William Shakespeare","English playwright of Hamlet","Quill pen","The great Chinese playwright Tang Xianzu died in the same year as him, 1616."],"zh":["莎士比亞","莎士比亞","寫《哈姆雷特》的英國劇作家","一支羽毛筆","寫《牡丹亭》的湯顯祖，跟他同一年去世。"]},
+nzi:{"b":1583,"d":1663,"k":"safrica","ub":2,"c":"b","f":1,"en":["Nzinga","Queen Nzinga","warrior queen from what is now Angola","Rolled mat","The story goes that a Portuguese governor offered her a mat, not a chair. So an attendant knelt down and she sat on his back."],"zh":["恩津加","恩津加女王","驍勇善戰的安哥拉女王","一張蓆子","相傳她出使談判時，葡萄牙總督只給她一張蓆子，沒有椅子。隨從便跪下來，讓她坐在背上談。"]},
+kan:{"b":1654,"d":1722,"k":"easia","en":["Kangxi","The Kangxi Emperor","Qing emperor who ruled for 61 years","Globe","He loved maths and astronomy, and had European teachers at court."],"zh":["康熙","康熙皇帝","在位六十一年的清朝皇帝","一個地球儀","他喜歡數學和天文，請過歐洲人在宮中授課。"]},
+vol:{"b":1694,"d":1778,"k":"weur","en":["Voltaire","Voltaire","French writer known for his sharp wit","Coffee cup","Some say he drank as many as 40 cups of coffee a day."],"zh":["伏爾泰","伏爾泰","說話尖銳的法國作家","一杯咖啡","聽說他一天可以喝四十杯咖啡。"]},
+moz:{"b":1756,"d":1791,"k":"ceur","en":["Mozart","Wolfgang Amadeus Mozart","composer from Salzburg","Piano keys","He was already composing at the age of five."],"zh":["莫扎特","莫扎特","在薩爾斯堡出生的作曲家","一排琴鍵","他五歲就開始作曲。"]},
+aus:{"b":1775,"d":1817,"k":"britain","f":1,"en":["Jane Austen","Jane Austen","English author of Pride and Prejudice","A novel","Her first novel did not give her name. It only said \"By a Lady\"."],"zh":["珍奧斯汀","珍奧斯汀","寫《傲慢與偏見》的英國作家","一本小說","她第一本小說沒有署名，只寫着「一位女士著」。"]},
+dar:{"b":1809,"d":1882,"k":"britain","en":["Darwin","Charles Darwin","English naturalist who explained evolution","A finch","He sailed around the world on the Beagle for nearly five years."],"zh":["達爾文","達爾文","提出進化論的英國自然學家","一隻雀鳥","他坐小獵犬號環遊世界，走了差不多五年。"]},
+pet:{"b":1672,"d":1725,"k":"eeur","en":["Peter","Peter the Great","tsar who built St Petersburg","Toy ship","He went to a Dutch shipyard and worked as a carpenter to learn how ships were built."],"zh":["彼得大帝","彼得大帝","興建聖彼得堡的沙皇","一艘小船","他去過荷蘭的船廠當木匠，為的是學造船。"]},
+fra:{"b":1706,"d":1790,"k":"namerica","en":["Franklin","Benjamin Franklin","American printer and inventor","A kite","He planned a kite experiment to show that lightning is electricity."],"zh":["富蘭克林","富蘭克林","愛做實驗的美國發明家","一隻風箏","他想用風箏證明，閃電就是電。"]},
+bee:{"b":1770,"d":1827,"k":"ceur","en":["Beethoven","Ludwig van Beethoven","composer from Bonn who went deaf","Ear trumpet","He could hear almost nothing when his Ninth Symphony was first performed."],"zh":["貝多芬","貝多芬","失去聽覺的德國作曲家","一支助聽筒","《第九交響曲》首演時，他已經差不多聽不見了。"]},
+ada:{"b":1815,"d":1852,"k":"britain","f":1,"en":["Ada Lovelace","Ada Lovelace","English mathematician who saw what computers could do","Punched card","Many call her notes of 1843 the first computer program."],"zh":["愛達","愛達·勒芙蕾絲","很早就看出電腦潛力的英國數學家","一張打孔卡","很多人認為，她 1843 年寫的筆記是世上第一個電腦程式。"]},
+cix:{"b":1835,"d":1908,"k":"easia","f":1,"en":["Cixi","Empress Dowager Cixi","empress dowager who held power for almost 50 years","Framed photo","She hung enlarged photographs of herself in her bedroom."],"zh":["慈禧太后","慈禧太后","掌權差不多五十年的太后","一張照片","她把自己的照片放大裱好，掛在寢宮裏。"]},
+ein:{"b":1879,"d":1955,"k":"ceur","en":["Einstein","Albert Einstein","physicist who wrote E = mc²","Violin","He learned the violin as a child and loved playing it for most of his life."],"zh":["愛因斯坦","愛因斯坦","寫下 E = mc² 的物理學家","一把小提琴","他小時候學小提琴，一生都喜歡拉琴。"]},
+arm:{"b":1930,"d":2012,"k":"namerica","en":["Armstrong","Neil Armstrong","first person to walk on the Moon","A little Moon","After the Moon he taught engineering at a university."],"zh":["岩士唐","岩士唐","第一個踏足月球的人","一個小月球","從月球回來後，他到大學教工程。"]},
+conf:{"b":-551,"d":-479,"k":"easia","en":["Confucius","Confucius","Chinese teacher behind the Analects","Bamboo slips","His students and their followers wrote down what he said. That became the Analects."],"zh":["孔子","孔子","留下《論語》的中國老師","一捆竹簡","他說過的話，由學生和後來的弟子記下來，就成了《論語》。"]},
+soph:{"b":-496,"d":-406,"k":"aegean","ub":2,"c":"b","en":["Sophocles","Sophocles","Greek playwright of Oedipus the King","Theatre mask","He wrote more than a hundred plays. Only seven survive complete."],"zh":["索福克勒斯","索福克勒斯","寫《伊底帕斯王》的希臘劇作家","一個劇場面具","他寫過一百多齣戲，完整留下來的只有七齣。"]},
+socr:{"b":-470,"d":-399,"k":"aegean","ub":2,"c":"b","en":["Socrates","Socrates","Greek thinker who kept asking questions","Wine cup","In one of Plato's books he goes to a drinking party and is still talking at dawn."],"zh":["蘇格拉底","蘇格拉底","整天追問別人的希臘哲學家","一隻酒杯","柏拉圖寫過他去飲酒聚會，聊到天亮還沒停。"]},
+plat:{"b":-428,"d":-348,"k":"aegean","ub":3,"ud":1,"c":"b","en":["Plato","Plato","Greek philosopher who founded the Academy","A little cave","In his story of the cave, prisoners mistake shadows on a wall for the real world."],"zh":["柏拉圖","柏拉圖","創辦「學院」的希臘哲學家","一個小山洞","他講過一個山洞的故事：洞裏的人只見過牆上的影子，就以為那是真實的世界。"]},
+aris:{"b":-384,"d":-322,"k":"aegean","en":["Aristotle","Aristotle","Greek philosopher who taught Alexander","Bird and leaves","He spent years studying animals, from birds to octopuses."],"zh":["亞里士多德","亞里士多德","教過亞歷山大大帝的希臘哲學家","一隻小鳥","他花了很多年觀察動物，由雀鳥到八爪魚都研究過。"]},
+menc:{"b":-372,"d":-289,"k":"easia","ub":5,"ud":5,"c":"bd","en":["Mencius","Mencius","Chinese thinker who saw people as born good","Weaving loom","The story goes that his mother cut the cloth on her loom to show him what giving up looks like."],"zh":["孟子","孟子","相信「人性本善」的思想家","一部織布機","相傳他小時候逃學，母親一刀剪斷快織好的布，告訴他半途而廢就是這樣。"]},
+epic:{"b":-341,"d":-270,"k":"aegean","en":["Epicurus","Epicurus","Greek philosopher who praised simple pleasures","Fruit to share","He taught that plain food and good friends are enough for a happy life."],"zh":["伊壁鳩魯","伊壁鳩魯","認為平淡就是快樂的希臘哲學家","幾個水果","他認為有粗茶淡飯，有好朋友，人生就夠快樂了。"]},
+asho:{"b":-304,"d":-232,"k":"sasia","ub":2,"c":"b","en":["Ashoka","Ashoka the Great","Indian emperor who turned from war to peace","Lion pillar","He had his ideas about kindness carved on rocks and pillars across India."],"zh":["阿育王","阿育王","放下屠刀的印度皇帝","一根獅子石柱","他把仁愛的道理刻在石頭和石柱上，全印度很多地方都有。"]},
+arch:{"b":-287,"d":-212,"k":"sicily","ub":3,"c":"b","en":["Archimedes","Archimedes","Greek inventor from Syracuse","Water screw","The screw pump named after him still lifts water today."],"zh":["阿基米德","阿基米德","住在敘拉古的希臘發明家","一部螺旋水泵","用他名字命名的螺旋水泵，今天還有人用來抽水。"]},
+hann:{"b":-247,"d":-183,"k":"nafrica","ud":2,"c":"d","en":["Hannibal","Hannibal","general from Carthage who fought Rome","War elephant","He marched over the Alps with elephants to attack Rome."],"zh":["漢尼拔","漢尼拔","跟羅馬打仗的迦太基將軍","一頭戰象","他帶着大象翻過阿爾卑斯山，去攻打羅馬。"]},
+poly:{"b":-200,"d":-118,"k":"aegean","ub":5,"ud":5,"c":"bd","en":["Polybius","Polybius","Greek historian who was held in Rome","History scroll","He came to Rome as a hostage, made friends there and wrote its history."],"zh":["波利比烏斯","波利比烏斯","在羅馬當過人質的希臘歷史學家","一卷史書","他被押到羅馬當人質，結果在那裏交了朋友，還寫了一部羅馬史。"]},
+wudi:{"b":-156,"d":-87,"k":"easia","en":["Wu of Han","Emperor Wu of Han","Han emperor who opened the way west","Fine horse","He wanted the fast horses of Central Asia so much that he sent armies to get them."],"zh":["漢武帝","漢武帝","派張騫出使西域的漢朝皇帝","一匹駿馬","他太喜歡西域的好馬，甚至出兵去搶。"]},
+caes:{"b":-100,"d":-44,"k":"italy","en":["Caesar","Julius Caesar","Roman general who conquered Gaul","Roman ship","Pirates once kidnapped him. He told them their ransom was far too low."],"zh":["凱撒","凱撒","征服高盧的羅馬將軍","一艘羅馬船","他年輕時被海盜綁架，還嫌贖金太少，叫海盜多要一點。"]},
+cleo:{"b":-69,"d":-30,"k":"nafrica","f":1,"en":["Cleopatra","Cleopatra","last queen of ancient Egypt","Royal cobra","Her family came from Greece. She is said to be the first of them to learn Egyptian."],"zh":["克麗奧佩特拉","克麗奧佩特拉","古埃及最後一位女王","一條眼鏡蛇飾物","她的家族來自希臘。據說她是家族裏第一個學會埃及話的人。"]},
+augu:{"b":-63,"d":14,"k":"italy","en":["Augustus","Augustus","first emperor of Rome","Gold coin","The month of August is named after him."],"zh":["奧古斯都","奧古斯都","羅馬第一位皇帝","一枚金幣","英文的八月叫 August，就是由他的名字來的。"]},
+vesp:{"b":9,"d":79,"k":"italy","en":["Vespasian","Vespasian","emperor who began the Colosseum","Little Colosseum","He died before it was finished. His son opened it."],"zh":["維斯帕先","維斯帕先","開始興建羅馬鬥獸場的皇帝","一座小鬥獸場","鬥獸場還沒建好，他就去世了，由兒子主持開幕。"]},
+banz:{"b":45,"d":116,"k":"easia","ub":3,"ud":3,"c":"bd","f":1,"en":["Ban Zhao","Ban Zhao","Chinese historian who finished her brother's book","Book of Han","Her brother died before his history of the Han was complete, so she finished it."],"zh":["班昭","班昭","替哥哥寫完《漢書》的史學家","一卷《漢書》","哥哥班固還沒寫完《漢書》就去世了，由她接手完成。"]},
+hadr:{"b":76,"d":138,"k":"italy","en":["Hadrian","Hadrian","emperor who built a wall across Britain","Piece of wall","His wall ran for about 117 kilometres. You can still walk along parts of it."],"zh":["哈德良","哈德良","在不列顛建長城的羅馬皇帝","一段城牆","他建的長城長約一百一十七公里，有些地方今天還可以沿着走。"]},
+marc:{"b":121,"d":180,"k":"italy","en":["M. Aurelius","Marcus Aurelius","emperor who was also a philosopher","Notebook","He wrote notes to himself while on campaign. People still read them today."],"zh":["馬可奧勒留","馬可奧勒留","愛讀哲學的羅馬皇帝","一本筆記","他行軍時寫給自己看的筆記，就是後來的《沉思錄》。"]},
+caoc:{"b":155,"d":220,"k":"easia","en":["Cao Cao","Cao Cao","warlord who also wrote poems","Sword","He fought for years to control northern China, and wrote poems along the way."],"zh":["曹操","曹操","會寫詩的亂世梟雄","一把寶劍","他打了很多年仗，統一了北方，一路上還寫了不少詩。"]},
+zhug:{"b":181,"d":234,"k":"easia","en":["Zhuge Liang","Zhuge Liang","clever adviser with a feather fan","Feather fan","In stories and plays he is never without his fan."],"zh":["諸葛亮","諸葛亮","足智多謀的蜀漢丞相","一把羽毛扇","戲台上的他，手上總是拿着這把扇。"]},
+zuch:{"b":429,"d":500,"k":"easia","en":["Zu Chongzhi","Zu Chongzhi","Chinese mathematician who worked out pi","A perfect circle","He got pi right to seven decimal places. Nobody did better for more than 800 years."],"zh":["祖沖之","祖沖之","把圓周率算得很準的數學家","一個圓環","他把圓周率算到小數點後七位，之後八百多年都沒有人算得更準。"]},
+just:{"b":482,"d":565,"k":"anat","en":["Justinian","Justinian I","emperor who built Hagia Sophia","Little dome","Hagia Sophia took less than six years to build."],"zh":["查士丁尼","查士丁尼一世","興建聖索菲亞大教堂的皇帝","一座小圓頂","聖索菲亞大教堂這麼宏偉，不到六年就建好了。"]},
+suik:{"b":554,"d":628,"k":"easia","f":1,"en":["Suiko","Empress Suiko","first empress to rule Japan","Small pagoda","She supported Buddhism, and temples were built across the country."],"zh":["推古天皇","推古天皇","日本第一位女天皇","一座小佛塔","她支持佛教，各地陸續建起寺廟。"]},
+xuan:{"b":602,"d":664,"k":"easia","ub":1,"c":"b","en":["Xuanzang","Xuanzang","Chinese monk who went to India for books","Book box","He was away for about seventeen years and came home with hundreds of texts."],"zh":["玄奘","玄奘","去印度取經的唐朝和尚","一個經箱","他一去差不多十七年，帶了幾百部佛經回來。《西遊記》的唐三藏就是他。"]},
+wuze:{"b":624,"d":705,"k":"easia","f":1,"en":["Wu Zetian","Wu Zetian","only woman to become emperor of China","Golden peony","Legend says every flower obeyed her order to bloom in winter, except the peony."],"zh":["武則天","武則天","中國唯一的女皇帝","一朵牡丹","傳說她下令百花在冬天盛開，只有牡丹不肯聽話。"]},
+liba:{"b":701,"d":762,"k":"easia","en":["Li Bai","Li Bai","Tang poet who loved wine and the Moon","Moon and wine","In one poem he drinks with the Moon and his own shadow, and calls it a party of three."],"zh":["李白","李白","愛喝酒、愛看月亮的唐朝詩人","月亮和酒","他一個人喝酒，叫上月亮和自己的影子，就當是三個人了。"]},
+dufu:{"b":712,"d":770,"k":"easia","en":["Du Fu","Du Fu","Tang poet who wrote about ordinary people","Thatched cottage","A storm tore the thatch off his roof, so he wrote a poem about it."],"zh":["杜甫","杜甫","關心百姓疾苦的唐朝詩人","一間茅屋","他的茅屋被大風吹走了屋頂，他就把這件事寫成了詩。"]},
+mura:{"b":978,"d":1014,"k":"easia","ub":5,"ud":5,"c":"bd","f":1,"en":["Murasaki","Murasaki Shikibu","Japanese author of The Tale of Genji","Folding fan","Her book is often called the first novel in the world."],"zh":["紫式部","紫式部","寫《源氏物語》的日本作家","一把摺扇","很多人說，《源氏物語》是世上第一部長篇小說。"]},
+ouya:{"b":1007,"d":1072,"k":"easia","en":["Ouyang Xiu","Ouyang Xiu","Song dynasty writer known as the Old Drunkard","Hill pavilion","He wrote about a pavilion where he drank with friends. He said the wine was not the point."],"zh":["歐陽修","歐陽修","自稱「醉翁」的北宋文人","一座小亭","他常常和朋友在亭子裏喝酒，寫下了《醉翁亭記》。"]},
+liqz:{"b":1084,"d":1155,"k":"easia","ud":3,"c":"d","f":1,"en":["Li Qingzhao","Li Qingzhao","woman poet of the Song dynasty","Yellow flower","She once wrote that missing someone had made her thinner than the yellow flowers."],"zh":["李清照","李清照","宋朝最有名的女詞人","一朵黃花","「人比黃花瘦」就是她寫的。"]},
+elea:{"b":1122,"d":1204,"k":"weur","ub":2,"c":"b","f":1,"en":["Eleanor","Eleanor of Aquitaine","queen of France and then of England","Heart brooch","Two of her sons, Richard and John, became kings of England."],"zh":["艾莉諾","阿基坦的艾莉諾","先後做過法國和英格蘭王后的人","一枚心形胸針","獅心王理查和約翰王，都是她的兒子。"]},
+sala:{"b":1137,"d":1193,"k":"nafrica","ub":1,"c":"b","en":["Saladin","Saladin","sultan who took back Jerusalem","Shield","When he took the city in 1187, many people paid a ransom and left. Thousands who could not pay were enslaved."],"zh":["薩拉丁","薩拉丁","收復耶路撒冷的蘇丹","一面盾牌","他在 1187 年攻下耶路撒冷，很多人交了贖金便可以離開，但也有數以千計付不起的人淪為奴隸。"]},
+fibo:{"b":1170,"d":1250,"k":"italy","ub":1,"ud":3,"c":"bd","en":["Fibonacci","Fibonacci","Italian mathematician with a rabbit puzzle","Rabbit","His puzzle about breeding rabbits gives the numbers 1, 1, 2, 3, 5, 8 and so on."],"zh":["斐波那契","斐波那契","用兔子出數學題的意大利人","一隻兔子","他用兔子繁殖出了一道題，算下去就會得出 1、1、2、3、5、8……這串數字。"]},
+rumi:{"b":1207,"d":1273,"k":"anat","en":["Rumi","Rumi","Persian poet of love","Reed flute","His longest poem opens with the sad song of a reed flute."],"zh":["魯米","魯米","寫愛與心靈的波斯詩人","一支蘆笛","他最長的詩，由一支蘆笛的哀歌開始。"]},
+dant:{"b":1265,"d":1321,"k":"italy","en":["Dante","Dante Alighieri","Italian poet of the Divine Comedy","Burning book","In his poem he walks through hell, climbs a mountain and ends up in heaven."],"zh":["但丁","但丁","寫《神曲》的意大利詩人","一本火焰之書","他在詩裏走過地獄，爬上高山，最後到了天堂。"]},
+petr:{"b":1304,"d":1374,"k":"italy","en":["Petrarch","Petrarch","Italian poet who loved a woman named Laura","Love poem","He wrote more than 300 poems, most of them about Laura."],"zh":["佩脫拉克","佩脫拉克","為蘿拉寫情詩的意大利詩人","一首情詩","他寫了三百多首詩，大部分都是為了一位叫蘿拉的女子。"]},
+yong:{"b":1360,"d":1424,"k":"easia","en":["Yongle","The Yongle Emperor","Ming emperor who built the Forbidden City","Little palace","He also moved the capital to Beijing."],"zh":["永樂帝","永樂皇帝","興建紫禁城的明朝皇帝","一座小宮殿","把首都搬到北京的人也是他。"]},
+zhen:{"b":1371,"d":1433,"k":"easia","ud":2,"c":"bd","en":["Zheng He","Zheng He","Chinese admiral of the treasure ships","Giraffe","In his day a giraffe was brought to the Ming court, and people took it for a magical beast."],"zh":["鄭和","鄭和","七次下西洋的航海家","一隻長頸鹿","那時有外國使節送來一隻長頸鹿，大家都以為是麒麟。"]},
+ulug:{"b":1394,"d":1449,"k":"casia","en":["Ulugh Beg","Ulugh Beg","prince of Samarkand who studied the stars","Observatory","He built an observatory and mapped more than a thousand stars."],"zh":["兀魯伯","兀魯伯","愛看星星的撒馬爾罕王子","一座天文台","他建了一座天文台，記下了一千多顆星的位置。"]},
+sejo:{"b":1397,"d":1450,"k":"easia","en":["Sejong","Sejong the Great","Korean king behind the Korean alphabet","First letters","He wanted ordinary people to be able to read and write."],"zh":["世宗大王","世宗大王","創製韓文字母的朝鮮國王","幾個字母","漢字太難學，他想讓平民百姓也能讀書寫字。"]},
+gute:{"b":1400,"d":1468,"k":"ceur","ub":5,"c":"b","en":["Gutenberg","Johannes Gutenberg","German printer of the famous Bible","Metal type","His press made books much easier to produce in Europe. China had movable type 400 years earlier."],"zh":["古騰堡","古騰堡","印製《聖經》的德國印刷商","幾粒鉛字","他的印刷術令歐洲的書多了很多。不過，中國的活字印刷要早四百年。"]},
+joan:{"b":1412,"d":1431,"k":"weur","c":"b","f":1,"en":["Joan of Arc","Joan of Arc","French girl who led an army","White banner","She said she loved her banner far more than her sword."],"zh":["聖女貞德","聖女貞德","帶兵打仗的法國少女","一面白色旗幟","她說過，比起劍，她更愛這面旗。"]},
+mehm:{"b":1432,"d":1481,"k":"anat","en":["Mehmed II","Mehmed the Conqueror","Ottoman sultan who captured Constantinople","Giant cannon","He was 21, and he had some of the biggest cannons in the world."],"zh":["穆罕默德二世","穆罕默德二世","攻下君士坦丁堡的鄂圖曼蘇丹","一門大炮","他攻城時才二十一歲，用的是當時數一數二的大炮。"]},
+bott:{"b":1445,"d":1510,"k":"italy","ub":1,"c":"b","en":["Botticelli","Sandro Botticelli","Italian painter of The Birth of Venus","Seashell","His Venus comes ashore standing on a giant shell."],"zh":["波提切利","波提切利","畫《維納斯的誕生》的意大利畫家","一個貝殼","他畫的維納斯，站在一個大貝殼上漂到岸邊。"]},
+colu:{"b":1451,"d":1506,"k":"italy","ub":1,"en":["Columbus","Christopher Columbus","sailor who crossed the Atlantic for Spain","Compass","He was sure he had reached Asia. In fact he was in the Caribbean."],"zh":["哥倫布","哥倫布","替西班牙橫渡大西洋的航海家","一個指南針","他一直以為自己到了亞洲，其實那是加勒比海。"]},
+cope:{"b":1473,"d":1543,"k":"ceur","en":["Copernicus","Nicolaus Copernicus","astronomer whose book put the Sun in the middle","Sun and planet","His great book came out in the year he died."],"zh":["哥白尼","哥白尼","著書說地球圍着太陽轉的天文學家","太陽和行星","他那本巨著，在他去世那年才出版。"]},
+mich:{"b":1475,"d":1564,"k":"italy","en":["Michelangelo","Michelangelo","Italian sculptor of David","Hammer and chisel","He carved David from a block of marble that other sculptors had given up on."],"zh":["米高安哲羅","米高安哲羅","雕刻大衛像的意大利藝術家","鎚子和鑿子","大衛像用的那塊大理石，別的雕刻家早就放棄了。"]},
+mage:{"b":1480,"d":1521,"k":"iberia","c":"b","en":["Magellan","Ferdinand Magellan","captain of the first voyage around the world","Globe with a route","He was killed on the way. Only one of his ships made it all the way around."],"zh":["麥哲倫","麥哲倫","帶隊環遊世界的航海家","一條環球航線","他在半路上被殺，最後只有一艘船真正繞了地球一圈。"]},
+raph:{"b":1483,"d":1520,"k":"italy","en":["Raphael","Raphael","Italian painter of The School of Athens","Little angel","Two bored-looking angels from one of his paintings now turn up on cards and mugs."],"zh":["拉斐爾","拉斐爾","畫《雅典學院》的意大利畫家","一個小天使","他畫過兩個托着腮發呆的小天使，現在賀卡和杯子上常常見到。"]},
+cerv:{"b":1547,"d":1616,"k":"iberia","en":["Cervantes","Miguel de Cervantes","Spanish author of Don Quixote","Windmill","His hero attacks windmills because he thinks they are giants."],"zh":["塞萬提斯","塞萬提斯","寫《唐吉訶德》的西班牙作家","一座風車","唐吉訶德以為風車是巨人，提起長矛就衝過去。"]},
+ricc:{"b":1552,"d":1610,"k":"italy","en":["Matteo Ricci","Matteo Ricci","Italian priest who lived in Beijing","Chiming clock","He gave the emperor clocks that chimed by themselves."],"zh":["利瑪竇","利瑪竇","住在北京的意大利傳教士","一個自鳴鐘","他送給皇帝的鐘會自己報時，皇帝很喜歡。"]},
+kepl:{"b":1571,"d":1630,"k":"ceur","en":["Kepler","Johannes Kepler","German astronomer who tracked the planets","Planet's path","He showed that planets move in ovals, not perfect circles."],"zh":["開普勒","開普勒","研究行星軌道的德國天文學家","一條行星軌道","他發現行星走的是橢圓形，不是正圓形。"]},
+verm:{"b":1632,"d":1675,"k":"weur","en":["Vermeer","Johannes Vermeer","Dutch painter of Girl with a Pearl Earring","Pearl earring","Only about 35 of his paintings are known today."],"zh":["維米爾","維米爾","畫《戴珍珠耳環的少女》的荷蘭畫家","一隻珍珠耳環","他的畫流傳到今天的，只有三十多幅。"]},
+bash:{"b":1644,"d":1694,"k":"easia","en":["Bashō","Matsuo Bashō","Japanese master of haiku","Frog","His best-known poem is about a frog jumping into an old pond."],"zh":["松尾芭蕉","松尾芭蕉","日本的俳句大師","一隻青蛙","他最有名的俳句，寫的是青蛙跳進古池的聲音。"]},
+viva:{"b":1678,"d":1741,"k":"italy","en":["Vivaldi","Antonio Vivaldi","Venetian composer of The Four Seasons","Four seasons","He was a priest with red hair, so people called him the Red Priest."],"zh":["韋華第","韋華第","寫《四季》的威尼斯作曲家","春夏秋冬","他是神父，又有一頭紅髮，大家叫他「紅髮神父」。"]},
+cath:{"b":1729,"d":1796,"k":"eeur","f":1,"en":["Catherine","Catherine the Great","empress of Russia who collected art","Framed painting","Her collection grew into the Hermitage Museum."],"zh":["嘉芙蓮大帝","嘉芙蓮大帝","愛收藏藝術品的俄國女皇","一幅油畫","她收藏的畫越來越多，後來成了冬宮博物館。"]},
+wash:{"b":1732,"d":1799,"k":"namerica","en":["Washington","George Washington","first president of the United States","Cherry cake","The story that he cut down a cherry tree was made up by a writer after his death."],"zh":["華盛頓","華盛頓","美國第一任總統","一個櫻桃蛋糕","他砍櫻桃樹的故事，是他去世後有人編出來的。"]},
+napo:{"b":1769,"d":1821,"k":"weur","en":["Napoleon","Napoleon Bonaparte","general who became emperor of the French","Famous hat","Most officers wore this hat front to back. He wore his sideways."],"zh":["拿破崙","拿破崙","由將軍變成皇帝的法國人","一頂帽子","大部分軍官都直着戴這種帽，他偏要橫着戴。"]},
+boli:{"b":1783,"d":1830,"k":"samerica","en":["Bolívar","Simón Bolívar","South American who fought Spain for freedom","Sword","The country of Bolivia is named after him."],"zh":["玻利瓦爾","玻利瓦爾","帶領南美洲多國獨立的人","一把軍刀","玻利維亞這個國家，就是用他的名字命名。"]},
+linc:{"b":1809,"d":1865,"k":"namerica","en":["Lincoln","Abraham Lincoln","president during the American Civil War","Tall hat","He is said to have kept letters and papers inside his hat."],"zh":["林肯","林肯","南北戰爭時的美國總統","一頂高帽","據說他會把信件和文件塞在帽子裏。"]},
+chop:{"b":1810,"d":1849,"k":"ceur","en":["Chopin","Frédéric Chopin","Polish composer who wrote for the piano","Grand piano","Everything he wrote has a piano in it, and most of it is for piano alone."],"zh":["蕭邦","蕭邦","為鋼琴而生的波蘭作曲家","一部三角琴","他寫的樂曲，每一首都有鋼琴，大部分更是鋼琴獨奏。"]},
+nigh:{"b":1820,"d":1910,"k":"britain","f":1,"en":["Nightingale","Florence Nightingale","English founder of modern nursing","Lamp","She checked on wounded soldiers at night, carrying a lamp."],"zh":["南丁格爾","南丁格爾","開創現代護理的英國人","一盞燈","她晚上提着燈巡視病房，看看受傷的士兵。"]},
+mone:{"b":1840,"d":1926,"k":"weur","en":["Monet","Claude Monet","French painter of water lilies","Water lily","He painted the pond in his own garden about 250 times."],"zh":["莫奈","莫奈","畫睡蓮的法國畫家","一朵睡蓮","他把自己花園裏的睡蓮池畫了大約二百五十次。"]},
+gogh:{"b":1853,"d":1890,"k":"weur","en":["Van Gogh","Vincent van Gogh","Dutch painter of The Starry Night","Sunflower","He painted sunflowers to decorate a bedroom for his friend Gauguin."],"zh":["梵高","梵高","畫《星夜》的荷蘭畫家","一朵向日葵","朋友高更要來住，他就畫了幾幅向日葵來佈置房間。"]},
+tago:{"b":1861,"d":1941,"k":"sasia","en":["Tagore","Rabindranath Tagore","Bengali poet who won the Nobel Prize","Song sheet","India and Bangladesh both use his songs as their national anthems."],"zh":["泰戈爾","泰戈爾","得過諾貝爾獎的印度詩人","一頁歌詞","印度和孟加拉的國歌，都是他寫的。"]},
+suny:{"b":1866,"d":1925,"k":"easia","en":["Sun Yat-sen","Sun Yat-sen","doctor who helped end China's empire","Medicine bottle","He studied medicine in Hong Kong before he turned to revolution."],"zh":["孫中山","孫中山","推翻帝制的革命家","一瓶藥","他投身革命之前，在香港讀過醫科。"]},
+curi:{"b":1867,"d":1934,"k":"ceur","f":1,"en":["Marie Curie","Marie Curie","scientist who discovered radium","Glowing flask","She is still the only person with Nobel Prizes in two different sciences."],"zh":["居里夫人","居里夫人","發現鐳的科學家","一個發光的燒瓶","到今天，只有她在兩門不同的科學都得過諾貝爾獎。"]},
+gand:{"b":1869,"d":1948,"k":"sasia","en":["Gandhi","Mahatma Gandhi","Indian leader who refused to use violence","Spinning wheel","He spun his own cotton thread and asked others to do the same."],"zh":["甘地","甘地","堅持非暴力的印度領袖","一部紡車","他親手紡紗，也鼓勵大家穿自己織的布。"]},
+turi:{"b":1912,"d":1954,"k":"britain","en":["Turing","Alan Turing","English mathematician who broke wartime codes","Code machine","He also asked a question we are still arguing about: can machines think?"],"zh":["圖靈","圖靈","破解戰時密碼的英國數學家","一部密碼機","他還問過一個今天仍在爭論的問題：機器會思考嗎？"]},
+wucs:{"b":1912,"d":1997,"k":"namerica","f":1,"en":["C. S. Wu","Chien-Shiung Wu","Chinese-American physicist who tested nature's symmetry","An atom","Her experiment of 1956 showed that nature can tell left from right."],"zh":["吳健雄","吳健雄","研究原子的華裔女物理學家","一個原子","她在 1956 年做的實驗證明，大自然原來分得出左和右。"]},
+mand:{"b":1918,"d":2013,"k":"safrica","en":["Mandela","Nelson Mandela","first Black president of South Africa","Rugby ball","In 1995 he put on the team's green jersey and handed South Africa the Rugby World Cup."],"zh":["曼德拉","曼德拉","南非第一位黑人總統","一個欖球","1995 年南非贏得世界盃欖球賽，他穿着球隊的綠色球衣頒獎。"]},
+pyth:{"b":-570,"d":-495,"k":"aegean","ub":3,"ud":5,"c":"bd","en":["Pythagoras","Pythagoras","Greek thinker who loved triangles and numbers","Triangle","He is said to have had a strange rule for his followers: no eating beans."],"zh":["畢達哥拉斯","畢達哥拉斯","用數字解釋世界的希臘人","一個三角形","相傳他有條奇怪的規矩：學生不准吃豆。"]},
+hero:{"b":-484,"d":-425,"k":"aegean","ub":3,"ud":3,"c":"bd","en":["Herodotus","Herodotus","Greek writer known as the father of history","Travel notes","He wrote down stories from everywhere he went, even ones he did not believe."],"zh":["希羅多德","希羅多德","有「歷史之父」之稱的希臘人","一疊旅行筆記","他走到哪裏就記到哪裏，連自己不相信的傳聞也照樣寫下來。"]},
+hipp:{"b":-460,"d":-370,"k":"aegean","ub":2,"ud":5,"c":"bd","en":["Hippocrates","Hippocrates","Greek doctor whose name is on a famous oath","Medicine bowl","Many new doctors still promise to follow a version of the oath named after him."],"zh":["希波克拉底","希波克拉底","醫生誓詞以他命名的希臘名醫","一個藥缽","今天很多醫科生畢業時，仍然會讀出以他命名的誓詞。"]},
+alex:{"b":-356,"d":-323,"k":"aegean","en":["Alexander","Alexander the Great","king of Macedon who reached India","His horse","He named a city after his horse, Bucephalus."],"zh":["亞歷山大","亞歷山大大帝","一路打到印度的馬其頓國王","一匹愛駒","他用愛駒的名字為一座城市命名。"]},
+quyu:{"b":-340,"d":-278,"k":"easia","ub":3,"ud":3,"c":"bd","en":["Qu Yuan","Qu Yuan","Chinese poet remembered at the Dragon Boat Festival","Rice dumpling","People eat rice dumplings and race dragon boats in his memory."],"zh":["屈原","屈原","端午節紀念的楚國詩人","一隻粽子","大家在端午節吃粽子、賽龍舟，就是為了紀念他。"]},
+qins:{"b":-259,"d":-210,"k":"easia","en":["Qin Shi Huang","Qin Shi Huang","first emperor of a united China","Clay soldier","Thousands of life-size clay soldiers were buried to guard his tomb."],"zh":["秦始皇","秦始皇","第一個統一中國的皇帝","一個兵馬俑","幾千個真人大小的陶土士兵，在地下守着他的陵墓。"]},
+cato:{"b":-234,"d":-149,"k":"italy","en":["Cato","Cato the Elder","Roman senator who wanted Carthage destroyed","Basket of figs","He showed the Senate a fresh fig from Carthage to prove how close the enemy was."],"zh":["加圖","老加圖","整天說要消滅迦太基的羅馬元老","一籃無花果","他拿出一顆新鮮的迦太基無花果，提醒大家敵人離羅馬有多近。"]},
+sima:{"b":-145,"d":-86,"k":"easia","ub":5,"ud":5,"c":"bd","en":["Sima Qian","Sima Qian","Han historian who wrote Records of the Grand Historian","Brush and slips","He was cruelly punished for speaking up for a general, but he finished his book."],"zh":["司馬遷","司馬遷","寫《史記》的西漢史學家","一支毛筆","他替李陵說話，受了酷刑，還是咬緊牙關寫完《史記》。"]},
+cice:{"b":-106,"d":-43,"k":"italy","en":["Cicero","Cicero","Roman lawyer famous for his speeches","Speech","Hundreds of his letters survive, so we know even his gossip."],"zh":["西塞羅","西塞羅","口才了得的羅馬律師","一篇演講稿","他有幾百封信流傳下來，連他說過甚麼閒話，我們都知道。"]},
+virg:{"b":-70,"d":-19,"k":"italy","en":["Virgil","Virgil","Roman poet of the Aeneid","Wooden horse","His poem tells how Greek soldiers hid inside a wooden horse to enter Troy."],"zh":["維吉爾","維吉爾","寫《埃涅阿斯紀》的羅馬詩人","一匹木馬","希臘士兵躲進木馬混入特洛伊城，這個故事在他的詩裏寫得最精彩。"]},
+ovid:{"b":-43,"d":17,"k":"italy","ud":1,"en":["Ovid","Ovid","Roman poet of the Metamorphoses","Laurel branch","In one of his tales, a girl turns into a laurel tree to escape a god."],"zh":["奧維德","奧維德","寫《變形記》的羅馬詩人","一枝月桂","他寫過一個女孩為了躲開太陽神，變成了一棵月桂樹。"]},
+sene:{"b":-4,"d":65,"k":"italy","ub":2,"c":"b","en":["Seneca","Seneca the Younger","Roman philosopher who taught Nero","Hourglass","He said life is long enough, if we stop wasting it."],"zh":["塞內卡","塞內卡","教過暴君尼祿的羅馬哲學家","一個沙漏","他說人生其實不短，只是我們浪費了太多時間。"]},
+ptol:{"b":100,"d":170,"k":"nafrica","ub":5,"ud":5,"c":"bd","en":["Ptolemy","Ptolemy","astronomer who put the Earth in the middle","Star globe","People trusted his model of the sky for about 1,400 years."],"zh":["托勒密","托勒密","說地球是宇宙中心的天文學家","一個天球儀","他的說法，大家信了差不多一千四百年。"]},
+gale:{"b":129,"d":216,"k":"anat","ud":6,"c":"d","en":["Galen","Galen","Greek doctor who treated gladiators","Doctor's tools","He learned a great deal about the body by treating wounded gladiators."],"zh":["蓋倫","蓋倫","替角鬥士治傷的希臘醫生","一套醫療工具","他替受傷的角鬥士治療，因此學會了很多人體知識。"]},
+hypa:{"b":355,"d":415,"k":"nafrica","ub":10,"c":"b","f":1,"en":["Hypatia","Hypatia","woman who taught mathematics in Alexandria","Astrolabe","Students travelled a long way to hear her lectures."],"zh":["希帕提婭","希帕提婭","在亞歷山大港教數學的女學者","一個星盤","很多學生千里迢迢而來，就是為了聽她講課。"]},
+attl:{"b":406,"d":453,"k":"ceur","ub":5,"c":"b","en":["Attila","Attila the Hun","king of the Huns","Wooden cup","At a feast his guests drank from gold and silver. He used a plain wooden cup."],"zh":["阿提拉","阿提拉","匈人之王","一隻木杯","他宴客時，客人用金杯銀杯，他自己只用一隻木杯。"]},
+theo:{"b":454,"d":526,"k":"italy","ub":1,"c":"b","en":["Theodoric","Theodoric the Great","Gothic king who ruled Italy","Mosaic","The churches he built in Ravenna still glitter with mosaics."],"zh":["狄奧多里克","狄奧多里克大帝","統治意大利的哥德國王","一幅馬賽克","他在拉溫納建的教堂，今天仍然看得到閃閃生光的馬賽克。"]},
+arya:{"b":476,"d":550,"k":"sasia","ud":2,"c":"d","en":["Aryabhata","Aryabhata","Indian astronomer who said the Earth spins","Spinning Earth","He explained that the stars seem to move because the Earth is turning."],"zh":["阿耶波多","阿耶波多","說地球會自轉的印度天文學家","一個轉動的地球","他說星星看起來在動，其實是地球自己在轉。"]},
+thea:{"b":500,"d":548,"k":"anat","ub":3,"c":"b","f":1,"en":["Theodora","Theodora","actress who became empress in Constantinople","Purple robe","When rioters came, she refused to run. She is said to have called royal purple a fine burial cloth."],"zh":["狄奧多拉","狄奧多拉","由演員變成皇后的拜占庭女子","一塊紫色錦緞","暴民快要攻入皇宮，她也不肯逃走。據說她還講過，穿着紫袍死去也不錯。"]},
+suiw:{"b":541,"d":604,"k":"easia","en":["Wen of Sui","Emperor Wen of Sui","emperor who reunited China after almost 300 years","Joined seal","He began choosing officials by ability, not family. This grew into the exams China used until 1905."],"zh":["隋文帝","隋文帝","結束南北朝分裂的皇帝","一枚合二為一的印章","他選官開始看才能，不再只看家世。後來慢慢發展成科舉，一直用到 1905 年。"]},
+taiz:{"b":598,"d":649,"k":"easia","ub":1,"en":["Taizong","Emperor Taizong of Tang","Tang emperor who welcomed criticism","Bronze mirror","He said an honest adviser was like a mirror that showed him his faults."],"zh":["唐太宗","唐太宗","肯聽逆耳忠言的唐朝皇帝","一面銅鏡","他說過，肯說真話的大臣就像鏡子，照得出自己的過錯。"]},
+paka:{"b":603,"d":683,"k":"camerica","en":["Pakal","Pakal the Great","Maya king of Palenque","Jade mask","He was buried wearing a mask made of jade."],"zh":["巴加爾","巴加爾大王","帕倫克的瑪雅國王","一個玉面具","他下葬時，臉上戴着一個用玉片拼成的面具。"]},
+bede:{"b":673,"d":735,"k":"britain","ub":1,"c":"b","en":["Bede","The Venerable Bede","English monk who wrote history","Quill","He helped make popular the way we count years from the birth of Christ."],"zh":["比德","比德","寫歷史的英格蘭修士","一支羽毛筆","他推廣了用耶穌出生那年來計算年份的方法，我們今天還在用。"]},
+yang:{"b":719,"d":756,"k":"easia","f":1,"en":["Yang Guifei","Yang Guifei","beloved consort of a Tang emperor","Lychees","Riders galloped across China to bring her fresh lychees."],"zh":["楊貴妃","楊貴妃","唐玄宗最寵愛的妃子","一串荔枝","她愛吃荔枝，皇帝就派人快馬加鞭，千里迢迢送來。"]},
+char:{"b":748,"d":814,"k":"weur","ub":1,"c":"b","en":["Charlemagne","Charlemagne","king who was crowned emperor in Rome","Imperial crown","He kept a writing tablet under his pillow, but never quite learned to write."],"zh":["查理曼","查理曼大帝","在羅馬加冕的法蘭克國王","一頂皇冠","他把寫字板放在枕頭下，有空就練，不過始終寫得不好。"]},
+baij:{"b":772,"d":846,"k":"easia","en":["Bai Juyi","Bai Juyi","Tang poet whose words anyone could understand","Pipa","One of his best-loved poems is about a woman playing the pipa on a boat."],"zh":["白居易","白居易","寫詩淺白易懂的唐朝詩人","一把琵琶","《琵琶行》寫他在船上聽一位女子彈琵琶，聽到流淚。"]},
+kind:{"b":801,"d":873,"k":"wasia","ub":1,"ud":1,"c":"bd","en":["Al-Kindi","Al-Kindi","Baghdad scholar who cracked codes","Coded letter","He worked out that counting letters can break a secret code."],"zh":["肯迪","肯迪","懂得破解密碼的巴格達學者","一封密碼信","他發現只要數一數每個字母出現多少次，就能破解密碼。"]},
+alfr:{"b":849,"d":899,"k":"britain","ub":1,"c":"b","en":["Alfred","Alfred the Great","English king who fought the Vikings","Burnt cakes","Legend says he was hiding in a hut and let a woman's cakes burn."],"zh":["阿佛烈","阿佛烈大帝","抵抗維京人的英格蘭國王","幾塊燒焦的餅","傳說他躲在農家避難，只顧想事情，把人家的餅烤焦了。"]},
+biru:{"b":973,"d":1050,"k":"casia","ud":2,"c":"d","en":["Al-Biruni","Al-Biruni","scholar who measured the Earth from a mountain","Mountain and ruler","Using one mountain and some geometry, he came close to the true size of the Earth."],"zh":["比魯尼","比魯尼","靠一座山量度地球大小的學者","一座山和一把尺","他只靠一座山和幾何學，就算出地球有多大，答案相當準確。"]},
+will:{"b":1028,"d":1087,"k":"weur","ub":1,"c":"b","en":["William","William the Conqueror","Norman duke who conquered England","Domesday Book","He had almost everything in England written down in one book, even the pigs."],"zh":["威廉一世","征服者威廉","征服英格蘭的諾曼第公爵","一本《末日審判書》","他派人把全英格蘭的土地和牲畜記下來，連豬也數。"]},
+shen:{"b":1031,"d":1095,"k":"easia","en":["Shen Kuo","Shen Kuo","Song scholar who wrote about the compass","Magnetic needle","He noticed that a magnetic needle does not point exactly south."],"zh":["沈括","沈括","寫《夢溪筆談》的北宋科學家","一枚磁針","他發現磁針指的並不是正南，而是稍微偏東。"]},
+omar:{"b":1048,"d":1131,"k":"wasia","en":["Omar Khayyam","Omar Khayyam","Persian poet who was also a mathematician","Rose","He helped design a calendar more accurate than the one Europe used."],"zh":["奧瑪開儼","奧瑪開儼","會寫詩的波斯數學家","一朵玫瑰","他參與制定的曆法，比當時歐洲用的還要準確。"]},
+aver:{"b":1126,"d":1198,"k":"iberia","en":["Averroes","Averroes","Córdoba scholar who explained Aristotle","Aristotle's book","Europe rediscovered Aristotle partly through his notes."],"zh":["阿威羅伊","阿威羅伊","注解亞里士多德著作的哥多華學者","一本亞里士多德著作","歐洲人重新認識亞里士多德，有一部分是靠他寫的注解。"]},
+jaya:{"b":1122,"d":1218,"k":"seasia","ub":4,"ud":2,"c":"b","en":["Jayavarman","Jayavarman VII","Khmer king of Angkor","Stone face","He had 102 hospitals built across his kingdom."],"zh":["闍耶跋摩","闍耶跋摩七世","吳哥的高棉國王","一張石刻的笑臉","他在國內建了一百零二間醫院。"]},
+fran:{"b":1181,"d":1226,"k":"italy","ub":1,"c":"b","en":["St Francis","Francis of Assisi","Italian saint who loved animals","Small bird","The story goes that he once gave a sermon to the birds."],"zh":["聖方濟各","亞西西的聖方濟各","愛護動物的意大利聖人","一隻小鳥","相傳他曾經向一群小鳥講道。"]},
+went:{"b":1236,"d":1283,"k":"easia","en":["Wen Tianxiang","Wen Tianxiang","Song minister who refused to surrender","Loyal heart","Kublai Khan offered him a high post. He said no, and died for it."],"zh":["文天祥","文天祥","寧死不降的南宋丞相","一顆丹心","「留取丹心照汗青」就是他寫的。忽必烈請他做官，他也不肯。"]},
+giot:{"b":1267,"d":1337,"k":"italy","ub":1,"c":"b","en":["Giotto","Giotto","Italian painter who made saints look human","Perfect circle","When the Pope asked for a sample of his work, he is said to have drawn one perfect circle."],"zh":["喬托","喬托","把聖人畫得像真人的意大利畫家","一個紅圓圈","相傳教宗想看看他的本事，他就隨手畫了一個完美的圓圈。"]},
+mans:{"b":1280,"d":1337,"k":"wafrica","ub":3,"ud":3,"c":"bd","en":["Mansa Musa","Mansa Musa","king of Mali with a mountain of gold","Pile of gold","He gave away so much gold in Cairo that its price fell."],"zh":["曼薩穆薩","曼薩穆薩","黃金多到數不完的馬里國王","一堆黃金","他在開羅到處送黃金，送到金價也跌了。"]},
+timu:{"b":1336,"d":1405,"k":"casia","en":["Timur","Timur","conqueror who made Samarkand his capital","Chess board","He loved chess so much that he played on an extra-large board."],"zh":["帖木兒","帖木兒","定都撒馬爾罕的征服者","一個棋盤","他很愛下棋，還嫌普通棋盤太小，要用特大的。"]},
+chau:{"b":1343,"d":1400,"k":"britain","ub":3,"c":"b","en":["Chaucer","Geoffrey Chaucer","English poet of The Canterbury Tales","Pilgrim's staff","He wrote in everyday English at a time when the court still loved French."],"zh":["喬叟","喬叟","寫《坎特伯雷故事集》的英國詩人","一根朝聖手杖","那時宮廷流行法文，他卻用大家平日說的英文來寫。"]},
+ngue:{"b":1380,"d":1442,"k":"seasia","en":["Nguyen Trai","Nguyễn Trãi","Vietnamese scholar who helped drive out the Ming","Leaf with a message","Legend says he wrote on leaves with honey, and ants ate out the words."],"zh":["阮廌","阮廌","幫越南擺脫明朝統治的文人","一片有字的樹葉","傳說他用蜜糖在樹葉上寫字，螞蟻吃過之後，字就現出來了。"]},
+neza:{"b":1402,"d":1472,"k":"camerica","en":["Nezahualcoyotl","Nezahualcoyotl","poet king of Texcoco in Mexico","Feathers","He was a king, a poet and an engineer who helped control the water of a great lake."],"zh":["內薩瓦爾","內薩瓦爾科約特爾","會寫詩的墨西哥國王","一束羽毛","他會寫詩，又懂工程，還幫忙築堤，擋住湖水。"]},
+pach:{"b":1418,"d":1471,"k":"samerica","ub":3,"ud":1,"c":"b","en":["Pachacuti","Pachacuti","Inca ruler who built an empire","Machu Picchu","Machu Picchu was probably his country estate."],"zh":["帕查庫特克","帕查庫特克","令印加變成帝國的君主","一座馬丘比丘","馬丘比丘很可能是他的度假莊園。"]},
+isab:{"b":1451,"d":1504,"k":"iberia","f":1,"en":["Isabella","Isabella I of Castile","Spanish queen who paid for Columbus's voyage","Pomegranate","The word Granada, the city she conquered, also means pomegranate in Spanish."],"zh":["伊莎貝拉","伊莎貝拉一世","資助哥倫布出海的西班牙女王","一個石榴","她攻下的城市叫格拉納達，在西班牙文裏剛好就是「石榴」。"]},
+durr:{"b":1471,"d":1528,"k":"ceur","en":["Dürer","Albrecht Dürer","German artist who drew a famous rhinoceros","Rhinoceros","He had never seen a rhinoceros. He worked from a letter and, most likely, someone else's sketch."],"zh":["杜勒","杜勒","畫過一頭犀牛的德國畫家","一頭犀牛","他從來沒有見過犀牛，只靠一封信，可能再加一張別人的草圖，就畫了出來。"]},
+luth:{"b":1483,"d":1546,"k":"ceur","en":["Luther","Martin Luther","German monk who challenged the Pope","Hammer and paper","He also translated the Bible into German that ordinary people could read."],"zh":["馬丁路德","馬丁路德","挑戰教宗的德國修士","一張告示","他還把《聖經》翻譯成一般人看得懂的德文。"]},
+henr:{"b":1491,"d":1547,"k":"britain","en":["Henry VIII","Henry VIII","English king who married six times","Six rings","He broke with the Pope so that he could marry again."],"zh":["亨利八世","亨利八世","結過六次婚的英格蘭國王","六隻戒指","他為了再婚，索性跟教宗鬧翻，自己做了教會的領袖。"]},
+lshi:{"b":1518,"d":1593,"k":"easia","en":["Li Shizhen","Li Shizhen","Ming doctor who described nearly 1,900 medicines","Medicine basket","He spent about 27 years writing his great book of herbs and remedies."],"zh":["李時珍","李時珍","寫《本草綱目》的明朝名醫","一籃草藥","《本草綱目》記下差不多一千九百種藥，他寫了二十七年。"]},
+nobu:{"b":1534,"d":1582,"k":"easia","en":["Nobunaga","Oda Nobunaga","warlord who began to unite Japan","Matchlock gun","He was one of the first in Japan to use large numbers of guns in battle."],"zh":["織田信長","織田信長","差點統一日本的戰國大名","一支火繩槍","在日本，他是最早大規模用槍打仗的人之一。"]},
+akba:{"b":1542,"d":1605,"k":"sasia","en":["Akbar","Akbar the Great","Mughal emperor who invited every religion to debate","Elephant","He could hardly read, but he had books read to him and owned a huge library."],"zh":["阿克巴","阿克巴大帝","請各種宗教的人來對話的莫臥兒皇帝","一頭大象","他不太識字，但是天天叫人讀書給他聽，藏書多得驚人。"]},
+toku:{"b":1543,"d":1616,"k":"easia","en":["Ieyasu","Tokugawa Ieyasu","shogun who brought long peace to Japan","Shogun's fan","His family ruled Japan for more than 250 years."],"zh":["德川家康","德川家康","開創江戶時代的將軍","一把軍扇","他的家族統治日本二百六十多年，其間大致太平。"]},
+yisu:{"b":1545,"d":1598,"k":"easia","en":["Yi Sun-sin","Yi Sun-sin","Korean admiral of the turtle ships","Turtle ship","He once beat more than 100 enemy ships with only 13."],"zh":["李舜臣","李舜臣","用龜船打仗的朝鮮將軍","一艘龜船","他曾經只用十三艘戰船，就擊退一百多艘敵船。"]},
+xuxi:{"b":1587,"d":1641,"k":"easia","en":["Xu Xiake","Xu Xiake","Chinese traveller who explored on foot for 30 years","Walking shoes","He wrote in his diary almost every night, even in caves."],"zh":["徐霞客","徐霞客","走了三十年的明朝旅行家","一雙草鞋","他走到哪裏，日記就寫到哪裏，連住山洞也不間斷。"]},
+shah:{"b":1592,"d":1666,"k":"sasia","en":["Shah Jahan","Shah Jahan","Mughal emperor who built the Taj Mahal","Little Taj Mahal","He built it as a tomb for his wife, Mumtaz Mahal."],"zh":["沙賈漢","沙賈漢","興建泰姬陵的莫臥兒皇帝","一座小泰姬陵","泰姬陵是他為亡妻建的陵墓。"]},
+arte:{"b":1593,"d":1654,"k":"italy","ud":3,"c":"d","f":1,"en":["Artemisia","Artemisia Gentileschi","Italian woman who painted strong heroines","Palette","She was the first woman to join the art academy in Florence."],"zh":["阿特米西亞","阿特米西亞·真蒂萊斯基","愛畫女英雄的意大利女畫家","一塊調色板","她是第一位加入佛羅倫斯美術學院的女畫家。"]},
+desc:{"b":1596,"d":1650,"k":"weur","en":["Descartes","René Descartes","French philosopher who said \"I think, therefore I am\"","Graph","The x and y axes you met at school come from his idea."],"zh":["笛卡兒","笛卡兒","說「我思故我在」的法國哲學家","一個坐標圖","數學課用的 x 軸和 y 軸，就是由他的想法來的。"]},
+poca:{"b":1596,"d":1617,"k":"namerica","ub":1,"c":"b","f":1,"en":["Pocahontas","Pocahontas","Powhatan chief's daughter who travelled to London","Shell necklace","She crossed the Atlantic, met the English court and never got home."],"zh":["寶嘉康蒂","寶嘉康蒂","到過倫敦的北美原住民酋長之女","一條貝殼頸鏈","她橫渡大西洋去到英國，見過王室，卻沒有機會再回家。"]},
+moli:{"b":1622,"d":1673,"k":"weur","en":["Molière","Molière","French writer of comedies","Two masks","He collapsed on stage while playing a man who only thought he was ill."],"zh":["莫里哀","莫里哀","寫喜劇的法國劇作家","兩個面具","他演一個以為自己有病的人，其實自己真的有病，演到一半就支持不住。"]},
+leib:{"b":1646,"d":1716,"k":"ceur","en":["Leibniz","Gottfried Wilhelm Leibniz","German thinker who built a calculating machine","Zeros and ones","He worked out how to count with only 0 and 1, as computers do now."],"zh":["萊布尼茲","萊布尼茲","造過計算機的德國學者","一串 0 和 1","他研究過只用 0 和 1 來計數，今天的電腦就是這樣運作。"]},
+hand:{"b":1685,"d":1759,"k":"ceur","en":["Handel","George Frideric Handel","German-born composer who wrote Messiah","Trumpet","He wrote the whole of Messiah in about 24 days."],"zh":["韓德爾","韓德爾","寫《彌賽亞》的作曲家","一支小號","整部《彌賽亞》，他只用了二十四天左右就寫好。"]},
+eule:{"b":1707,"d":1783,"k":"ceur","en":["Euler","Leonhard Euler","Swiss mathematician who kept working after going blind","Seven bridges","He proved you cannot cross all seven bridges of one city just once each."],"zh":["歐拉","歐拉","失明後仍然埋首研究的瑞士數學家","七道橋","有座城市有七道橋，他證明了不可能每道橋只走一次就走完。"]},
+qian:{"b":1711,"d":1799,"k":"easia","en":["Qianlong","The Qianlong Emperor","Qing emperor who stamped his seals on paintings","Red seal","He liked an old painting so much that he covered it with his own poems and seals."],"zh":["乾隆","乾隆皇帝","到處題字蓋章的清朝皇帝","一個大紅印章","他看見喜歡的古畫，就忍不住題詩，再蓋上很多印章。"]},
+kant:{"b":1724,"d":1804,"k":"ceur","en":["Kant","Immanuel Kant","philosopher from Königsberg","Pocket watch","The story goes that his walks were so regular, neighbours set their clocks by him. His city is now in Russia."],"zh":["康德","康德","住在柯尼斯堡的哲學家","一個懷錶","據說他每天準時散步，鄰居看見他就知道幾點。他的家鄉現在屬於俄羅斯。"]},
+cook:{"b":1728,"d":1779,"k":"britain","en":["Captain Cook","James Cook","English captain who mapped the Pacific","Ship's telescope","He made his sailors eat pickled cabbage to keep them healthy."],"zh":["庫克船長","庫克船長","畫出太平洋地圖的英國船長","一支望遠鏡","他要船員吃酸椰菜，免得他們患上壞血病。"]},
+watt:{"b":1736,"d":1819,"k":"britain","en":["James Watt","James Watt","Scottish engineer who improved the steam engine","Steam engine","The watt on every light bulb is named after him."],"zh":["瓦特","瓦特","改良蒸汽機的蘇格蘭工程師","一部蒸汽機","燈泡上寫的「瓦」，就是用他的名字來做單位。"]},
+goya:{"b":1746,"d":1828,"k":"iberia","en":["Goya","Francisco Goya","Spanish painter to the royal court","Hat with candles","He is said to have painted at night in a hat with candles on it."],"zh":["哥雅","哥雅","替西班牙王室畫像的畫家","一頂插蠟燭的帽","據說他晚上作畫時，會戴一頂插着蠟燭的帽子。"]},
+goet:{"b":1749,"d":1832,"k":"ceur","en":["Goethe","Johann Wolfgang von Goethe","German author of Faust","Colour wheel","He was so interested in colour that he wrote a whole book about it."],"zh":["歌德","歌德","寫《浮士德》的德國作家","一個色環","他對顏色很着迷，還專門寫了一本書來討論。"]},
+hers:{"b":1750,"d":1848,"k":"ceur","f":1,"en":["C. Herschel","Caroline Herschel","German-born woman who discovered comets","Comet","She found eight comets, and the king paid her a salary."],"zh":["卡羅琳","卡羅琳·赫歇爾","發現彗星的女天文學家","一顆彗星","她發現了八顆彗星，英國國王還付薪金給她。"]},
+hoku:{"b":1760,"d":1849,"k":"easia","en":["Hokusai","Katsushika Hokusai","Japanese artist of The Great Wave","Little wave","He was over 70 when he made his famous wave."],"zh":["葛飾北齋","葛飾北齋","畫《神奈川沖浪裏》的日本畫家","一個小浪花","他畫那幅大浪的時候，已經七十多歲了。"]},
+linz:{"b":1785,"d":1850,"k":"easia","en":["Lin Zexu","Lin Zexu","Qing official who destroyed the opium at Humen","Letter to a queen","He wrote to Queen Victoria asking her to stop the opium trade. It never reached her."],"zh":["林則徐","林則徐","在虎門銷煙的清朝大臣","一封信","他寫信給維多利亞女王，請她禁止鴉片貿易，可惜信沒有送到。"]},
+schu:{"b":1797,"d":1828,"k":"ceur","en":["Schubert","Franz Schubert","Austrian composer of hundreds of songs","Trout","He wrote more than 600 songs, one of them about a trout."],"zh":["舒伯特","舒伯特","寫過幾百首歌的奧地利作曲家","一條鱒魚","他寫過六百多首歌，《鱒魚》就是其中一首。"]},
+shel:{"b":1797,"d":1851,"k":"britain","f":1,"en":["Mary Shelley","Mary Shelley","English author of Frankenstein","Lightning","She began the story at 18, during a game to see who could write the best ghost story."],"zh":["瑪麗雪萊","瑪麗雪萊","寫《科學怪人》的英國作家","一道閃電","那年她十八歲，跟朋友比賽寫鬼故事，就這樣開始寫《科學怪人》。"]},
+hugo:{"b":1802,"d":1885,"k":"weur","en":["Victor Hugo","Victor Hugo","French author of Les Misérables","Cathedral","His novel about a bell-ringer helped save Notre-Dame from ruin."],"zh":["雨果","雨果","寫《孤星淚》的法國作家","一座大教堂","他的《鐘樓駝俠》大受歡迎，殘破的巴黎聖母院才得以重修。"]},
+ande:{"b":1805,"d":1875,"k":"neur","en":["Andersen","Hans Christian Andersen","Danish writer of fairy tales","Paper swan","He could cut beautiful paper figures while telling a story."],"zh":["安徒生","安徒生","寫童話的丹麥作家","一隻紙天鵝","他很會剪紙，可以一邊說故事，一邊剪出漂亮的圖案。"]},
+dick:{"b":1812,"d":1870,"k":"britain","en":["Dickens","Charles Dickens","English author of Oliver Twist","Bowl of porridge","At 12 he worked in a factory while his father was in prison for debt."],"zh":["狄更斯","狄更斯","寫《苦海孤雛》的英國作家","一碗稀粥","他十二歲就要到工廠打工，因為爸爸欠債坐牢。"]},
+vict:{"b":1819,"d":1901,"k":"britain","f":1,"en":["Victoria","Queen Victoria","British queen who reigned for 63 years","Wedding dress","She wore white at her wedding and helped make it the fashion."],"zh":["維多利亞","維多利亞女王","在位六十三年的英國女王","一件白色婚紗","她結婚時穿了白色，後來新娘也跟着穿白紗。"]},
+tubm:{"b":1822,"d":1913,"k":"namerica","c":"b","f":1,"en":["Tubman","Harriet Tubman","woman who led enslaved people to freedom","North Star","She used the North Star to find the way, and said she never lost a passenger."],"zh":["塔布曼","哈莉特·塔布曼","帶受奴役的人逃向自由的美國女子","一顆北極星","她靠北極星認路，帶過很多人逃走，還說自己從來沒有失去過一個人。"]},
+past:{"b":1822,"d":1895,"k":"weur","en":["Pasteur","Louis Pasteur","French scientist who showed that germs cause disease","Bottle of milk","\"Pasteurised\" on a milk carton comes from his name."],"zh":["巴斯德","巴斯德","研究細菌的法國科學家","一瓶牛奶","牛奶盒上的「巴氏消毒」，就是由他的名字來的。"]},
+twai:{"b":1835,"d":1910,"k":"namerica","en":["Mark Twain","Mark Twain","American author of Tom Sawyer","River steamboat","He was a steamboat pilot first. His pen name comes from a call used on the river."],"zh":["馬克吐溫","馬克吐溫","寫《湯姆歷險記》的美國作家","一艘河上輪船","他做過輪船領航員，筆名就是河上量水深時喊的話。"]},
+lili:{"b":1838,"d":1917,"k":"pacific","f":1,"en":["Liliʻuokalani","Queen Liliʻuokalani","last monarch of Hawaii and its only ruling queen","Flower lei","She wrote the song Aloha ʻOe."],"zh":["利留卡拉尼","利留卡拉尼女王","夏威夷唯一的女王，也是末代君主","一個花環","名曲《珍重再見》（Aloha ʻOe）就是她寫的。"]},
+tcha:{"b":1840,"d":1893,"k":"eeur","en":["Tchaikovsky","Pyotr Ilyich Tchaikovsky","Russian composer of Swan Lake","Nutcracker","He did not think much of The Nutcracker. Now it is played every Christmas."],"zh":["柴可夫斯基","柴可夫斯基","寫《天鵝湖》的俄國作曲家","一個胡桃夾子","他自己不太喜歡《胡桃夾子》，誰知後來每年聖誕都有人演。"]},
+mene:{"b":1844,"d":1913,"k":"eafrica","en":["Menelik II","Emperor Menelik II","Ethiopian emperor who defeated an Italian army","Lion","His victory at Adwa in 1896 kept Ethiopia independent."],"zh":["孟尼利克","孟尼利克二世","打敗意大利軍隊的埃塞俄比亞皇帝","一頭獅子","1896 年他在阿杜瓦打了勝仗，保住了國家的獨立。"]},
+gaud:{"b":1852,"d":1926,"k":"iberia","en":["Gaudí","Antoni Gaudí","architect of the Sagrada Família in Barcelona","Mosaic lizard","He knew he would not live to see his church finished. He said his client was in no hurry."],"zh":["高迪","高迪","設計聖家堂的西班牙建築師","一隻馬賽克蜥蜴","他知道自己等不到聖家堂完工，還說他的「客戶」（上帝）不趕時間。"]},
+tesl:{"b":1856,"d":1943,"k":"namerica","en":["Tesla","Nikola Tesla","inventor who championed alternating current","Electric coil","He was very fond of pigeons and fed them every day in New York."],"zh":["特斯拉","尼古拉·特斯拉","推動交流電的發明家","一個電線圈","他很愛白鴿，在紐約天天餵牠們。"]},
+qiuj:{"b":1875,"d":1907,"k":"easia","c":"b","f":1,"en":["Qiu Jin","Qiu Jin","Chinese revolutionary who liked to wear men's clothes","Short sword","She unbound her feet, learned to ride and wrote poems about swords."],"zh":["秋瑾","秋瑾","愛穿男裝的女革命家","一把短劍","她解開纏足，學騎馬，又寫詩歌頌寶劍。"]},
+luxu:{"b":1881,"d":1936,"k":"easia","en":["Lu Xun","Lu Xun","Chinese author of The True Story of Ah Q","Ink pen","He studied medicine in Japan, then decided that writing could heal people better."],"zh":["魯迅","魯迅","寫《阿Q正傳》的作家","一支筆","他本來在日本學醫，後來覺得要先醫好人的思想，就改行寫作。"]},
+agat:{"b":1890,"d":1976,"k":"britain","f":1,"en":["A. Christie","Agatha Christie","English author who created Hercule Poirot","Magnifying glass","She once disappeared for 11 days, and no one is sure why."],"zh":["克莉絲蒂","阿嘉莎·克莉絲蒂","寫偵探小說的英國作家","一個放大鏡","她曾經失蹤十一天，原因到今天仍然是個謎。"]},
+mist:{"b":1889,"d":1957,"k":"samerica","f":1,"en":["Mistral","Gabriela Mistral","Chilean teacher who won the Nobel Prize for poetry","School bell","She was the first Latin American to win the Nobel Prize in Literature."],"zh":["米斯特拉爾","加夫列拉·米斯特拉爾","得過諾貝爾獎的智利老師","一個上課鈴","她是第一位得到諾貝爾文學獎的拉丁美洲人。"]},
+meil:{"b":1894,"d":1961,"k":"easia","en":["Mei Lanfang","Mei Lanfang","Peking opera star who played women","Opera headdress","During the war he grew a moustache so that he could refuse to perform."],"zh":["梅蘭芳","梅蘭芳","演女角的京劇大師","一個戲曲頭冠","抗戰時他特意留鬍子，好推掉日本人的演出邀請。"]},
+earh:{"b":1897,"d":1937,"k":"namerica","f":1,"en":["Earhart","Amelia Earhart","American pilot who flew alone across the Atlantic","Red plane","She disappeared over the Pacific while trying to fly around the world."],"zh":["艾爾哈特","艾美莉亞·艾爾哈特","獨自飛越大西洋的美國女機師","一架紅色飛機","她想環繞地球飛一圈，結果在太平洋上空失蹤。"]},
+frid:{"b":1907,"d":1954,"k":"camerica","f":1,"en":["Frida Kahlo","Frida Kahlo","Mexican painter known for her self-portraits","Little monkey","She kept monkeys and parrots, and painted them beside her."],"zh":["芙烈達","芙烈達·卡蘿","愛畫自畫像的墨西哥畫家","一隻小猴子","她養了猴子和鸚鵡，還把牠們畫進自畫像。"]},
+tere:{"b":1910,"d":1997,"k":"sasia","f":1,"en":["Mother Teresa","Mother Teresa","nun who cared for the poor in Calcutta","Blue-striped cloth","When she won the Nobel Prize, she asked for the banquet money to go to the poor."],"zh":["德蘭修女","德蘭修女","在加爾各答照顧窮人的修女","一塊藍邊白布","她得了諾貝爾和平獎，卻請大會取消晚宴，把錢捐給窮人。"]},
+marq:{"b":1927,"d":2014,"k":"samerica","en":["García Márquez","Gabriel García Márquez","Colombian author of One Hundred Years of Solitude","Yellow butterflies","In his famous novel, yellow butterflies follow one character everywhere."],"zh":["馬奎斯","加西亞·馬奎斯","寫《百年孤寂》的哥倫比亞作家","幾隻黃蝴蝶","在《百年孤寂》裏，有個人走到哪裏，黃蝴蝶就跟到哪裏。"]},
+haud:{"b":1929,"d":1993,"k":"weur","f":1,"en":["A. Hepburn","Audrey Hepburn","film star born in Brussels","Film reel","She lived through hunger in the war, and later worked for children with UNICEF."],"zh":["柯德莉夏萍","柯德莉夏萍","在布魯塞爾出生的電影明星","一卷菲林","她小時候經歷過戰時飢荒，後來就替聯合國兒童基金會工作。"]},
+mlki:{"b":1929,"d":1968,"k":"namerica","en":["Dr King","Martin Luther King Jr.","American minister who had a dream","Microphone","He won the Nobel Peace Prize at 35."],"zh":["馬丁路德金","馬丁路德金","說「我有一個夢」的美國牧師","一支咪高峰","他三十五歲就得到諾貝爾和平獎。"]},
+gaga:{"b":1934,"d":1968,"k":"eeur","en":["Gagarin","Yuri Gagarin","first person in space","Space capsule","His flight around the Earth took 108 minutes."],"zh":["加加林","加加林","第一個上太空的人","一個太空艙","他繞地球飛了一圈，前後只用了一百零八分鐘。"]},
+leeb:{"b":1940,"d":1973,"k":"easia","en":["Bruce Lee","Bruce Lee","kung fu star who grew up in Hong Kong","Dance trophy","He was also a cha-cha champion in Hong Kong in 1958."],"zh":["李小龍","李小龍","在香港長大的功夫巨星","一個跳舞獎座","他不只會功夫，1958 年還贏過香港的查查舞冠軍。"]},
+maat:{"b":1940,"d":2011,"k":"eafrica","f":1,"en":["Maathai","Wangari Maathai","Kenyan woman who planted millions of trees","Seedling","Her movement has planted more than 50 million trees."],"zh":["馬塔伊","旺加里·馬塔伊","帶領大家種樹的肯尼亞女子","一棵樹苗","她發起的運動，至今種了超過五千萬棵樹。"]},
+pele:{"b":1940,"d":2022,"k":"samerica","en":["Pelé","Pelé","Brazilian footballer who won three World Cups","Sock ball","As a poor boy he practised with a sock stuffed with paper."],"zh":["比利","比利","贏過三次世界盃的巴西球王","一個襪子足球","他小時候家裏窮，就用塞滿紙的襪子當足球踢。"]},
+hawk:{"b":1942,"d":2018,"k":"britain","en":["Hawking","Stephen Hawking","English physicist who studied black holes","Black hole","He once gave a party for time travellers and sent the invitations afterwards. Nobody came."],"zh":["霍金","霍金","研究黑洞的英國物理學家","一個黑洞","他開過一個派對招待時空旅客，派對結束後才發請帖。結果沒有人來。"]}};
+// Events: year, guests who took part, English, Chinese.
+const EV=[
+[-509,[],"the Romans threw out their last king","羅馬人趕走最後一位國王"],
+[-480,[],"Greek cities fought off a huge Persian invasion","希臘各城邦擊退波斯大軍"],
+[-447,[],"work began on the Parthenon in Athens","雅典的帕德嫩神廟動工"],
+[-404,[],"Athens lost its long war with Sparta","雅典敗給斯巴達"],
+[-356,["alex"],"Alexander the Great was born","亞歷山大大帝出生"],
+[-323,["alex"],"Alexander the Great died in Babylon","亞歷山大大帝在巴比倫去世"],
+[-279,[],"King Pyrrhus beat the Romans but lost far too many men","皮洛士打贏羅馬，卻傷亡慘重"],
+[-264,[],"Rome and Carthage went to war for the first time","羅馬和迦太基第一次開戰"],
+[-221,["qins"],"Qin Shi Huang united China","秦始皇統一中國"],
+[-191,[],"Rome beat King Antiochus III at Thermopylae","羅馬在溫泉關打敗安條克三世"],
+[-146,[],"Rome destroyed the city of Carthage","羅馬摧毀迦太基城"],
+[-138,["wudi"],"Zhang Qian set out from China to explore the west","張騫出使西域"],
+[-91,[],"Rome's Italian allies rose up against it","羅馬的意大利盟友起來反抗羅馬"],
+[-55,["caes"],"Roman soldiers landed in Britain for the first time","羅馬軍隊第一次登陸不列顛"],
+[-31,["augu","cleo"],"a sea battle at Actium decided who would rule Rome","阿克提姆海戰決定了誰是羅馬的主人"],
+[70,["vesp"],"a Roman army destroyed the Temple in Jerusalem","羅馬軍隊摧毀耶路撒冷聖殿"],
+[79,["vesp"],"Mount Vesuvius buried the city of Pompeii","維蘇威火山爆發，掩埋龐貝城"],
+[105,[],"Cai Lun showed the Han court a better way to make paper","蔡倫改良造紙術"],
+[132,[],"Zhang Heng built a device that could detect earthquakes","張衡造出地動儀"],
+[166,["marc"],"travellers claiming to come from the Roman emperor reached China","自稱羅馬使者的人來到漢朝"],
+[208,["caoc","zhug"],"a great river battle was fought at Red Cliffs","赤壁之戰爆發"],
+[410,[],"the Goths looted the city of Rome","哥德人洗劫羅馬城"],
+[451,["attl"],"a great battle stopped the Huns in what is now France","匈人大軍在今天的法國境內被擊退"],
+[476,[],"the emperor in Rome lost his throne, often called the end of the western empire","羅馬皇帝被廢，一般視為西羅馬帝國滅亡"],
+[493,["theo"],"Theodoric the Goth became ruler of Italy","哥德人狄奧多里克統治了意大利"],
+[563,[],"Saint Columba founded a monastery on a Scottish island","聖高隆在蘇格蘭小島建立修道院"],
+[618,[],"the Tang dynasty began","唐朝建立"],
+[641,[],"Princess Wencheng travelled to Tibet to marry its king","文成公主入藏"],
+[751,[],"a Tang army lost a battle to the Arabs at Talas","唐軍在怛羅斯敗給阿拉伯人"],
+[755,["yang"],"the An Lushan rebellion broke out in China","安史之亂爆發"],
+[800,["char"],"Charlemagne was crowned emperor in Rome","查理曼在羅馬加冕"],
+[868,[],"the oldest dated printed book that survives was made in China","中國印製《金剛經》，是現存最早有明確日期的印刷書"],
+[1010,[],"Vietnam moved its capital to what is now Hanoi","越南遷都到今天的河內"],
+[1054,[],"astronomers in China saw a new star shining in daylight","中國的天文官看見一顆白天也發亮的新星"],
+[1066,["will"],"William of Normandy conquered England","諾曼第公爵威廉征服英格蘭"],
+[1099,[],"Crusaders captured Jerusalem","十字軍攻陷耶路撒冷"],
+[1127,[],"the Song dynasty lost northern China to the Jin","金兵攻陷汴京，北宋滅亡"],
+[1163,[],"the first stone of Notre-Dame in Paris was laid, or so tradition says","相傳巴黎聖母院在這年奠基"],
+[1187,["sala"],"Saladin captured Jerusalem","薩拉丁攻下耶路撒冷"],
+[1206,["gen"],"Genghis Khan united the Mongols","成吉思汗統一蒙古各部"],
+[1215,[],"King John of England agreed to Magna Carta","英格蘭國王約翰同意《大憲章》"],
+[1222,[],"the University of Padua was founded","帕多瓦大學創校"],
+[1258,[],"a Mongol army destroyed Baghdad","蒙古軍攻陷並摧毀巴格達"],
+[1274,["kub"],"a Mongol fleet tried to invade Japan","蒙古船隊攻打日本"],
+[1279,["kub"],"the Song dynasty came to an end","南宋滅亡"],
+[1309,[],"the popes moved to Avignon in France","教廷搬到法國亞維農"],
+[1321,["dant"],"Dante finished the Divine Comedy","但丁寫完《神曲》"],
+[1347,[],"the Black Death reached Europe by ship","黑死病隨船傳到歐洲"],
+[1368,["zhu"],"the Ming dynasty began","明朝建立"],
+[1405,["zhen","yong"],"a huge Chinese treasure fleet set sail for the first time","鄭和第一次下西洋"],
+[1420,["yong"],"the Forbidden City was finished","紫禁城落成"],
+[1431,["joan"],"Joan of Arc was put to death","聖女貞德被處死"],
+[1443,["sejo"],"a new alphabet was created for Korean","韓文字母誕生"],
+[1453,["mehm"],"Constantinople fell to the Ottomans","君士坦丁堡陷落"],
+[1455,["gute"],"Gutenberg's Bible was printed","古騰堡印好了《聖經》"],
+[1492,["colu"],"Columbus crossed the Atlantic","哥倫布橫渡大西洋"],
+[1498,[],"Vasco da Gama sailed around Africa to India","達伽馬繞過非洲，到達印度"],
+[1504,["mich"],"Michelangelo's David was put up in Florence","大衛像在佛羅倫斯豎立"],
+[1517,[],"the first Portuguese ambassador reached China","首位葡萄牙使節來到中國"],
+[1519,["mage"],"Magellan set out on what became the first trip around the world","麥哲倫出發，船隊後來完成首次環球航行"],
+[1533,[],"Spanish soldiers killed the Inca ruler Atahualpa","西班牙人處死印加皇帝"],
+[1543,["cope"],"Copernicus's book on the Sun and planets came out","哥白尼發表日心說"],
+[1557,[],"Ming China let the Portuguese settle in Macau","明朝准許葡萄牙人在澳門居住"],
+[1571,[],"two great fleets fought at Lepanto","勒班陀爆發大海戰"],
+[1582,[],"the Pope introduced the calendar we use today","教宗頒布今天通用的公曆"],
+[1588,["eli"],"the Spanish Armada sailed against England","西班牙無敵艦隊攻打英格蘭"],
+[1592,["yisu"],"Japan invaded Korea","日本入侵朝鮮"],
+[1601,["ricc"],"Matteo Ricci entered the Forbidden City","利瑪竇走進紫禁城"],
+[1603,["toku"],"Tokugawa Ieyasu became shogun of Japan","德川家康成為幕府將軍"],
+[1607,["ricc"],"part of Euclid's geometry was published in Chinese","《幾何原本》前六卷中譯本出版"],
+[1620,[],"the Mayflower sailed to America","五月花號開往美洲"],
+[1632,["shah"],"building work began on the Taj Mahal","泰姬陵動工"],
+[1644,[],"the Ming dynasty lost Beijing","北京失守，明朝滅亡"],
+[1660,[],"scientists in London founded the Royal Society","英國皇家學會成立"],
+[1666,[],"the Great Fire burned much of London","倫敦發生大火"],
+[1683,[],"an Ottoman army failed to take Vienna","鄂圖曼大軍攻打維也納失敗"],
+[1703,["pet"],"St Petersburg was founded","聖彼得堡建城"],
+[1707,[],"England and Scotland joined to form Great Britain","英格蘭和蘇格蘭合併"],
+[1716,["kan"],"the Kangxi Dictionary was published","《康熙字典》出版"],
+[1742,["hand"],"Handel's Messiah was sung for the first time","韓德爾的《彌賽亞》首演"],
+[1755,[],"an earthquake destroyed much of Lisbon","里斯本發生大地震"],
+[1776,["wash","fra"],"the United States declared independence","美國宣布獨立"],
+[1783,["fra"],"people flew in a hot-air balloon over Paris","有人坐熱氣球飛過巴黎上空"],
+[1789,[],"the French Revolution began","法國大革命爆發"],
+[1796,[],"Edward Jenner tested his smallpox vaccine for the first time","詹納首次試種牛痘，預防天花"],
+[1804,["napo"],"Napoleon crowned himself emperor","拿破崙加冕稱帝"],
+[1815,["napo"],"Napoleon was defeated at Waterloo","拿破崙在滑鐵盧戰敗"],
+[1822,[],"Champollion worked out how to read hieroglyphs","商博良破解古埃及象形文字"],
+[1825,[],"the first public steam railway opened in England","英國第一條公共蒸汽鐵路通車"],
+[1842,[],"the Treaty of Nanking gave Hong Kong Island to Britain","《南京條約》簽訂，香港島割讓給英國"],
+[1859,["dar"],"Darwin explained evolution in a new book","達爾文出版《物種起源》"],
+[1861,["linc"],"the American Civil War began","美國南北戰爭爆發"],
+[1869,[],"the Suez Canal opened","蘇彝士運河通航"],
+[1876,[],"Alexander Graham Bell spoke to his assistant by telephone","貝爾用電話和助手通話"],
+[1889,[],"the Eiffel Tower opened in Paris","巴黎鐵塔落成"],
+[1893,[],"New Zealand gave all adult women the vote, a first for a self-governing country","紐西蘭成為首個讓所有成年女性投票的自治國家"],
+[1896,[],"the first modern Olympic Games were held in Athens","第一屆現代奧運在雅典舉行"],
+[1903,[],"the Wright brothers made the first powered aeroplane flight","萊特兄弟的飛機第一次飛上天"],
+[1911,["suny"],"a revolution broke out against the Qing dynasty","辛亥革命爆發"],
+[1912,[],"the Titanic sank","鐵達尼號沉沒"],
+[1914,[],"the First World War began","第一次世界大戰爆發"],
+[1928,[],"Alexander Fleming discovered penicillin","弗萊明發現盤尼西林"],
+[1945,[],"the United Nations was founded","聯合國成立"],
+[1953,[],"climbers reached the top of Everest for the first time","人類第一次登上珠穆朗瑪峰"],
+[1961,["gaga"],"Yuri Gagarin became the first person in space","加加林成為第一個上太空的人"],
+[1969,["arm"],"astronauts landed on the Moon","太空人登陸月球"],
+[1989,[],"the Berlin Wall came down","柏林圍牆倒下"],
+[1994,["mand"],"South Africans of every race voted together for the first time","南非舉行首次不分種族的大選"],
+[1997,[],"Hong Kong was returned to China","香港回歸中國"]];
+// Parts of the world where guests were born or lived: longitude, latitude, English, Chinese, article.
+const LANDS={"easia":[112.0,34.0,"East Asia","東亞",""],"steppe":[104.0,46.5,"Mongolian Plateau","蒙古高原","the"],"seasia":[105.0,15.0,"Southeast Asia","東南亞",""],"sasia":[78.0,22.0,"South Asia","南亞",""],"casia":[65.0,41.0,"Central Asia","中亞",""],"wasia":[50.0,33.0,"West Asia","西亞",""],"anat":[33.0,39.3,"Anatolia","安納托利亞",""],"aegean":[23.5,38.5,"Aegean","愛琴海一帶","the"],"sicily":[14.2,37.4,"Sicily","西西里島",""],"italy":[12.0,43.0,"Italian Peninsula","意大利半島","the"],"iberia":[-4.0,40.0,"Iberian Peninsula","伊比利亞半島","the"],"weur":[3.0,48.0,"Western Europe","西歐",""],"ceur":[14.0,50.5,"Central Europe","中歐",""],"neur":[10.0,56.0,"Northern Europe","北歐",""],"eeur":[38.0,56.0,"Eastern Europe","東歐",""],"britain":[-2.0,53.0,"Great Britain","大不列顛島",""],"nafrica":[22.0,29.0,"North Africa","北非",""],"wafrica":[-5.0,13.0,"West Africa","西非",""],"eafrica":[38.0,5.0,"East Africa","東非",""],"safrica":[21.0,-20.0,"Southern Africa","非洲南部",""],"namerica":[-92.0,40.0,"North America","北美洲",""],"camerica":[-97.0,19.0,"Mesoamerica","中部美洲",""],"samerica":[-62.0,-12.0,"South America","南美洲",""],"pacific":[-157.0,20.5,"Pacific Islands","太平洋島嶼","the"]};
+
+// 25 different ways to deal 196 of the 200 guests into 28 meals. Each pair of characters is a guest (base 36); each table is in its one right order (or its mirror).
+const SETS=["090124520k4k103i3n1n51582z124f053m1h3y001p3l1o0c3s1a3f1j1514462a4e0q5e2b4g0o3j130x0y2q2r3w3u370n4j4121592i3v3h4h08064l0j1l1g3d0w2w1k4t2n5a230v0t0e451f54503o3q160z2o2j403t1t182t0u4i0h1r3r3c4z5b39223p0g4d5d532g303e42441c2d0i2h31383g4b47555c073k5j021e35342e4n4w571i1w3z33201x4m4v3b1d2u2v1y290l0a0b17031v1u0r2p365f2l2k040f2x4p4s26271s1q1z3x3a4c0m4o1b112y4r4x2m1m32192c2f5i5g0d494a255h564u4q28430s","2e3l3m1834151z13383s5a5j4r504e4b0u0t555g5h1q351a4h1k4t2j5c2q4x3g3p3w1v3z1f1b370n4w4y3q2344582o0z0l422103391d4o0i2x3r2r2n4i3o3n480b143u3x2c062z3c49295d53100y122y2d4c1h1i284g4j3j0p5731564k4l4041273033173f1c2g0m4f1p1s3t1w2m0k3k201r2l0r1u4302071l0h054a19013v2w540q5b450f11471j3e4u4q082t0s3h3i2p0e261e1n0425245f5i0w0x1g3d3y1x2h2k1y1o1m32163a4m4d2a3b4z595e4s2i2u2s360c0d2f4n22002b0g0a0j0o511t462v0v","0i1x3w3p0z2l2q4w563v314a491z3k0q2p423f0x0y4z3j3i3n1m47370u2t3e4j2c1f1k4d4t5220171e39321a1n4s4p585h23414f0g1l5c592k403z1w0s0w2v3b2z302b0h3l1o2y104k0n224307093o245f2r2j29211u5g2o4x3g0l504n34191s2w1g3q1p0o0e014h54515b5d1y443r1q5i530m2e3u1t2x2u0t0j5j3m0d0c3y0027264m0k053d3x1v28462m2i3t3s03480r2n064i2f1c13122s364l4o555e4c4b0v084g2d4y4v1h1j11141r0a0p4u4q2g4r023833182a5a571i1b353a45151625044e1d3h","111b3m3k1v1z420718171e392o2p031s0c1o374i4o0u0t4t4p3c3t1r3d454758564d4e2u432720295d533q2y2x0p4n3436351q3p0l500k5j0w0x13302g2j3l265c2r3r3b2c4g2v2t0s1l4r0n2n120v3o3z3x1u1g5f5g2m4s1y3y1933163g4x545h5i49050h0i2f1c2z5a4a2b4f1x1w1k3u2e0m102w3f3a4u4v0a0b323n3i082h2i02480r5e4k3e1j46231a154j2d4w571i0d384y550g1n1p2s0y3s2k4b0f0z5b2q1d3h3121014c042l3v0o4q28441459520041064h1m09510q22244l0j3w1t3j0e4m4025","590p1w3v1s302f5c55463u1v4n0i3l14311q0a3z262y102w4h4i4s561o2v122z4p4t5345381r1m3m0k4u2t0w0x2x4c0e4d3j0j2h284a5a2q1j0d4z4w0m06372s0y0z1t582n4q2l3n3o241u1x4e440g043s330v0t321i3c49050q0r020f2r5g1l4m403t1h2a4f4j21203d3p1p275b5d0h2d3r0b5f502k1y4y545h5i3y1a230u0s1g410016152u351c13512o5e572j3g1e1d480c341843421n3q2b3k5j0o4o47013x1z19034b4x2m07392208094v2g3w1f1725522i0n4g4l290l3b3h3i36111b1k4r4k2c3a","4m4j423b1i3114154c482m4s0t0v5h4w4r2e371d3r2t0w3o093x1x0n3j0506081p36344a2y1c3f3g5d5f1n3t3s525b1g1u594v1727472v0y1r034b4i4o3c3d33192c4n4x552z30131t3v2l0q0i0l1z1v3u460e4k0r2r2j20014h0s2f3y3a351b2w100d54535c262325572a4p0k022240392o4y4d1y1w1j1q3h3m3l2k511a5e0m0j4t4z2x1m3i0o2g3w3p3q1s5i5a290h1k1f1e121144073k2n2p490z0x5g56504q4121323n1l183e1o0c0b0a45284f4u2h4g0g432u0u0f382b2d2q5j2i580p3z4l044e2s","1e1f461y4x2o5e4w0m0g1l3n3o330y2t183m3l4s2l1p1r3v3e3f4o4y3a3b1k4t524a302b381n1o0c0r5g04050l15321i0x1z1627260j2i50400i4j4u2m1t3d3x4c0e4d4e1d1g0a01202y2d4r2p552q5i3y1v4n4f1110535d4b45091m2a292j4z1a3536374125192x544m0k423t0b3q5b1q3r1h2c0h2k235c0t0s0d3u2e4g1b47020o4l5a592r580p3j3i2s0w2h0n4h1u1s575j5h5f2400142v0u0822441w51564k3s311j1c2g4v2n34280q3k07131221173g3h432u0v39493p3w2f4i06030f3z1x4q4p2w","1s073c1e392o5f3a0d47260420325d2p523s382x0s3y5i2q2j0o2s121g27001x4k2g5e0u3o3p0g0m592r2a1l4t4z1a352u2k4y2d2b0b0a154w571m3m3k3u1434284f4j4o1f3x0w0x1b3l1n2c2f210c1o094h0h4d3t13434006054r5a5g1h0z0y4b2e3w1t0l294s531036374q4l23024c1v1w182t0t5c0q4p2m2n4e3i3j1903481k564v0n0i3q330v2v1y4x0p16452l541d4g4m0k4n083n1j3f0f3z171r3v0j2h500e4u513b2w1q1p5j3e3d49463h314i415b582z304a1z422i551c2y1125013g1i1u0r5h","5c59243o091q1s3j0246370i2d0r112y16455b2q0m35011h484d4s2o041n1a2b502g2f1b1t49054j4m084r4t5223440d3a0y0x3m3l0h2c3x4c134o4g2n2l394b0u0t1k2m510l4e4n4k102x3h3n3419423v1j555e5j5a25330s1w1z0z0a3s40280e4y1y3y3p1m1r302r181d383g294l4w5h5d4x0p472v2t3k1l4u2p5731003u2e2j535g3f1e2i0n223z0f2a2z360c5f582w0w125i0q2k4a174h1i3t3d3e56541u1v151o3q0b3r3w1x1g0g4f4i0v2s3i064q0o1p27432u3b4v2h412003260j0k4z1f073214","0608093x3w3v322g2r551h4222395j4u2623160l2a0y102y3r5g5a524x0o1p1q1j1t2c3q17010e0h4o1c0i4m4v2x1d2s0u2t3e2i0p4541403f0d1s334i37363u1u0b383j4r2f1112131l4y2h4e2w1b1o1n4d0t2u0k4k1x1z19180s4w2j3l3m0g1e353d0f295d583h3i00311m3p4z592d0m4n502l0z1w1k3t3b2z304a2k4t4q4g05490a1r215e2o2m484b0w2v573n3o4l3s2728434h4c04201v3k340325244j0n2n153c1g5b0q4f2b3z3y5i564s4p472e0j5c5h541f3a0c5f2p02460x0v07441y3g51530r","0s471y3x1e35340i4j3e3d0a3q30100z494b2e442z3r43021514330w3u1s1a4h2f4w5h393b2c50562p3i4d4x534c0d0x2v0n28453f2w0y0u060l3j0o4p1g5b3w2m2q5d29031p5f2o2j0038131m193c555e0m4n371b3h3121014v4r5g1j1r3s523o1n2u0v4i0j1l1w3t4q4k0e4y57071h3y1v3k3l461d2s1625401x1u0r5c3a2x2a2b232k4t2d0h4u511f1i1q4l4a2741083n2l12111o090p2n2r0c3v420g540q2h183m5j5a201z0f2t0t4s2g59481t2y1c4o0k054e364m2i4z3z240b325i581k26043g17","1o084f2a3r30000k4j5f5a3d0a1r3e1j4p0i2b030f3x0d1l3l37363i211s2w4o4t2o5b2p561k474a383t120t4s0n2c1h462s0v4b023c2m4y13443u3v5j0q2h2q5i3y3j4r4m4g5c571m1t1y2v2t420j2f3w1x530r0e4k4i22393b3p1423430p0l053k271a091q2l4u0o1v340c0b160140504w5e5d3g1w2z112e0h550s0u2u4q2i543f19330w4l2j4z3a351b1i45494d2k20241u5g3h3215514x04181d1e0z100m2d5h2r1c1f4v4n4e3o1p174h58592g2n5226481g3q312y2541284c0g070y0x3m3n1n293s","3k3m3f42222h2b3z3x1u550h4n393a1a1b582p0e261e3b4803312l2o4627323n1n4s504d2k4w4c0a0b211g54514u2e4g3i5e2g4r1l131z1v3d3p3w1x372v0v525a5f0l4h1i1r0j2i2u0u3o3q200w0t4y4o1d4e4f5g2q2n4t0o2s2t3534184p4k023y5c5d044a383c3h5b2m1w1y4b33230s1t3t3s25414m5h5j3v1s1p090z153g4x53592443160g1m3l3u0c361q2a2900192c2d5i0r4j0i08073r1o142z1h452840301701471j3e0k122y2r572w0d3j0n0m05490p0x0y0q064l2f1c2x104i4q4v561k4411","2t2z48452c504s1425240r2d0n4t360c0b27023x5a182m2k3l3n3i2s2i0e2822201w0z5h5b553h31002949473m0q2h4u3v0837440g510o4l23404q0j1k3c4z4m4y5813173q3o5g2x0l4f4k2f301r1p3p1t1y2j4w062n541h3z211s3s1q1m1l0h5d5f1j3f1n4b0v2v111c2w0w4i4j595e2l3903043g091o430d3y5i564x3k2o5c4d2e4o3b013a3832074p0k52164v4n1v3u1b1i0s0u123e3d0f4e102y2g0p4h0i411g0x334a050m532u35341542461d0y0t264c0a3r3w3t1a2b2a575j4r191f1u1x4g2p2r","2t181l5c2r523o3h0p4u4j0c3s200v2v141r0a3x1x5a2l1s170g06372s4e080754513z34221z2x1d2p574l0i0q560e431h3k1v1u3f4z504q2z13420j2d0r5h2g4s4i2b23473u3m2m2f0m4f41454d4b0x3r1p383a5e534v1f0s0t2u150l295d5b1g1b041y3y01240b3q351q093j052q5i0o4w58464a191e33215f5544021n102y1c1k264c3t0n28493p3w3v3e4y2k3l3n2a1w0z2h4k5j5g0d0f034t2j00322w0w0u3b4h4r0k2n40250y12111o1m1t3d1j3c2c2e4x2o394g4n2i59482731363i3g1a304p4o","0i2d2m0g19341v4f081p3s4o555e0t4m4q2b0542241n0f0333183r1q0744372h4k3j3i5i5f0l514s0e272t0w3o3p4z4r3v3u3k1l584v01414l4w572r1c1h3a364g22211u0p561i1k0j0o4e0q5h3q0945394n0m2q1f13122s2p2j402u2v142z1w2c064j4u50541d383x2g4x3l1b4323170u0s4p0n0h5c3y3e5j5g3h1s3t495226482w101x4i4y4d292532151e303w1t0z0y4b5d1g3c1z352i590c3g02463m3n1r200v0x3b1a2y2f0k311j0d4c0r2n4t5b532k2e112x3f3d3z00042a471o2o2l1m4h164a28","0u122z0g512n403o4b4a5a2m1h1e2j5b451f1i1s0c5j4v3d1g4414300h3l3u1t3p3q324l26014z573h0s4m4g2s0w0x3c4c03253z3x1y1b4p393b1z211p2p5c3w2g2h28023j3i0841201w3v0e4y5f5g0p4x2e113631193y1u4j0o504u4n4i0y2t181m3n1j130l29522o3k1v1x00174h463g1n1o471c352u5i0q0n4k3e3f09341a330v0t562q5h5d2k232448493t381d4o2i595e3m430f4d4t53104e062d0j1k542l2v374q0k052a1r2c2x554s043s1q22424r1l3r2r0r07584w0m2b160z150a0b2y2f0i4f","1o3l5d5848263z3q252k0p1w3u3k392243134c0m4l0i28341b1g3d3y0u2v2e0h0l3f540j5c5a2m3b1e352g4k561k460f3a4g2n2i2u0t1l1i0e2p4e4h3p3o0y3i3j1f1m575f214r2j4a2b2c3c44454b294o2z2t2s2y383x1u1j3e5j504s4d490d3s1r181h4z5b5i2f0n110c4j4f0q5g1c120w0x3h2l52042x0a1p084i050k532r3w1y14170936154v4q40232730201v4n0o1d0s322a0g3g4x2o5e1z01030b0r4w4t102w1t024u2h371x4m5547423t1s0z1a31074p4y592d06410016515h0v33191n3n3m3r","3y1z3534361d442225174h545h5i3e3j0f2a2m505f2g0o56571j18195c2o2k3g0a3r3w3x09084n4u262437060g1u3v32333b2x104k4l4w0q1r1p4g0l1f4p4y4t4m0m4c3p3q21050k523o0s47011k1l3n1s2y2r2n1m3h3i4e0n2f30311a0p4x4b0u0t2b0h4o1i1q3a3d4j4f284a233z1h0c0r5a2i0j2c163m48041n38391v534s0e270b3t1e20424z2q3k3u1o4i4r5j5b45131c0w2u431w512h0i59581g410203142l5d1y1t2z2t2s150d073l2e2d5e0v12111b3f49290z0y2v465g2p2j2w3c4v4q1x003s","594w2k4d493b3m1b44451n4x2g300w2s1p09512h4q3h3f193428064k0n413z3t1r5754472z2t0u4i4r0o4e4m4v3y5i5g46294a2b2c3c073n050g1c2f5c5f500k2i353a0f481i1o1y1x210b0a4c3q5b5d0h0l1h0x3i3g3l1m3r2d5e5h2o551d1e1731391v3w2r560216360c1s001z4h2m0r2l3233184p0i030e4t4o2w0y2u3o3p131420404n120t0s582p4g0811153d1g274b2j3v422x10530q3k1q2a044s4z1a2y3u3x3j3e1j43224j1u1f0126525a2q5j4u4l23380z253s0d1l4y0m4f0j1k0p2n372v0v","022c062a18341v502m1i3g3z260t5a23011e1d0s3o193c485f0q4s4r43585j3v32330w3a45270b0r2p4k2w3r30164c284m2s3i3j0d1l4y532e4d0f1t3h575b3k1k0p1n4b0u2t14441g3d0l4e362v3l29203x3w4p1z0a3s2j0o2f5i3f09081x214j051542474o4q2n5e4a2522371o3p3b1j1c2d594z2k045d2o39381f1u0c4i0v2u2i4v0g1b2r5224414f0m103q1s3u4654513y5h563e2z2x1a353t171p1q1m3m4x112y030e5c5g074l0h1y1w0z0y12312l4w2h4g4h1h3n1r2b0i0j2g2q4913554u4n4000","4a48584v4t0t0u3t3y5c2q52044e2p052b3q091z3w360c3u1b3h3g0h590q0k0j1k3f0z1q3p3z21274b5d1r3s40243o0y2u2z4o2c1n1o2v0v0b321502220i2f5i5a2k4s26461d1f1l0e3v2l4w4q0628453b1j3e5j290l1e35432m4y0s0p0o0n2d30311p383c54570r0m14034c2x4p2r5h53102y13443l3k3d492a55502h4k2g4u4j4i37471h3m0d0f4d1y11125e2n4n1v1w19255g071s00014z4r1m4h2e2j2o393442414g2s0w2w1i1c1u5f5b5116232t180g3j3i3n084f1x3x17330x3r1g1t1a204l4x56","1r1j1l4t4v0z0y26480g383q1q3n251p3i3j1w580q3r2g2j4d493a353x0d1d4e064k0j3l071t0c362s2u0u122z2x425j2r23274c2d0n37115e0m0h1k0p1a344p47141s3t1z22102w2a29403z3d451n5d0r4y2m0x4i2h4w573h3c170s1g5b2n2k20215c563v3w2y0b0a010l5f5g544s1y2v1o3p164a5a2q391v3y3g2e4o3m1x4f4h093o0w2t3k3u440e2i4q08244l4m2802515h0k2p4g2c0f431m0v333s044x2o5i500i2f1c3b15314r4n41461u59520o4j2b191f55531e3f1i32034b052l4u3e18133000","1c3c1623220n0j525b3q1n1y1b3m193g4x54462v0v0z132m2k4b0u0t1g1t1v282n0r4j295d2r2d2c0p1m123e3d0f261k4p1h48594y4u2f302z1d37413z3j4r3u1w4h062h2i2u0w0s1f42211x0i360c0d0g4f4n2g393b0a1p4g0m4w0901245f5a3s2y2p4v3f1i3n3o0y33321j2x4z0k3k34182t2s0o5j5i0l3x001s2w55565c0h04030b3r3w353a4c0e4s4o1u404i2b141o3p494k2e443h1q1z3y0x5g571r204l4t1e1a4a4d1l585h4e2a432517512o530q053v3127454q502l0747023t5e2q2j3l111538","5e5g0g022i2u0v3n2l2r3w1w3g4d2b23041y1t4p4y3e2p5200160l2a120w0s44223z4z2z3f45410i4k101z01462e4s2o0r08064j0e0t0y0x3j0j0n2834182t2h2n590c150f274v0z391d1l5c5a1g5b4w4l4i4e361i2w2v112y1a3x1e1f1j310329053s14374n4u2m1c0m4f50551m1r210k4r2d300b0a093p3y5i2q2g4q4g5f5h54134c4a1s48243o1p1q574x3u3l5d583b19352s3i3h0d1n2k533v564m2c49473r0h4t512x1u1v3k1x0q5j0o2f4h3c0u4b2j25431h3d3332074o40423t3a383q1o1b1k26"];
+const IDS=Object.keys(GUESTS),setOf=n=>{const o=[];for(let i=0;i<SETS[n].length;i+=14)o.push([0,2,4,6,8,10,12].map(k=>IDS[parseInt(SETS[n].substr(i+k,2),36)]));return o};
+// Place of each guest in the two picture sheets, gifts.webp and faces.webp.
+const GI=["ada","arch","aris","arm","asho","augu","aus","bac","banz","bash","bee","boli","bott","caes","caoc","cath","cerv","chop","cix","cleo","colu","conf","cope","curi","dant","dar","dufu","ein","elea","eli","epic","fibo","fra","gal","gand","gen","gogh","gute","hadr","hann","hil","ibn","joan","just","kan","kepl","kub","leo","liba","linc","liqz","mage","mand","mar","marc","mehm","menc","mich","mone","moz","mura","napo","new","nigh","nzi","ouya","pet","petr","plat","poly","raph","rem","ricc","rumi","sala","sejo","sha","socr","soph","suik","sul","suny","sus","tago","turi","ulug","verm","vesp","viva","vol","wash","wucs","wudi","wuze","xuan","yong","zhen","zhu","zhug","zuch","agat","akba","alex","alfr","ande","arte","arya","attl","aver","baij","bede","biru","cato","char","chau","cice","cook","desc","dick","durr","earh","eule","fran","frid","gaga","gale","gaud","giot","goet","goya","hand","haud","hawk","henr","hero","hers","hipp","hoku","hugo","hypa","isab","jaya","kant","kind","leeb","leib","lili","linz","lshi","luth","luxu","maat","mans","marq","meil","mene","mist","mlki","moli","neza","ngue","nobu","omar","ovid","pach","paka","past","pele","poca","ptol","pyth","qian","qins","qiuj","quyu","schu","sene","shah","shel","shen","sima","suiw","taiz","tcha","tere","tesl","thea","theo","timu","toku","tubm","twai","vict","virg","watt","went","will","xuxi","yang","yisu"];
+const key=(a,b)=>[a,b].sort().join('-');
+// There was no year 0, so BC years move up by one before any sums.
+const Y=y=>y<0?y+1:y;
+const shared=(a,b)=>Math.min(Y(GUESTS[a].d),Y(GUESTS[b].d))-Math.max(Y(GUESTS[a].b),Y(GUESTS[b].b));
+// What guests do: [one of them, several of them, Chinese, who].
+const FIELDS={"royal": ["Royalty","royals","王族","sul eli gen kub zhu nzi kan pet cix asho wudi cleo augu vesp hadr marc just suik wuze elea yong sejo mehm cath qins theo thea suiw taiz paka yang char alfr jaya mans neza pach isab henr akba shah poca qian vict lili mene"], "army": ["Commander","commanders","武將","hann caes caoc sala joan napo alex attl will timu nobu toku yisu"], "lead": ["Politician","politicians","政治家","zhug wash boli linc suny mand cato cice went ngue linz"], "poet": ["Poet","poets","詩人","sus liba dufu liqz rumi dant petr bash tago quyu virg ovid baij omar chau mist"], "write": ["Writer","writers","作家","sha vol aus soph mura ouya cerv moli goet shel hugo ande dick twai luxu agat marq"], "art": ["Artist","artists","藝術家","leo rem bott mich raph verm mone gogh giot durr arte goya hoku gaud frid"], "music": ["Musician","musicians","音樂家","bac hil moz bee viva chop hand schu tcha"], "sci": ["Scientist","scientists","科學家","new dar ein curi wucs biru shen past hawk"], "math": ["Mathematician","mathematicians","數學家","ada zuch fibo turi pyth hypa kind leib eule"], "sky": ["Astronomer","astronomers","天文學家","gal ulug cope kepl ptol arya hers"], "think": ["Philosopher","philosophers","哲學家","conf socr plat aris menc epic sene aver desc kant"], "hist": ["Historian","historians","史學家","poly banz hero sima bede"], "heal": ["Healer","healers","醫護人員","nigh hipp gale lshi"], "trek": ["Explorer","explorers","探險家","mar ibn arm zhen colu mage xuxi cook earh gaga"], "faith": ["Religious figure","religious figures","宗教人物","xuan ricc fran luth tere"], "cause": ["Campaigner","campaigners","社運先鋒","gand tubm qiuj mlki maat"], "make": ["Inventor","inventors","發明家","fra arch gute watt tesl"], "star": ["Star performer","star performers","明星","meil haud leeb pele"]};
+const WORK={};for(const f in FIELDS)FIELDS[f][3].split(' ').forEach(g=>WORK[g]=f);
+// Neighbours need one thing in common: time, part of the world or field.
+const link=(a,b)=>({t:shared(a,b)>=0,k:GUESTS[a].k===GUESTS[b].k,f:WORK[a]===WORK[b]});
+const fits=(a,b)=>{const l=link(a,b);return l.t||l.k||l.f};
+// One event per neighbouring pair that both of them lived through, or null.
+function events(ord,m){
+  const used=new Set();
+  return ord.slice(1).map((q,i)=>{const a=GUESTS[ord[i]],b=GUESTS[q],lo=Math.max(Y(a.b)+(a.ub||0),Y(b.b)+(b.ub||0))+3,hi=Math.min(Y(a.d)-(a.ud||0),Y(b.d)-(b.ud||0))-1;
+    const ok=EV.filter(e=>Y(e[0])>=lo&&Y(e[0])<=hi&&!used.has(e[0])),nice=ok.filter(e=>!e[1].some(x=>ord.includes(x))),
+      only=nice.filter(e=>!ord.some((g,j)=>j!==i&&j!==i+1&&Y(GUESTS[g].b)<=Y(e[0])&&Y(GUESTS[g].d)>=Y(e[0]))),l=only.length?only:nice.length?nice:ok;
+    if(!l.length)return null;const e=l[(m*7+i*5)%l.length];used.add(e[0]);return e});
+}
+// Meals 1-3: each clue points to both neighbours. 4-7: to one. From 8: up to two pairs are linked only by an event.
+const tier=m=>m<4?1:m<8?2:3;
+// tries: bonus by how many checks turned up a new wrong pair (none, one, more).
+const PAY={pair:10,done:20,clean:20,tries:[20,10,0]};
+// Decorations: name, price, and its place in the hall. Two things that share a place cannot both be out.
+const SHOP=[['lamp',30],['plant',30,'corner'],['cat',40,'left'],['garland',50,'top'],['clock',50,'wall1'],['parrot',60,'wall2'],['dog',60,'mid'],['tortoise',70,'mid'],['mirror',80,'wall1'],['glass',80,'window'],['bunting',90,'top'],['lute',90,'wall2'],['table2',100,'table'],['table3',100,'table'],['night',110,'window'],['harp',120,'corner'],['peacock',130,'left'],['table4',140,'table'],['mice',150],['hall2',150,'hall'],['hall3',150,'hall'],['fireworks',160,'window'],['hall4',200,'hall'],['hall5',200,'hall']];
+// Medals come in bronze, silver and gold: [picture, how many are needed for each].
+const STEP=[10,20,40],MEDAL={meals:['zhu',[1,10,50]],guests:['went',[20,100,200]],lands:['kan',[6,14,24]],clean:['leeb',[1,5,20]],run:['shel',[2,4,8]],nodate:['ricc',[1,5,20]]};
+for(const[f,g]of Object.entries({royal:'char',army:'sala',lead:'linc',poet:'liba',write:'sha',art:'rem',music:'moz',sci:'curi',math:'pyth',sky:'gal',think:'plat',hist:'poly',heal:'suny',trek:'colu',faith:'mist',cause:'tubm',make:'fra',star:'haud'})){const n=FIELDS[f][3].split(' ').length;MEDAL[f]=[g,[Math.max(2,Math.ceil(n/4)),Math.ceil(n*.6),n]]}
+const SRC=[["Leonardo da Vinci, bridge proposal (MIT)", "https://dspace.mit.edu/handle/1721.1/123216"], ["Suleiman I (Encyclopedia.com)", "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/suleiman-i"], ["Suleiman and Jerusalem's walls (Schools Wikipedia)", "https://dlab.epfl.ch/wikispeedia/wpcd/wp/s/Suleiman_the_Magnificent.htm"], ["Elizabeth I (The Royal Family)", "https://www.royal.uk/elizabeth-i"], ["Elizabeth I (World History Encyclopedia)", "https://www.worldhistory.org/Elizabeth_I_of_England/"], ["Galileo (NASA)", "https://starchild.gsfc.nasa.gov/docs/StarChild/whos_who_level2/galileo.html"], ["Jupiter's moons (EarthSky)", "https://earthsky.org/human-world/galileos-birthday-feb-15-1564/"], ["Rembrandt (National Gallery of Art)", "https://www.nga.gov/artists/1822-rembrandt-van-rijn"], ["The Night Watch (Art UK)", "https://artuk.org/discover/artists/rembrandt-van-rijn-16061669"], ["Newton (Newton Project, Oxford)", "https://newtonproject.ox.ac.uk/his-life-and-work-at-a-glance"], ["Newton's telescope (PBS)", "https://www.pbs.org/wgbh/nova/article/newton-legacy"], ["Bach (Staatsoper Berlin)", "https://www.staatsoper.de/en/biographies/bach-johann-sebastian"], ["Bach's family (EBSCO)", "https://ebsco.com/research-starters/history/johann-sebastian-bach"], ["1517 (Project MUSE)", "https://muse.jhu.edu/article/625984"], ["1557, Macau (Chiculture, Hong Kong)", "https://chiculture.org.hk/en/photo-story/2802"], ["1601, Matteo Ricci (Wikipedia)", "https://en.wikipedia.org/wiki/Matteo_Ricci"], ["1607, Euclid in Chinese (HKU)", "https://hub.hku.hk/bitstream/10722/153396/1/Content.pdf"], ["1644, Ming to Qing (Lumen Learning)", "https://courses.lumenlearning.com/suny-worldhistory/chapter/the-last-chinese-dynasty/"], ["1716, Kangxi Dictionary (Quaritch)", "https://www.quaritch.com/books/waley-arthur/kang-xi-zi-dian-kangxi-zidian-the-kangxi-dictionary/H5244/"], ["Su Shi (CUHK Renditions)", "https://cuhk.edu.hk/renditions/authors/sushi.html"], ["Su Shi in exile (HKU)", "https://learning.hku.hk/ccch9051/group-24/items/show/23"], ["Hildegard of Bingen (Fordham University)", "https://sourcebooks.web.fordham.edu/halsall/med/hildegarde.asp"], ["Genghis Khan (Live Science)", "https://www.livescience.com/43260-genghis-khan.html"], ["Kublai Khan (Biography)", "https://www.biography.com/political-figures/kublai-khan"], ["Marco Polo (World History Encyclopedia)", "https://www.worldhistory.org/Marco_Polo/"], ["Ibn Battuta (World History Encyclopedia)", "https://www.worldhistory.org/Ibn_Battuta/"], ["Hongwu Emperor (World History Encyclopedia)", "https://www.worldhistory.org/Hongwu_Emperor/"], ["Hongwu as a monk (TimeMaps)", "https://timemaps.com/?p=29421"], ["1616: Shakespeare and Tang Xianzu (SOAS)", "https://eprints.soas.ac.uk/23593"], ["Queen Nzinga (South African History Online)", "https://sahistory.org.za/people/njinga-ana-de-sousa"], ["Nzinga and the governor (Jamestown-Yorktown)", "https://www.jyfmuseums.org/learn/teacher-resources-programs/classroom-resources/teaching-with-primary-sources/primary-source-alamandini-queen-njinga-of-ndongo"], ["Kangxi (Chiculture, Hong Kong)", "https://chiculture.org.hk/en/china-five-thousand-years/2938"], ["Kangxi and mathematics (HKU)", "https://hkumath.hku.hk/~mks/TextHKUFacScLect_Feb17_2012.pdf"], ["Voltaire (History)", "https://history.com/articles/10-things-you-should-know-about-voltaire"], ["Voltaire timeline (World History Encyclopedia)", "https://www.worldhistory.org/timeline/Voltaire/"], ["Mozart (Mozarteum)", "https://mozarteum.at/en/wolfgang-amade-mozart"], ["Jane Austen (JASNA)", "https://jasna.org/austen"], ["Peter the Great timeline (World History Encyclopedia)", "https://www.worldhistory.org/timeline/Peter_the_Great/"], ["Peter in the Dutch shipyards (Russia Beyond)", "https://www.rbth.com/history/330327-why-russian-empire-owes-to-netherlands"], ["Franklin (Royal Society)", "https://artsandculture.google.com/story/hgXRp8OVnrtHLg"], ["1783, first human flight (American Physical Society)", "https://www.aps.org/apsnews/2006/11/this-month-in-physics-history"], ["Beethoven (Brooklyn College)", "https://libguides.brooklyn.cuny.edu/music1300/bios"], ["Ada Lovelace (Bodleian Libraries)", "https://blogs.bodleian.ox.ac.uk/adalovelace/about-ada-lovelace/"], ["Cixi (MIT Visualizing Cultures)", "https://visualizingcultures.mit.edu/empress_dowager/cx_essay02.html"], ["Cixi enters the palace (Chinese Text Project)", "https://data.ctext.org/entity/51116"], ["Einstein (History)", "https://www.history.com/this-day-in-history/march-14/albert-einstein-born"], ["Armstrong (NASA)", "https://www.nasa.gov/people/neil-a-armstrong/"], ["Birth and death years: AgeDataset, 1.22 million people", "https://github.com/Moradnejad/AgeDataset"], ["Timeline of ancient history (Wikipedia)", "https://en.wikipedia.org/wiki/Timeline_of_ancient_history"], ["Timeline of the Middle Ages (Wikipedia)", "https://en.wikipedia.org/wiki/Timeline_of_post-classical_history"], ["Sophocles (World History Encyclopedia)", "https://www.worldhistory.org/sophocles/"], ["Ashoka's edicts (PBS)", "https://www.pbs.org/thestoryofindia/gallery/photos/6.html"], ["Polybius (World History Encyclopedia)", "https://www.worldhistory.org/Polybius/"], ["Caesar and the pirates (History)", "https://www.history.com/articles/julius-caesar-pirate-kidnap-legend"], ["Roman emperors (NAQT)", "https://naqt.com/you-gotta-know/roman-emperors.html"], ["Ancient authors and their dates (MIT Classics)", "https://classics.mit.edu/Browse/"], ["Greek thinkers and their dates (UNLV)", "https://www.physics.unlv.edu/~jeffery/astro/ancient_astronomy/intellectual.html"], ["Pakal (World History Encyclopedia)", "https://www.worldhistory.org/Kinich_Janaab_Pacal/"], ["Jayavarman VII's hospitals (Medievalists)", "https://www.medievalists.net/2026/10/khmer-empire-developed-massive-state-healthcare-system-study-finds/"], ["Mansa Musa (World History Encyclopedia)", "https://www.worldhistory.org/Mansa_Musa_I/"], ["Scientists of the medieval Islamic world", "https://wikiwand.com/en/articles/List_of_scientists_in_medieval_Islamic_world"], ["World map outline: Natural Earth, through world-atlas", "https://github.com/topojson/world-atlas"], ["Zu Chongzhi (MacTutor)", "https://mathshistory.st-andrews.ac.uk/Strick/zu_chongzhi.pdf"], ["Empress Suiko (Wikipedia)", "https://en.wikipedia.org/wiki/Empress_Suiko"], ["Murasaki Shikibu (Wikipedia)", "https://en.wikipedia.org/wiki/Murasaki_Shikibu"], ["Saladin (World History Encyclopedia)", "https://www.worldhistory.org/Saladin/"], ["Rumi (World History Encyclopedia)", "https://www.worldhistory.org/Rumi/"], ["Ulugh Beg (MacTutor)", "https://mathshistory.st-andrews.ac.uk/BEA/ulugh_beg_bea.pdf"], ["The Ming court's giraffe (The Met)", "https://metmuseum.org/art/collection/search/51649"], ["Catherine's paintings (EBSCO)", "https://www.ebsco.com/research-starters/arts-and-entertainment/catherine-greats-art-collection-hermitage"], ["Napoleon's and Lincoln's hats (Mental Floss)", "https://www.mentalfloss.com/history/8-world-famous-historical-hats"]];
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const T={
+en:{title:'Same Table',kt:'Time',kl:'Region',kf:'Field',nx:'Sits next to',kn:'Neighbours share one of these:',kt1:'Tap a guest to see who they sit next to.',ck:p=>`someone else from ${p}`,cf:w=>`one of the other ${w}`,ce:'someone who also lived through this',yy:n=>n===1?'1 year':`${n} years`,gap:n=>n===1?'1 year apart':`${n.toLocaleString('en')} years apart`,other:'中文',left:'Move left',right:'Move right',reset:'Clear the table',snd:'Background music',purse:n=>`Gold coins: ${n}. Open rewards`,seat:'Seat',free:'Empty seat',sit:'Sit here',first:'Tap a guest first, then an empty chair.',same:'Clues say a little less now. Look at each guest’s region and field. Two guests who remember the same event sit side by side.',meal:n=>`Meal ${n}`,
+ sh:'Tonight, seven guests',sp:"You arrange the seating in a world-famous royal dining hall. The guests come from different centuries, and strangers need something in common before they can talk. Put them in the right order and the party begins.",sgo:'Open the doors',
+ intro:'<b>Tap a guest</b> to read a clue. <b>Drag them</b> to a chair, or from one chair to another. Neighbours must share <b>a time</b>, <b>a region</b> or <b>a field</b>.',
+ dates:'Hint',more:'Continue',leave:'Leave seat',check:'Check seats',see:'See their lives',
+ none:'Seat two guests side by side first, then check.',score:(a,b)=>`<b>${a} of ${b}</b> ${b===1?'pair has':'pairs have'} something to talk about.`,
+ ok:(a,b,w)=>`<b>${a} and ${b}</b>: ${w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w[0]}.`,wt:n=>`alive together for about ${n} years`,wk:c=>`both from ${c}`,wf:p=>`both ${p}`,no:(a,b)=>`<b>${a} and ${b}</b> share no time, region or field.`,
+ ev:(y,x)=>` In ${y}, ${x}.`,trap:g=>` They could talk, but someone else needs this seat. Who else could sit beside ${g}?`,
+ near:' They missed each other by a year: Galileo died in January 1642, and Newton was born in January 1643.',
+ win:'<b>The whole table is talking.</b> Every guest has something in common with their neighbours.',tap:'They have each left you a keepsake. Tap the coins to see them.',got:n=>`+${n} gold`,b0:n=>`No wrong pairs: ${n} bonus gold.`,b1:n=>`No more wrong pairs, and you still get ${n} bonus gold.`,bw:(n,m)=>m?`Only one slip, so ${n} of that is a bonus.`:`Not a single wrong pair, so ${n} of that is a bonus!`,
+ c:['Not checked. Tap to check','They fit','They do not fit'],
+ l1:(r,p,n)=>`${p[0].toUpperCase()+p.slice(1)} was about ${n} when the ${r} died.`,l2:(r,p,n)=>`When ${p} died, the ${r} was about ${n}.`,l3:(y,x,p,n)=>`${p[0].toUpperCase()+p.slice(1)} was about ${n} in ${y}, when ${x}.`,he:['he','she'],k1:(r,p)=>`${cap(p)} comes from the same region as the ${r}.`,f1:(r,p,w)=>`${cap(p)} and the ${r} were both ${w}.`,k2:p=>`Someone from the same region sits beside ${p}.`,f2:p=>`Someone in the same field sits beside ${p}.`,wh:'What they share',
+ me:'Medals',nm:n=>n===1?'You won a medal!':`You won ${n} medals!`,lv:['Bronze','Silver','Gold'],mg:n=>`+${n} gold`,mf:w=>[cap(w),`${cap(w)} you have met`],mt:{meals:['Generous host','Meals you have served'],guests:['Open door','Guests you have met'],lands:['Four seas','Regions your guests come from'],clean:['Perfect host','Meals with no wrong pair'],run:['Winning streak','Meals in a row with no wrong pair'],nodate:['No help needed','Meals finished without a hint']},mn:(a,b)=>b?`${a} so far. The next medal needs ${b}.`:`${a}. You have all three medals.`,
+ eh:(a,b)=>`From ${a} to ${b}`,et:'Meanwhile, in the world',
+ ep:(n,y)=>`Seven lives across about ${y} years. `+(n?`You looked up ${n} of 7 dates.`:'You did it without looking up a single date.'),
+ while:(a,b)=>`While ${a} and ${b} were both alive`,m1:'Within the four seas, all people are brothers.',m2:'From the Analects of Confucius.',bk:'Back',back:'Back to the table',gifts:'See your rewards',gmap:'See the guest map',es:'Sources and dates',
+ en:"“c.” marks a date historians are not sure of. Newton's birth is given in today's calendar. England then used an older one, in which he was born on 25 December 1642.",ff:'The Chinese lettering is HanWangLiSu by Prof. Hann-Tzong Wang, a free font under the GNU GPL v2. The music is an original Baroque-style piece written for this game, played with the free Fluid R3 instruments.',
+ rh:'Your dining hall',rk:'Keepsakes',tr:'Rewards',tg:'Guest map',gh:'Where your guests come from',gn:(n,a,c)=>`You have met ${n} of ${a} guests, from ${c} ${c===1?'region':'regions'}.`,g0:'Finish a meal and your guests will appear here, by region and by century.',gl:'By region',gc:'By century',gx:n=>n?`Guests from ${n} more ${n===1?'region are':'regions are'} still to come.`:'You have met someone from every region here.',gt:"Guests are grouped by where they were born or spent much of their life. These are parts of the world, not countries, and the dots are only a rough guide.",cen:c=>{const n=Math.abs(c),s=n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th';return`Born in the ${n}${s} century${c<0?' BC':''}`},close:'Close',buy:c=>`Buy for ${c} gold`,away:'Put it away',out:'Put it out',poor:n=>`You need ${n} more gold.`,
+ lockh:'Not collected yet',lock:'Someone you have not met will leave you this after dinner.',
+ d:{lamp:['Crystal chandelier','Hangs over the middle of the table.'],plant:['Potted plant','A little green for the corner.'],cat:['Palace cat','Sits by the table and hopes for fish.'],garland:['Flower garland','Fresh flowers across the windows.'],clock:['Gold wall clock','It runs a few centuries slow.'],parrot:['Parrot on a ring','Repeats whatever the guests say.'],dog:['Sleepy corgi','Naps through every dinner.'],tortoise:['Old tortoise','Older than most of the guests.'],mirror:['Sun mirror','Gold rays around a round mirror.'],bunting:['Party flags','Every meal feels like a birthday.'],lute:['Wooden lute','Hangs ready for the musicians.'],night:['Starry window','Dinner under the Moon.'],harp:['Gold harp','Somebody always plucks one string.'],peacock:['Palace peacock','Thinks the party is for him.'],table4:['Gold tablecloth','Warm gold linen with a red trim.'],mice:['Mouse band','Fiddle, drum and trumpet, paid in cheese.'],fireworks:['Fireworks window','A celebration outside every night.'],hall4:['Golden room','Golden walls and green drapes.'],hall5:['Lilac room','Lilac walls and plum drapes.'],glass:['Stained glass','Colours the light in the middle window.'],table2:['Blue tablecloth','Pale blue linen with a navy trim.'],table3:['Pink tablecloth','Soft pink linen with a green trim.'],hall2:['Rose room','Pink walls and navy drapes.'],hall3:['Midnight room','Deep blue walls and rose drapes.']}},
+zh:{title:'宴請親朋',kt:'年代',kl:'地區',kf:'行業',nx:'要坐在旁邊的是',kn:'坐在隔壁的兩位，要有一樣相同：',kt1:'點一下客人，看看要坐在誰的旁邊。',ck:p=>`另一位來自${p}的客人`,cf:w=>`另一位${w}`,ce:'同樣經歷過這件事的客人',yy:n=>`${n} 年`,gap:n=>`相隔 ${n} 年`,other:'EN',left:'向左移',right:'向右移',reset:'重新排座位',snd:'背景音樂',purse:n=>`金幣 ${n} 枚，打開獎賞`,seat:'座位',free:'空位',sit:'坐這裏',first:'先點一位客人，再點空椅子。',same:'由這一餐起，線索會少一點，記得看看客人的地區和行業。如果兩位客人提到同一件事，他們就坐在隔壁。',meal:n=>`第 ${n} 餐`,
+ sh:'今晚有七位貴客',sp:'你在世界聞名的皇家宴會廳負責安排座位。客人互不相識，要跟有共通點的人坐在一起，才有話題。座位排對了，這頓飯就熱鬧了。',sgo:'開門迎客',
+ intro:'<b>點一位客人</b>看看線索，再把他<b>拖到椅子上</b>。坐下之後，也可以拖他去換位。坐在隔壁的兩個人，要<b>同年代</b>、<b>同地區</b>，或者是<b>同行</b>。',
+ dates:'提示',more:'繼續',leave:'請客人離座',check:'看看合不合',see:'看看他們的一生',
+ none:'先讓兩位客人坐在一起，再來看看。',score:(a,b)=>`${b} 對鄰座，有 <b>${a} 對</b>聊得來。`,
+ ok:(a,b,w)=>`<b>${a}和${b}</b>${w.join('，')}。`,wt:n=>`有大約 ${n} 年同時在世`,wk:c=>`都來自${c}`,wf:p=>`都是${p}`,no:(a,b)=>`<b>${a}和${b}</b>沒有共通點。`,
+ ev:(y,x)=>`${y}，${x}。`,trap:g=>`他們談得來，不過這個位要留給別人。${g}旁邊還可以坐誰？`,
+ near:'只差一年：伽利略 1642 年 1 月去世，牛頓 1643 年 1 月才出生。',
+ win:'<b>全桌都聊起來了！</b>每位客人和鄰座都有共通點。',tap:'客人都留下了紀念品，點一下金幣就看得到。',got:n=>`金幣 +${n}`,b0:n=>`全程沒有排錯，多賞 ${n} 枚金幣。`,b1:n=>`之後不再排錯，還有 ${n} 枚獎金。`,bw:(n,m)=>m?`只錯過一次，其中 ${n} 枚是獎金。`:`一次都沒有排錯，其中 ${n} 枚是獎金！`,
+ c:['還未看過，點一下看看','聊得來','聊不來'],
+ l1:(r,p,n)=>`${r}去世時，${p}大約 ${n} 歲。`,l2:(r,p,n)=>`${p}去世時，${r}大約 ${n} 歲。`,l3:(y,x,p,n)=>`${p}大約 ${n} 歲那年（${y}），${x}。`,he:['他','她'],k1:(r,p)=>`${p}和${r}來自同一個地區。`,f1:(r,p,w)=>`${p}和${r}都是${w}。`,k2:p=>`${p}隔壁的客人，有一位來自同一個地區。`,f2:p=>`${p}隔壁的客人，有一位是同行。`,wh:'他們的共通點',
+ me:'獎章',nm:n=>n===1?'你得到一枚獎章！':`你得到 ${n} 枚獎章！`,lv:['銅','銀','金'],mg:n=>`金幣 +${n}`,mf:w=>[w,`你認識的${w}`],mt:{meals:['好客主人','你招待過的餐數'],guests:['高朋滿座','你認識的客人'],lands:['四海一家','客人來自多少個地區'],clean:['安排周到','一次都沒有排錯的餐數'],run:['連戰連勝','連續多少餐沒有排錯'],nodate:['心中有數','沒有用過提示的餐數']},mn:(a,b)=>b?`目前 ${a}，集齊 ${b} 就有下一枚獎章。`:`已經有 ${a}，三枚獎章都齊了！`,
+ eh:(a,b)=>`從${a}到${b}`,et:'那時候的世界',
+ ep:(n,y)=>`七個人的一生，橫跨大約 ${y} 年。`+(n?`你看了 ${n} 位客人的生卒年。`:'你一個年份都沒有看，真厲害！'),
+ while:(a,b)=>`${a}和${b}都在世`,m1:'四海之內皆兄弟',m2:'無論來自哪個年代、哪個地方，坐下來就是一家人。',bk:'回到餐桌',back:'回到餐桌',gifts:'看看獎賞',gmap:'看看客人地圖',es:'資料來源',
+ en:'有「約」字的年份，歷史學家也不太肯定。牛頓的生日用的是現在的曆法。當時英格蘭用舊曆，他的生日是 1642 年 12 月 25 日。',ff:'中文字型是王漢宗教授的「王漢宗中隸書」，以 GNU GPL v2 授權免費使用。背景音樂是為這個遊戲寫的巴洛克風格樂曲，用免費的 Fluid R3 音色演奏。',
+ rh:'你的宴會廳',rk:'紀念品',tr:'獎賞',tg:'客人地圖',gh:'客人來自哪裏？',gn:(n,a,c)=>`${a} 位客人之中，你認識了 ${n} 位，來自 ${c} 個地區。`,g0:'吃完一餐，客人就會出現在這裏。可以看看他們來自哪個地區、哪個年代。',gl:'按地區',gc:'按年代',gx:n=>n?`還有 ${n} 個地區的客人未出現。`:'每個地區的客人，你都見過了！',gt:'分組看的是客人在哪一帶出生，或者在哪裏生活得最久。這是地理上的分區，不是國家。圓點只標出大概位置。',cen:c=>`${c<0?'公元前':'公元'} ${Math.abs(c)} 世紀出生`,close:'關上',buy:c=>`用 ${c} 枚金幣買`,away:'收起來',out:'擺出來',poor:n=>`還差 ${n} 枚金幣。`,
+ lockh:'還未收到',lock:'有位你還未認識的客人，吃過飯後會把它送給你。',
+ d:{lamp:['水晶吊燈','掛在長桌正上方，亮晶晶的。'],plant:['大葉盆栽','角落裏添一點綠。'],cat:['宮廷貓','坐在桌邊等魚吃。'],garland:['花環','窗前掛一串鮮花。'],clock:['金色掛鐘','走慢了幾百年。'],parrot:['鸚鵡','客人說甚麼，牠就學甚麼。'],dog:['愛睡的哥基','每一餐都從頭睡到尾。'],tortoise:['老烏龜','比大部分客人還要老。'],mirror:['太陽鏡子','圓鏡外面有一圈金光。'],bunting:['彩旗','掛起來，每一餐都像生日。'],lute:['魯特琴','掛在牆上，等音樂家來彈。'],night:['星夜窗','在月光下吃飯。'],harp:['金色豎琴','總有人忍不住撥一下。'],peacock:['宮廷孔雀','以為大家都是來看牠的。'],table4:['金色桌布','金黃色，配紅色花邊。'],mice:['老鼠樂隊','小提琴、鼓和小號，收費是芝士。'],fireworks:['煙花窗','窗外晚晚都在慶祝。'],hall4:['黃金廳','金黃牆壁，綠色布簾。'],hall5:['丁香廳','淡紫牆壁，深紫布簾。'],glass:['彩色玻璃窗','陽光照進來，滿室都是顏色。'],table2:['藍色桌布','淺藍色，配深藍花邊。'],table3:['粉紅桌布','粉紅色，配綠色花邊。'],hall2:['玫瑰廳','粉紅牆壁，深藍布簾。'],hall3:['午夜廳','深藍牆壁，玫瑰色布簾。']}}};
+let lang=/^zh/i.test(navigator.language)?'zh':'en',blank=()=>({gold:0,meals:0,own:[],on:[],met:[],seen:{},last:-1,med:{},clean:0,run:0,best:0,nodate:0}),W=blank(),Q=[],S=null,intro=true,snd=true,sel=null,msg=null,lit=false,fresh1=null;
+const t=()=>T[lang],nm=(g,i=0)=>GUESTS[g][lang][i],cap=s=>s[0].toUpperCase()+s.slice(1),job=(g,n=0)=>FIELDS[WORK[g]][lang==='en'?n:2],role=g=>cap(nm(g,2)),he=g=>t().he[GUESTS[g].f?1:0];
+const yr=y=>lang==='en'?(y<0?`${-y} BC`:y<500?`AD ${y}`:`${y}`):y<0?`公元前 ${-y} 年`:y<500?`公元 ${y} 年`:`${y} 年`;
+const yrs=g=>{const{b,d,c=''}=GUESTS[g],k=x=>c.includes(x)?(lang==='en'?'c. ':'約 '):'';
+  return lang==='en'?`${k('b')}${b<0?-b+(d<0?'':' BC'):b}–${k('d')}${d<0?-d+' BC':b<0?'AD '+d:d}`:`${k('b')}${b<0?'前 '+-b:b}–${k('d')}${d<0?'前 '+-d:d}`};
+const rnd=n=>Math.floor(Math.random()*n),mix=a=>{for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const STAR='leo eli gal new bac sha moz aus dar ein arm cix kub gen mar cleo caes napo linc bee mich vol kan joan mand gogh alex cook dick frid hawk henr hugo leeb mlki pele qins tesl tere vict liba wuze suny'.split(' ');
+// Deal the next 28 meals: nobody returns until the whole set has been served.
+function deal(){
+  const used=W.last<0?new Set():new Set(setOf(W.last).map(c=>c.join())),met=new Set(W.met);const last=c=>Math.max(...c.map(g=>W.seen[g]||-99)),gap=T1=>Math.min(...T1.map(last).sort((a,b)=>a-b).map((x,i)=>W.meals+1+i-x));let best=1e9,pick=0;
+  SETS.forEach((_,n)=>{const T1=setOf(n),all=new Set(T1.flat()),v=IDS.filter(g=>!met.has(g)&&!all.has(g)).length*(met.size>120?50:0)+T1.filter(c=>used.has(c.join())).length*3+Math.random()*4+(n===W.last?999:0)+(W.meals?Math.max(0,12-gap(T1))*60:0);if(v<best){best=v;pick=n}});
+  W.last=pick;const seen=g=>W.seen[g]||0;
+  Q=mix(setOf(pick)).map(c=>[c,(S&&c.some(g=>S.g.includes(g))?1e7:0)+(c.some(g=>seen(g)&&W.meals-seen(g)<9)?1e6*(1+Math.max(...c.map(seen))-W.meals+9):0)+(met.size>120?0:c.filter(g=>met.has(g)).length*1e4)+Math.max(...c.map(seen))]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  if(!W.meals){const s=c=>c.filter(g=>STAR.includes(g)).length;Q=Q.map(c=>[c,s(c)+Math.random()*2]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);const f=Q.splice(0,3);mix(Q);Q.unshift(...f)}
+}
+function meal(){
+  if(!Q.length)deal();
+  const g=Q.shift(),m=W.meals+1;let tray;do tray=mix(g.slice());while(tray.join()===g.join()||tray.slice().reverse().join()===g.join());
+  S={g,tray,m,seats:Array(7).fill(null),known:{},paid:{},hints:[],won:false,miss:0};sel=msg=null;lit=false;
+  if(!Q.length)deal();pre(g);
+}
+const pre=l=>l.forEach(g=>{new Image().src=`assets/g-${g}.webp`});
+const later=()=>{if(Q[0])pre(Q[0])};
+let evm=null,evs=null;const ev=()=>{const k=S.m+S.g.join();if(evm!==k){evm=k;evs=events(S.g,S.m)}return evs};
+// Each clue of a guest: what links them (t time, k region, f field, e event), who to sit next to, and why.
+function clues(g){
+  const L=t(),o=S.g,i=o.indexOf(g),v=tier(S.m),E=ev(),out=[],the=q=>(lang==='en'?'the ':'')+nm(q,2);
+  // Two links that are not side by side, and whose event is not about anyone at the table.
+  const pk=[];if(v===3)for(const j of[1,4,2,3,0,5])if(pk.length<2&&E[j]&&!E[j][1].some(x=>o.includes(x))&&pk.every(k=>Math.abs(k-j)>1))pk.push(j);
+  const byEvent=j=>pk.includes(j);
+  const say=(q,j)=>{const l=link(g,q),e=E[j];
+    if(byEvent(j))return{k:'e',w:L.ce,y:`<b class="yr">${yr(e[0])}</b> ${lang==='en'?cap(e[2]):e[3]}`};
+    if(l.t)return{k:'t',q,w:the(q),y:L.wt(shared(g,q))};
+    if(v===3)return l.k?{k:'k',w:L.ck(landT(g))}:{k:'f',w:L.cf(job(g,1))};
+    return l.k?{k:'k',q,w:the(q),y:L.wk(landT(g))}:{k:'f',q,w:the(q),y:L.wf(job(g,1))}};
+  if(i)out.push(say(o[i-1],i-1));
+  if(i<6&&(v===1||i===0||byEvent(i)))out.push(say(o[i+1],i));
+  return out;
+}
+const clue=g=>plain(clues(g).map(c=>c.w+(c.y?', '+c.y:'')).join('; '));
+const state=()=>({v:9,S,Q,W,lang,intro,snd});
+let quiet=false;
+const save=()=>{if(quiet)return;try{localStorage.setItem('same-table-1',JSON.stringify(state()))}catch(e){}};
+const okT=c=>Array.isArray(c)&&c.length===7&&c.every(g=>GUESTS[g]);
+function load(d){
+  if(d&&d.v>=5&&d.W){
+    const w=d.W,ids=x=>Array.isArray(x)?x:[];
+    W={gold:Math.max(0,+w.gold||0),meals:+w.meals||0,own:ids(w.own).filter(k=>SHOP.some(s=>s[0]===k)),on:ids(w.on).filter(k=>ids(w.own).includes(k)),met:ids(w.met).filter(g=>GUESTS[g]),seen:Object.assign({},w.seen),last:d.v===9&&SETS[w.last]?w.last:-1,med:Object.fromEntries(Object.entries(w.med||{}).filter(([k,n])=>MEDAL[k]&&n>0&&n<4)),clean:+w.clean||0,run:+w.run||0,best:+w.best||0,nodate:+w.nodate||0};
+    // Tables made under older rules can have more than one answer, so those games go on with a new meal.
+    if(d.v===9)Q=ids(d.Q).filter(okT);
+    if(d.v===9&&d.S&&okT(d.S.g)&&okT(d.S.tray)&&Array.isArray(d.S.seats)&&d.S.seats.length===7){S=Object.assign({known:{},paid:{},hints:[],won:false,m:W.meals+1},d.S);if(!Array.isArray(S.hints))S.hints=[];const u=new Set();S.seats=S.seats.map(g=>S.g.includes(g)&&!u.has(g)?(u.add(g),g):null)}
+  }else if(d&&(d.W||d.S)){
+    if(!d.W)d.W={done:d.S.won?['d1']:[]};
+    // Games saved when there were four set dinners: keep the coins, the decorations and everyone already met.
+    const OLD={d1:'leo sul eli gal rem new bac',d2:'sus hil gen kub mar ibn zhu',d3:'sha nzi kan vol moz aus dar',d4:'pet fra bee ada cix ein arm'},w=d.W,l=x=>Array.isArray(x)?x.filter(i=>OLD[i]):x?['d1']:[];
+    const done=l(w.done);W.own=(w.own||[]).filter(k=>SHOP.some(s=>s[0]===k));W.on=W.own.slice();W.meals=done.length;
+    W.gold=Math.max(0,Object.keys(w.pairs||{}).length*10+done.length*20+l(w.clean).length*20-W.own.reduce((n,k)=>n+SHOP.find(s=>s[0]===k)[1],0));
+    done.forEach(i=>OLD[i].split(' ').forEach(g=>{W.met.push(g);W.seen[g]=1}));
+  }
+  if(d&&d.intro===false)intro=false;
+  if(d&&d.snd===false)snd=false;
+  if(d&&T[d.lang])lang=d.lang;
+  if(!S)meal();else pre(S.g);
+  later();
+}
+// Music: browsers only allow sound after a touch, so it starts with the first one.
+const tuneEl=new Audio('assets/music.mp3');tuneEl.loop=true;tuneEl.preload='none';tuneEl.volume=.6;
+const music=()=>{if(snd&&!document.hidden){if(tuneEl.paused){const p=tuneEl.play();if(p)p.catch(()=>{})}}else tuneEl.pause()};
+let touched=false;
+for(const k of['pointerup','keydown'])addEventListener(k,e=>{if(!intro&&!(e.target.closest&&e.target.closest('#snd'))){touched=true;music()}});
+document.addEventListener('visibilitychange',()=>{if(touched)music()});
+$('snd').onclick=()=>{snd=!snd;touched=true;music();draw()};
+const inOrder=(a,b)=>Math.abs(S.g.indexOf(a)-S.g.indexOf(b))===1;
+// Pays for anything newly earned at this meal and returns how much that was.
+function pay(){
+  let n=0;for(const k in S.known)if(S.known[k]&&!S.paid[k]&&inOrder(...k.split('-'))){S.paid[k]=1;n+=PAY.pair}
+  if(S.won&&!S.paid.done){S.paid.done=1;n+=PAY.done+bonus()+(S.hints.length?0:PAY.clean);W.meals=S.m;S.g.forEach(g=>{W.seen[g]=S.m;if(!W.met.includes(g))W.met.push(g)});
+    if(S.miss)W.run=0;else{W.clean++;W.run++;W.best=Math.max(W.best,W.run)}if(!S.hints.length)W.nodate++;
+    S.med=[];for(const k in MEDAL){const a=W.med[k]||0,b=level(k);for(let i=a;i<b;i++)n+=STEP[i];if(b>a){W.med[k]=b;S.med.push([k,b])}}later()}
+  W.gold+=n;return n;
+}
+// How far the player is towards a medal, and which of its three steps that reaches.
+const reach=k=>k==='meals'?W.meals:k==='guests'?W.met.length:k==='lands'?new Set(W.met.map(g=>GUESTS[g].k)).size:k==='clean'?W.clean:k==='run'?W.best:k==='nodate'?W.nodate:W.met.filter(g=>WORK[g]===k).length;
+const level=k=>MEDAL[k][1].filter(n=>reach(k)>=n).length;
+const bonus=()=>PAY.tries[Math.min(S.miss||0,2)];
+// A second tap right after a button changes its meaning is ignored.
+let calm=0;const hold=()=>{calm=performance.now()+650},held=()=>performance.now()<calm;
+const status=i=>{const a=S.seats[i],b=S.seats[i+1];if(!a||!b)return -1;const k=S.known[key(a,b)];return k===undefined?0:k?1:2};
+const landT=g=>(lang==='en'&&LANDS[GUESTS[g].k][4]?'the ':'')+land(g),why=(a,b)=>{const L=t(),l=link(a,b),w=[];if(l.t)w.push(L.wt(shared(a,b)));if(l.k)w.push(L.wk(landT(a)));if(l.f)w.push(L.wf(job(a,1)));return w};
+function line(a,b){
+  const L=t(),k=key(a,b);
+  if(!fits(a,b))return`<p class="bad">${L.no(nm(a),nm(b))}${k==='gal-new'?L.near:''}</p>`;
+  const i=S.g.indexOf(a),j=S.g.indexOf(b),e=inOrder(a,b)&&ev()[Math.min(i,j)];
+  return`<p>${L.ok(nm(a),nm(b),why(a,b))}${inOrder(a,b)?e?L.ev(yr(e[0]),e[lang==='en'?2:3]):'':L.trap(nm(S.g[(i+j)>>1]))}</p>`;
+}
+function check(){
+  const ps=[];for(let i=0;i<6;i++)if(status(i)>=0)ps.push([S.seats[i],S.seats[i+1]]);
+  sel=null;lit=true;
+  if(!ps.length)return draw();
+  const news=ps.filter(p=>S.known[key(...p)]===undefined);
+  const slip=news.some(p=>!fits(...p));if(slip)S.miss=(S.miss||0)+1;
+  ps.forEach(p=>S.known[key(...p)]=fits(...p));
+  const good=ps.filter(p=>fits(...p)).length;
+  S.won=good===6;
+  const got=pay();if(S.won)hold();
+  msg=S.won?{k:'win',got}:{k:'score',n:[good,ps.length],got,slip:slip&&S.miss<3,ps:news.length?news:ps.filter(p=>!fits(...p))};
+  draw();msg.slip=false;
+}
+// Seat a guest. If the chair is taken, the two change places.
+function put(g,i){
+  const from=S.seats.indexOf(g);
+  if(from>=0)S.seats[from]=S.seats[i];
+  S.seats[i]=g;fresh1=i;msg={k:'guest',g};sel=null;draw();
+}
+function pick(g){sel=sel===g?null:g;msg=null;draw()}
+const shownG=()=>sel||(msg&&msg.k==='guest'?msg.g:null);
+// The arrows move the guest on the card, or the whole table when no card is open.
+function step(n){
+  const g=shownG(),i=S.seats.indexOf(g);
+  if(g&&i>=0){const k=sel;put(g,i+n);if(k){sel=g;draw()}return}
+  if(n<0)S.seats.push(S.seats.shift());else S.seats.unshift(S.seats.pop());draw();
+}
+const canStep=n=>{if(S.won)return false;const g=shownG(),i=S.seats.indexOf(g);if(g)return i>=0&&i+n>=0&&i+n<7;return S.seats.some(Boolean)&&!S.seats[n<0?0:6]};
+const medal=(k,n)=>`<span class="md ${n?'':'lock'}"><img src="assets/medal${n||1}.webp" alt="">${gift(MEDAL[k][0])}</span>`;
+function facing(i){
+  if(S.won)return i%2?-1:i===6?-1:1;
+  if(status(i)===1)return 1;
+  if(i&&status(i-1)===1)return -1;
+  // Beside someone they have nothing to say to, guests turn away.
+  const l=i&&status(i-1)===2,r=status(i)===2;if(l!==r&&(l||r))return r?-1:1;
+  return i>3?-1:1;
+}
+// Guests in a wrong pair look angry, sad or embarrassed. Going by seat, neighbours never pull the same face.
+const mood=i=>!S.won&&(i&&status(i-1)===2||status(i)===2)?['mad','sad','shy'][(i+S.m)%3]:'head';
+// Paper pieces: [x, y, width, height] on a 700 x 560 stage, relative to the seat or anchor.
+const BOX={body:[-66,-130,132,146],head:[-60,-254,120,194],talk:[-60,-254,120,194],sad:[-60,-254,120,194],shy:[-60,-254,120,194],mad:[-60,-254,120,194],rest:[-66,-130,132,146],down:[-66,-130,132,146],up:[-66,-140,132,156],candle:[-20,-72,42,90],bubble:[-38,-30,76,66],steam:[-14,-60,32,68],lamp:[-76,-62,152,130],plant:[-62,-98,124,132],cat:[-36,-56,80,92],garland:[0,0,392,72],clock:[-28,-36,56,92],parrot:[-32,-50,64,102],dog:[-50,-38,102,62],glass:[-4,-4,156,86],night:[-4,-4,156,86],fireworks:[-4,-4,156,86],mirror:[-40,-40,80,80],lute:[-28,-54,56,102],bunting:[0,0,392,78],harp:[-24,-55,52,96.8],peacock:[-53,-45,106,82],tortoise:[-46,-26,98,56],mice:[-64,-28,122,54]};
+// Each guest is one sheet of pieces side by side: [left, width, height] in a 2792 x 427 picture.
+const CELL={body:[0,290,321],rest:[290,290,321],down:[580,290,321],up:[870,290,343],head:[1160,264,427],talk:[1424,264,427],stamp:[1688,312,374],sad:[2000,264,427],shy:[2264,264,427],mad:[2528,264,427]};
+const sp=(g,k,cls='',st='')=>{const[x,w,h]=CELL[k];return`<span class="sp ${cls}" style="${st};aspect-ratio:${w}/${h};background:url(assets/g-${g}.webp) ${x/(2792-w)*100}% 0/${2792/w*100}% ${427/h*100}%"></span>`};
+const cell=(g,c)=>{const i=GI.indexOf(g),n=Math.ceil(GI.length/10);return`<span class="${c}" style="background-position:${i%10/9*100}% ${Math.floor(i/10)/(n-1)*100}%;background-size:1000% ${n*100}%"></span>`},gift=(g,c='')=>cell(g,'gi '+c);
+const at=(k,x,y)=>{const[a,b,w]=BOX[k];return`left:${(x+a)/7}%;top:${(y+b)/5.6}%;width:${w/7}%`};
+const pic=(k,id,x,y,cls='')=>`<img src="assets/${id}.webp" alt="" decoding="sync" draggable="false" class="${k} ${cls}" style="${at(k,x,y)}">`;
+const part=(k,g,x,y)=>sp(g,k,k,at(k,x,y));
+const slot=s=>{const f=SHOP.find(x=>x[2]===s&&W.on.includes(x[0]));return f?f[0]:s};
+const POS={glass:[276,62],night:[276,62],fireworks:[276,62],clock:[247,140],mirror:[247,146],parrot:[453,140],lute:[453,142],garland:[154,56],bunting:[154,56],lamp:[350,104],plant:[668,550],harp:[674,514],peacock:[46,522],mice:[452,534],tortoise:[232,535],dog:[232,535],cat:[46,518]};
+function scene(){
+  const own=k=>W.on.includes(k),X=i=>50+100*i,Y0=368;
+  const put1=(k,x,y)=>own(k)?pic(k,k,x,y):'';
+  for(const k of['hall','table']){const u=`assets/${slot(k)}.webp`;if($(k).getAttribute('src')!==u)$(k).src=u}
+  const all=f=>Object.keys(POS).filter(k=>f(POS[k][1])).map(k=>put1(k,...POS[k])).join('');
+  $('hang').innerHTML=all(y=>y<400);$('floor').innerHTML=all(y=>y>=400);
+  $('folk').innerHTML=S.seats.map((g,i)=>g?`<div class="g f${i%4} ${i===fresh1?'pop':''}" data-w="${g}" style="--f:${facing(i)}">${part('body',g,X(i),Y0)}${part(mood(i),g,X(i),Y0)}${part('talk',g,X(i),Y0)}</div>`:'').join('');
+  $('arms').innerHTML=S.seats.map((g,i)=>g?`<div class="g f${i%4} ${i===fresh1?'pop':''} ${g===sel?'on':''}" data-w="${g}">${part('rest',g,X(i),Y0)}${part('down',g,X(i),Y0)}${part('up',g,X(i),Y0)}</div>`:'').join('');
+  $('things').innerHTML=(S.won?'<img src="assets/feast.webp" alt="" decoding="sync" class="feast" style="left:0;top:60.714%;width:100%">':'')
+    +S.seats.map((g,i)=>{const c=i<6?status(i):-1,y=i%2?462:428,e=i===0?'l':i===6?'r':'',ns=v=>e==='l'?`left:1.5%;top:${v/5.6}%`:e==='r'?`right:1.5%;top:${v/5.6}%`:`left:${X(i)/7}%;top:${v/5.6}%`;
+      return(c>=0?pic('candle','candle'+c,100*(i+1),392):'')+(g?`<span class="n ${e} ${msg&&msg.k==='hint'&&msg.p.includes(g)?'glow':''}" data-w="${g}" style="${ns(y)}">${nm(g)}</span>`:'')}).join('')
+    +(S.won?pic('steam','steam',50,376)+pic('steam','steam',150,366,'b')+pic('steam','steam',650,370,'c')+pic('bubble','bubble0',200,98,'a')+pic('bubble','bubble1',400,150,'b')+pic('bubble','bubble2',598,120,'c'):'');
+  // Long names that would touch the next name in their row get smaller type.
+  const ns=[...$('things').querySelectorAll('.n:not(.y)')].map(e=>[S.seats.indexOf(e.dataset.w),e]);
+  for(const c of['xs'])for(const[i,a]of ns){const q=ns.find(x=>x[0]===i+2);if(q&&a.getBoundingClientRect().right>q[1].getBoundingClientRect().left-5){a.classList.add(c);q[1].classList.add(c)}}
+  $('scene').className=(S.won?'party ':'')+(lit?'fresh':'');lit=false;fresh1=null;
+}
+const land=g=>LANDS[GUESTS[g].k][lang==='en'?2:3];
+const plain=h=>h.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;');
+const ki=(k,on=true,w='')=>`<span class="ki ${on?'':'dim'}"><img src="assets/k${k}.webp" alt="">${w?`<small>${w}</small>`:''}</span>`;
+const spotOn=k=>[(LANDS[k][0]+180)/360,(78-LANDS[k][1])/134];
+// A piece of the world map around a region, z times enlarged. The box is 1.6 times as wide as it is high.
+function crop(k,z=4){const[x,y]=spotOn(k),v=z*.417*1.6,f=(p,m)=>Math.max(0,Math.min(1,(p*m-.5)/(m-1))),px=f(x,z),py=f(y,v);
+  return`<span class="crop" style="background-size:${z*100}% ${v*100}%;background-position:${px*100}% ${py*100}%"><i style="left:${(x*z-px*(z-1))*100}%;top:${(y*v-py*(v-1))*100}%"></i></span>`}
+const face=g=>cell(g,'fc'),craft=g=>`<span class="cr">${gift(MEDAL[WORK[g]][0])}</span>`;
+const tag=g=>`<span class="ch"><b>${crop(GUESTS[g].k,5)}${land(g)}</b><b>${craft(g)}${job(g)}</b></span>`;
+const tile=c=>`<li>${c.q?gift(c.q,'ob'):'<span class="ob q">?</span>'}<div><b class="cw">${cap(c.w)}</b>${c.k==='e'?`<span>${c.y}</span>`:''}</div></li>`;
+// A checked pair: a row of what they share, or, when it is the only one, a larger one with a sentence.
+function duo(a,b){const L=t(),l=link(a,b),ok=fits(a,b);return`<div class="duo ${ok?'yes':''}" role="img" aria-label="${plain(line(a,b))}">${face(a)}${ok?`<span class="dw">${ki(l.t?'time':l.k?'land':'field')}<b>${l.t?L.yy(shared(a,b)):l.k?land(a):job(a)}</b></span>`:'<span class="dx">✕</span>'}${face(b)}</div>`}
+function pair(a,b){const L=t(),l=link(a,b),ok=fits(a,b);
+  return`<div class="pair">${sp(a,'stamp')}<span class="ps">${ok?ki(l.t?'time':l.k?'land':'field'):'<span class="dx">✕</span>'}</span>${sp(b,'stamp')}<p>${ok?L.ok(nm(a),nm(b),why(a,b)):L.no(nm(a),nm(b))}</p></div>`}
+// A hint names two guests who belong together: about the chosen guest if there is one, otherwise a pair not hinted at yet.
+function nextHint(){
+  const o=S.g,g=shownG(),c=[0,1,2,3,4,5].filter(j=>{const x=S.seats.indexOf(o[j]),y=S.seats.indexOf(o[j+1]);return x<0||y<0||Math.abs(x-y)!==1});
+  const rank=j=>(o[j]===g||o[j+1]===g?0:4)+(S.hints.includes(j)?2:0)+(S.seats.includes(o[j])||S.seats.includes(o[j+1])?0:1);
+  return c.sort((a,b)=>rank(a)-rank(b))[0];
+}
+function hint(){const j=nextHint();if(j===undefined)return;if(!S.hints.includes(j))S.hints.push(j);sel=null;msg={k:'hint',p:[S.g[j],S.g[j+1]]};draw()}
+const coin='<img src="assets/coin.webp" alt="">';
+// The two bonus coins. A slip rolls one away.
+const tries=()=>`<span class="tries" role="img" aria-label="${plain(t().b0(bonus()))}">${[0,1].map(i=>`<i class="${i<bonus()/10?'':'gone'+(msg&&msg.slip?' roll':'')}">${coin}</i>`).join('')}</span>`;
+const gold=n=>n?`<span class="got">${coin}+${n}</span>`:'';
+const persona=(g,d,x='')=>`${sp(g,'stamp','st')}<h2>${nm(g,1)}</h2><p class="role">${role(g)}${d?` <span class="yrs">${yrs(g)}</span>`:''}${x}</p>`;
+function draw(){
+  const L=t(),ae=document.activeElement,foc=ae&&ae.dataset?ae.dataset.f:null;
+  document.documentElement.lang=lang==='zh'?'zh-Hant-HK':'en';document.title=L.title;
+  $('title').textContent=L.title;$('lang').textContent=L.other;$('tips').textContent=W.gold;$('purse').setAttribute('aria-label',L.purse(W.gold));
+  for(const b of['left','right','reset','snd']){$(b).setAttribute('aria-label',L[b]);$(b).title=L[b]}
+  $('snd').setAttribute('aria-pressed',snd);$('story').hidden=!intro;$('panel').hidden=intro;
+  $('sh').textContent=L.sh;$('sp').innerHTML=S.tray.map(g=>sp(g,'stamp')).join('');$('sgo').textContent=L.sgo;
+  const any=S.seats.some(Boolean);
+  $('left').hidden=$('right').hidden=S.won;$('left').disabled=!canStep(-1);$('right').disabled=!canStep(1);$('reset').disabled=!any||S.won;
+  scene();
+  $('hit').innerHTML=intro?'':S.seats.map((g,i)=>{const l=i/7*100,c=i<6?status(i):-1;
+    return`<button class="s ${g&&!S.won?'dr':''}" style="left:${l}%" data-f="s${i}" data-seat="${i}" aria-label="${L.seat} ${i+1}: ${g?nm(g,1):sel?L.sit:L.free}">${sel&&!g?'<span class="bt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></span>':''}</button>`
+    +(c>=0?`<button class="c" style="left:${l+100/7}%" data-f="c${i}" data-c="${i}" aria-label="${nm(g)}, ${nm(S.seats[i+1])}: ${L.c[c]}"></button>`:'')}).join('');
+  $('tray').innerHTML=intro?'':S.tray.map(g=>S.seats.includes(g)?'<span></span>':`<button class="dr ${g===sel?'on':''} ${msg&&msg.k==='hint'&&msg.p.includes(g)?'glow':''}" data-f="${g}" data-g="${g}" data-w="${g}" aria-pressed="${g===sel}" aria-label="${nm(g,1)}">${sp(g,'stamp')}</button>`).join('');
+  const shown=shownG();
+  let h;
+  if(shown)h=persona(shown,S.won,!S.won&&tier(S.m)===3?`<span class="rf">${land(shown)} · ${job(shown)}</span>`:'')+(S.won?`<p class="after">${nm(shown,4)}</p>`:`<h4>${L.nx}</h4><ul class="tiles">${clues(shown).map(tile).join('')}</ul>`);
+  else{
+    const g1=gold(msg&&msg.got);
+    if(S.won&&(!msg||msg.k==='win'))h=`<div class="row1">${g1}${tries()}${(S.med||[]).slice(0,5).map(([k,n])=>`<span class="mw" role="img" aria-label="${plain(mname(k)[0])}, ${L.lv[n-1]}">${medal(k,n)}</span>`).join('')}</div><div class="left7">${S.seats.map(g=>`<span role="img" aria-label="${plain(nm(g,3))}">${gift(g)}</span>`).join('')}</div>`;
+    else if(!msg)h=`<div class="row1"><h2>${L.meal(S.m)}</h2>${tries()}</div><p>${L.kn}</p><div class="kinds">${ki('time',1,L.kt)}${ki('land',1,L.kl)}${ki('field',1,L.kf)}</div>${S.m<4?`<p>${L.kt1}</p>`:''}`;
+    else if(msg.k==='hint')h=pair(...msg.p);
+    else{const one=msg.ps.length===1;h=`<div class="row1">${g1}${S.won?'':tries()}</div>`+(one?pair(...msg.ps[0]):`<div class="duos">${msg.ps.map(p=>duo(...p)).join('')}</div>`)}
+    h=`<div class="say">${h}</div>`;
+  }
+  $('card').innerHTML=h;$('card').scrollTop=0;$('card').classList.remove('tight','xt');if($('card').scrollHeight>$('card').clientHeight+1)$('card').classList.add('tight');$('card').classList.toggle('xt',$('card').scrollHeight>$('card').clientHeight+1);more();
+  const b1=$('b1'),b2=$('b2');
+  b1.textContent=S.won?L.see:L.dates;
+  b1.disabled=!S.won&&nextHint()===undefined;
+  b1.onclick=()=>{if(held())return;if(S.won)return open('end');hint()};
+  b2.textContent=S.won?L.more:L.check;b2.disabled=![0,1,2,3,4,5].some(i=>status(i)>=0);b2.classList.toggle('pulse',!W.meals&&!S.won&&!b2.disabled&&!Object.keys(S.known).length);
+  b2.onclick=S.won?()=>{if(!held())next()}:check;
+  if(S.won){end();if(!$('end').hidden)lay()}shelf();save();
+  demo();
+  if(msg&&msg.got&&!msg.flown){msg.flown=1;fly(msg.got)}
+  if(foc){const e=document.querySelector(`[data-f="${foc}"]`);if(e)e.focus({preventScroll:true})}
+}
+// First meal: a paper hand shows the move until somebody is seated.
+function demo(){
+  const d=$('demo'),b=$('tray').querySelector('button');d.hidden=intro||W.meals>0||!b||!!sel||S.seats.some(Boolean)||!!drag||!$('end').hidden||!$('shelf').hidden;if(d.hidden)return;
+  const a=b.getBoundingClientRect(),c=$('scene').getBoundingClientRect(),x=a.left+a.width/2,y=a.top+a.height/2,p=getComputedStyle(d).position==='fixed'?0:0;
+  d.style.left=x+p+'px';d.style.top=y+'px';d.style.setProperty('--dx',c.left+c.width*(3.5/7)-x+'px');d.style.setProperty('--dy',c.top+c.height*.5-y+'px');
+  if(d.dataset.who!==b.dataset.g){d.dataset.who=b.dataset.g;d.innerHTML=sp(b.dataset.g,'stamp')+'<img src="assets/hand.webp" alt="">'}
+}
+addEventListener('resize',demo);addEventListener('scroll',demo,{passive:true});
+// Coins earned fly from the table to the purse.
+function fly(n){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!document.body.animate)return;
+  const a=$('scene').getBoundingClientRect(),b=$('purse').getBoundingClientRect(),k=Math.min(12,Math.ceil(n/10));
+  for(let i=0;i<k;i++){const c=new Image();c.src='assets/coin.webp';c.alt='';c.className='flyc';const x=a.left+a.width*(.12+.76*(k>1?i/(k-1):.5)),y=a.top+a.height*.68;document.body.append(c);
+    const m=c.animate([{transform:`translate(${x}px,${y}px) scale(.6)`},{transform:`translate(${x}px,${y-46}px) scale(1.1)`,offset:.35},{transform:`translate(${b.left+8}px,${b.top+8}px) scale(.8)`}],{duration:850,delay:i*55,easing:'ease-in',fill:'both'});m.onfinish=m.oncancel=()=>c.remove();setTimeout(()=>c.remove(),2500)}
+}
+let view='r',by='l';
+const more=()=>{const c=$('card');c.classList.toggle('more',c.scrollHeight-c.clientHeight-c.scrollTop>4)};
+$('card').onscroll=more;
+let from=null;
+function open(id,v){
+  if(id&&$('end').hidden&&$('shelf').hidden)from=document.activeElement;for(const s of['end','shelf'])$(s).hidden=s!==id;$('app').inert=!!id;if(v)view=v;if(id==='shelf')shelf();if(id){$(id).scrollTop=0;if(id==='end')lay();if(!v||document.activeElement===document.body)$(id==='end'?'back':'shut').focus({preventScroll:true})}else{const e=from&&from.id&&$(from.id)||from;if(e&&e.isConnected)e.focus({preventScroll:true})}}
+// Keep every name on the timeline inside the page.
+function lay(){const W0=$('bars').clientWidth;for(const e of $('bars').querySelectorAll('span'))e.style.left=Math.max(0,Math.min(parseFloat(e.dataset.l)/100*W0,W0-e.offsetWidth))+'px'}
+addEventListener('resize',()=>{if(!$('end').hidden)lay()});
+function next(){open(null);meal();draw();later();$('card').focus({preventScroll:true})}
+function end(){
+  const L=t(),ord=S.g,tm=ord.slice().sort((a,b)=>GUESTS[a].b-GUESTS[b].b),lo=GUESTS[tm[0]].b,hi=Math.max(...ord.map(g=>GUESTS[g].d)),col=['#c5352f','#2d8d8a','#3f6fb5','#7f8c36','#e6a92f','#7a3560','#28427a'];
+  const a=Math.floor(lo/50)*50,z=Math.ceil(hi/50)*50,step=z-a>2400?1000:z-a>1200?500:z-a>600?200:z-a>300?100:50,X=y=>(y-a)/(z-a)*100;
+  for(const i of['gifts','gmap','es','m2','m1','gt','ff','en','et'])$(i).textContent=L[i];
+  $('nx').textContent=L.more;$('back').querySelector('span').textContent=innerWidth<400?L.bk:L.back;$('eh').textContent=L.eh(nm(tm[0]),nm(tm[6]));
+  const ys=[];for(let y=Math.ceil((a+1)/step)*step;y<z;y+=step)if(y)ys.push(y);
+  $('axis').innerHTML=ys.map(y=>`<span style="left:${X(y)}%">${y<0?(lang==='en'?-y+' BC':'前 '+-y):y}</span>`).join('');
+  $('bars').innerHTML=ys.map(y=>`<u style="left:${X(y)}%"></u>`).join('')+tm.map((g,i)=>{const{b,d}=GUESTS[g],l=X(b),w=X(d)-l;
+    return`<div><i style="left:${l}%;width:${w}%;background-color:${col[i]}"></i>${ev().map((e,j)=>e&&(ord[j]===g||ord[j+1]===g)?`<s style="left:${X(e[0])}%"></s>`:'').join('')}<span data-l="${l}">${nm(g)} <em>${yrs(g)}</em></span></div>`}).join('');
+  $('wh').textContent=L.wh;$('ws').innerHTML=ord.map((g,i)=>{const p=ord[i-1],l=i&&link(p,g);return(i?`<li class="lk" aria-label="${plain(L.ok(nm(p),nm(g),why(p,g)))}">${l.t?`<span>${ki('time')}${L.yy(shared(p,g))}</span>`:''}${l.k?`<span>${crop(GUESTS[g].k)}${land(g)}</span>`:''}${l.f?`<span>${craft(g)}${job(g)}</span>`:''}</li>`:'')+`<li class="lp">${face(g)}<b>${nm(g)}</b></li>`}).join('');
+  $('et').hidden=!ev().some(Boolean);
+  $('facts').innerHTML=ev().map((e,i)=>e?`<li><strong>${e[0]<0?(lang==='en'?`${-e[0]} BC`:`前 ${-e[0]}`):e[0]}</strong><div>${lang==='en'?cap(e[2])+'.':e[3]+'。'}<span class="wf" role="img" aria-label="${plain(L.while(nm(ord[i]),nm(ord[i+1])))}">${face(ord[i])}${face(ord[i+1])}</span></div></li>`:'').join('');
+  $('src').innerHTML=SRC.map(([n,u])=>`<a href="${u}">${n}</a>`).join('');
+}
+const deco=k=>/hall|table/.test(k)?`<span class="sw ${k.slice(0,-1)}" style="background-image:url(assets/${k}.webp)"></span>`:`<img src="assets/${k}.webp" alt="" loading="lazy">`;
+const mname=k=>t().mt[k]||t().mf(FIELDS[k][lang==='en'?1:2]);
+function shelf(){
+  const L=t(),met=new Set(W.met),byAge=IDS.slice().sort((a,b)=>GUESTS[a].b-GUESTS[b].b);
+  $('rh').textContent=L.rh;$('rg').textContent=W.gold;$('rk').textContent=L.rk;$('rn').textContent=`${met.size} / ${IDS.length}`;$('shut').querySelector('span').textContent=innerWidth<430?L.bk:L.back;$('tr').textContent=L.tr;$('tg').textContent=L.tg;$('tr').setAttribute('aria-pressed',view==='r');$('tg').setAttribute('aria-pressed',view==='g');$('vr').hidden=view!=='r';$('vg').hidden=view!=='g';if(view==='g')return places();
+  $('shop').innerHTML=SHOP.map(([k,c])=>{const own=W.own.includes(k);return`<li><button class="${own?'pp':'no'}" data-f="i-${k}" data-item="${k}" aria-label="${L.d[k][0]}${own?'':', '+plain(L.buy(c))}">${deco(k)}${own?'':`<em class="${W.gold>=c?'can':''}">${coin}${c}</em>`}</button></li>`}).join('');
+  $('me').textContent=L.me;$('mc').textContent=`${Object.values(W.med).reduce((a,b)=>a+b,0)} / ${Object.keys(MEDAL).length*3}`;
+  $('meds').innerHTML=Object.keys(MEDAL).map(k=>{const n=W.med[k]||0;return`<li><button class="${n?'pp':'no'}" data-f="i-m-${k}" data-item="m-${k}" aria-label="${mname(k)[0]}${n?', '+L.lv[n-1]:''}">${medal(k,n)}</button></li>`}).join('');
+  $('keeps').innerHTML=[...byAge.filter(g=>met.has(g)),...byAge.filter(g=>!met.has(g))].map(g=>{const d=met.has(g);return`<li><button class="${d?'pp':'no'}" data-f="i-${g}" data-item="${g}" aria-label="${d?nm(g,3):L.lockh}">${gift(g,d?'':'lock')}</button></li>`}).join('');
+}
+// Which regions and centuries the guests met so far come from.
+const cent=g=>{const b=GUESTS[g].b;return b<0?-Math.ceil(-b/100):Math.ceil(b/100)};
+function places(){
+  const L=t(),met=new Set(W.met),n=met.size,ks=[...new Set(IDS.map(g=>GUESTS[g].k))],cs=[...new Set(IDS.map(cent))].sort((a,b)=>a-b);
+  const grp=f=>{const m={};IDS.forEach(g=>{const k=f(g);(m[k]=m[k]||{k,all:0,got:[]}).all++;if(met.has(g))m[k].got.push(g)});return m};
+  const C=grp(g=>GUESTS[g].k),A=grp(cent),seen=ks.filter(k=>C[k].got.length);
+  $('gh').textContent=L.gh;$('gn').textContent=`${n} / ${IDS.length}`;$('gn').setAttribute('aria-label',L.gn(n,IDS.length,seen.length));$('gl').textContent=L.gl;$('gc').textContent=L.gc;$('gl').setAttribute('aria-pressed',by==='l');$('gc').setAttribute('aria-pressed',by==='c');
+  $('map').hidden=by!=='l';$('ages').hidden=by!=='c';
+  $('pins').innerHTML=ks.slice().sort((a,b)=>C[b].got.length-C[a].got.length).map(k=>{const[x,y]=LANDS[k],s=8+Math.min(5,C[k].got.length*.400);return`<i data-to="${k}" class="${C[k].got.length?'':'un'}" style="left:${(x+180)/3.600}%;top:${(78-y)/134*100}%;width:${s}px;height:${s}px"></i>`}).join('');
+  const all=[];for(let c=-6;c<=20;c++)if(c)all.push(c);const top=Math.max(...cs.map(c=>A[c].all));
+  $('ages').innerHTML=all.map(c=>{const a=A[c];return`<i data-to="${c}">${a?`<u style="height:${a.all/top*100}%"><b style="height:${a.got.length/a.all*100}%"></b></u>`:''}${[-5,1,6,11,16,20].includes(c)?`<small>${c<0?(lang==='en'?'500 BC':'前 500'):(c-1)*100||1}</small>`:''}</i>`}).join('');
+  const li=by==='l'?seen.map(k=>C[k]).sort((a,b)=>b.got.length-a.got.length||b.all-a.all):cs.map(c=>A[c]).filter(a=>a.got.length);
+  $('folks').innerHTML=li.map(a=>`<section id="to-${a.k}"><h3>${by==='l'?LANDS[a.k][lang==='en'?2:3]:L.cen(+a.k)} <small>${a.got.length} / ${a.all}</small></h3><div>${a.got.sort((x,y)=>GUESTS[x].b-GUESTS[y].b).map(g=>`<button data-item="${g}" data-f="p-${g}">${cell(g,'fc')}<span class="fn ${lang==='en'&&nm(g).length>10?'sm':''}">${nm(g)}</span></button>`).join('')}</div></section>`).join('');
+}
+function goTo(k){const e=$('to-'+k);if(!e)return;e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.querySelectorAll('.hi').forEach(x=>x.classList.remove('hi'));e.classList.add('hi')}
+const nearest=(box,wide)=>e=>{let b=null,v=45;document.querySelectorAll(box).forEach(p=>{const r=p.getBoundingClientRect(),q=Math.hypot(r.left+r.width/2-e.clientX,wide?0:r.top+r.height/2-e.clientY);if(q<v&&$('to-'+p.dataset.to)){v=q;b=p}});if(b)goTo(b.dataset.to)};
+$('map').onclick=nearest('#pins i');$('ages').onclick=nearest('#ages i',true);
+let item=null;
+// The hall as it would look with this decoration in it.
+function mini(k){const s=SHOP.find(x=>x[0]===k),bg=x=>`assets/${s[2]===x?k:slot(x)}.webp`,shown1=W.on.filter(x=>x!==k&&(!s[2]||SHOP.find(y=>y[0]===x)[2]!==s[2])&&POS[x]);
+  const im=x=>pic(x,x,...POS[x],x===k?'new':'');const list=[...shown1,...(POS[k]?[k]:[])].sort((a,b)=>POS[a][1]-POS[b][1]),up=list.filter(x=>POS[x][1]<400),dn=list.filter(x=>POS[x][1]>=400);
+  return`<div class="mini"><img src="${bg('hall')}" alt="" style="left:0;top:0;width:100%">${up.map(im).join('')}<img src="${bg('table')}" alt="" style="left:0;top:60.714%;width:100%">${dn.map(im).join('')}</div>`}
+function detail(k){
+  if(k&&!item){const a=document.activeElement;detail.from=a&&a.dataset?a.dataset.f:null}
+  item=k;const L=t(),box=$('item');box.hidden=!k;$('shelf').inert=!!k;
+  if(!k){const e=document.querySelector(`[data-f="${detail.from}"]`);if(e)e.focus({preventScroll:true});return}
+  let h;
+  if(GUESTS[k]){const d=W.met.includes(k);
+    h=`<div class="big">${gift(k,d?'':'lock')}</div>`+(d?`<h3 id="ih">${nm(k,3)}</h3><p>${nm(k,4)}</p><div class="who">${persona(k,S.won||!S.g.includes(k),' '+tag(k))}</div>`:`<h3 id="ih" aria-label="${L.lockh}">?</h3>`)}
+  else if(k.startsWith('m-')){const m=k.slice(2),q=MEDAL[m][1],n=W.med[m]||0,[a,b]=mname(m);
+    h=`<h3 id="ih">${a}</h3><p>${b}</p><div class="prog" role="img" aria-label="${plain(L.mn(reach(m),q[n]))}"><i style="width:${Math.min(100,reach(m)/(q[n]||q[2])*100)}%"></i><b>${reach(m)}${q[n]?' / '+q[n]:''}</b></div><div class="tri">${q.map((x,i)=>`<div>${medal(m,i<n?i+1:0)}<b>${x}</b><span class="pr" aria-label="${L.lv[i]}, ${L.mg(STEP[i])}">${coin}${STEP[i]}</span></div>`).join('')}</div>`}
+  else{const s=SHOP.find(x=>x[0]===k),own=W.own.includes(k),on=W.on.includes(k),need=s[1]-W.gold;
+    h=`${mini(k,own&&!on)}<h3 id="ih">${L.d[k][0]}</h3>${!own&&need>0?`<div class="prog" role="img" aria-label="${plain(L.poor(need))}"><i style="width:${W.gold/s[1]*100}%"></i><b>${W.gold} / ${s[1]}</b></div>`:''}<button id="ib" class="go bt" ${!own&&need>0?'disabled':''} ${own?'':`aria-label="${plain(L.buy(s[1]))}"`}>${own?on?L.away:L.out:`${coin}${s[1]}`}</button>`}
+  $('ic').innerHTML=`<button id="ix" aria-label="${L.close}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>${h}`;
+  $('ix').onclick=()=>detail(null);$('ix').focus({preventScroll:true});
+  if($('ib'))$('ib').onclick=()=>{if(held())return;const s=SHOP.find(x=>x[0]===k),on=W.on.includes(k);
+    if(!W.own.includes(k)){if(W.gold<s[1])return;W.gold-=s[1];W.own.push(k);hold()}
+    W.on=W.on.filter(x=>x!==k&&!(s[2]&&!on&&SHOP.find(y=>y[0]===x)[2]===s[2]));if(!on)W.on.push(k);draw();detail(k)};
+}
+$('shelf').onclick=e=>{const b=e.target.closest('[data-item]');if(b)detail(b.dataset.item)};
+$('item').onclick=e=>{if(e.target===$('item'))detail(null)};
+// Leaving a chair without dragging: tap the empty places in the waiting row, or press Delete.
+function unseat(){const g=shownG(),i=S.seats.indexOf(g);if(S.won||i<0)return;S.seats[i]=null;sel=null;msg={k:'guest',g};draw()}
+$('tray').addEventListener('click',e=>{if(!e.target.closest('button'))unseat()});
+addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&$('end').hidden&&$('shelf').hidden)unseat();if(e.key!=='Escape')return;if(item)detail(null);else open(null)});
+$('hit').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.c!==undefined){const p=[S.seats[+d.c],S.seats[+d.c+1]];if(S.known[key(...p)]===undefined&&!fits(...p))S.miss=(S.miss||0)+1;S.known[key(...p)]=fits(...p);sel=null;lit=true;
+    if([0,1,2,3,4,5].every(i=>status(i)===1)&&!S.won){S.won=true;hold();msg={k:'win',got:pay()}}else msg={k:'pair',ps:[p],got:pay()};draw()}
+  else{const i=+d.seat,g=S.seats[i];if(g)pick(g);else if(sel)put(sel,i);else if(!S.won){const y=$('tray');y.classList.remove('hop');void y.offsetWidth;y.classList.add('hop')}}
+};
+$('tray').onclick=e=>{const b=e.target.closest('[data-g]');if(b)pick(b.dataset.g)};
+// Dragging: pick a guest up from the tray or a chair and drop them on a chair, or off the table.
+let drag=null,muted=0;
+function spot(e){const r=$('scene').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;return x>-.04&&x<1.04&&y>-.1&&y<1.02?Math.max(0,Math.min(6,Math.floor(x*7))):-1}
+addEventListener('pointerdown',e=>{
+  muted=0;
+  const b=e.target.closest&&e.target.closest('.dr');if(!b||drag||e.button||S.won)return;
+  const g=b.dataset.g||S.seats[+b.dataset.seat];if(g)drag={g,id:e.pointerId,x:e.clientX,y:e.clientY,on:false};
+});
+addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+    drag.on=true;$('demo').hidden=true;const w=$('scene').clientWidth/700*132,g=drag.g;$('ghost').style.width=w+'px';
+    $('ghost').innerHTML=sp(g,'body','','position:absolute;left:0;top:0;width:100%')+sp(g,'head','','position:absolute;left:4.5%;top:-85%;width:91%')+sp(g,'rest','','position:absolute;left:0;top:0;width:100%');
+    $('ghost').hidden=false;document.body.classList.add('dragging');document.querySelectorAll(`[data-w="${g}"]`).forEach(n=>n.classList.add('away'))}
+  e.preventDefault();$('ghost').style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-22%) rotate(-3deg)`;
+  const i=spot(e);$('spot').hidden=i<0;if(i>=0)$('spot').style.left=i/7*100+'%';
+});
+function drop(e){
+  if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.on)return;
+  muted=performance.now();$('ghost').hidden=$('spot').hidden=true;document.body.classList.remove('dragging');
+  if(S.won||!S.g.includes(d.g))return draw();
+  const i=e.type==='pointerup'?spot(e):-2,from=S.seats.indexOf(d.g);
+  if(i>=0&&i!==from)return put(d.g,i);
+  if(i===-1&&from>=0)S.seats[from]=null;
+  sel=i<0&&from<0?d.g:null;msg=sel?null:{k:'guest',g:d.g};draw();
+}
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+addEventListener('click',e=>{if(muted&&performance.now()-muted<250){e.stopPropagation();e.preventDefault()}},true);
+addEventListener('contextmenu',e=>{if(drag)e.preventDefault()});
+$('sgo').onclick=()=>{intro=false;touched=true;music();draw()};
+$('left').onclick=()=>step(-1);$('right').onclick=()=>step(1);
+$('reset').onclick=()=>{S.seats.fill(null);sel=msg=null;draw()};
+$('lang').onclick=()=>{lang=lang==='en'?'zh':'en';draw()};
+$('purse').onclick=$('gifts').onclick=()=>open('shelf','r');$('gmap').onclick=()=>open('shelf','g');
+for(const[b,v]of[['tr','r'],['tg','g']])$(b).onclick=()=>open('shelf',v);
+for(const[b,v]of[['gl','l'],['gc','c']])$(b).onclick=()=>{by=v;places()};
+$('back').onclick=$('shut').onclick=()=>open(null);$('nx').onclick=next;
+for(const k of['candle0','candle1','candle2','feast','steam','bubble0','bubble1','bubble2'])new Image().src=`assets/${k}.webp`;
+// The game open in two tabs: the older tab takes over what the newer one saved.
+addEventListener('storage',e=>{if(e.key!=='same-table-1'||!e.newValue)return;let d=null;try{d=JSON.parse(e.newValue)}catch(x){}
+  if(!d||!d.W)return;drag=null;$('ghost').hidden=$('spot').hidden=true;document.body.classList.remove('dragging');W=blank();Q=[];S=null;sel=msg=null;quiet=true;try{load(d);draw()}finally{quiet=false}});
+function start(d){let s=d&&(d.S||d.P)?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('same-table-1'))}catch(e){}load(s);draw()}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(state);
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+
+}
+</script>
+</body>
+</html>
