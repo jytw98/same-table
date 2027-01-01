@@ -677,7 +677,7 @@ const SRC=[["Leonardo da Vinci, bridge proposal (MIT)", "https://dspace.mit.edu/
 {
 const $=i=>document.getElementById(i);
 const T={
-en:{title:'Same Table',kt:'Time',kl:'Region',kf:'Field',nx:'Sits next to',kn:'Neighbours share one of these:',kt1:'Tap a guest to see who they sit next to.',ck:p=>`someone else from ${p}`,cf:w=>`one of the other ${w}`,ce:'someone who also lived through this',yy:n=>n===1?'1 year':`${n} years`,gap:n=>n===1?'1 year apart':`${n.toLocaleString('en')} years apart`,other:'中文',left:'Move left',right:'Move right',reset:'Clear the table',snd:'Background music',purse:n=>`Gold coins: ${n}. Open rewards`,seat:'Seat',free:'Empty seat',sit:'Sit here',first:'Tap a guest first, then an empty chair.',same:'Clues say a little less now. Look at each guest’s region and field. Two guests who remember the same event sit side by side.',meal:n=>`Meal ${n}`,
+en:{title:'Same Table',kt:'Time',kl:'Region',kf:'Field',nx:'Sits next to',kn:'Neighbours share one of these:',kt1:'Tap a guest to see who they sit next to.',ck:p=>`someone else from ${p}`,cf:w=>`one of the other ${w}`,ce:'someone who also lived through this',yy:n=>n===1?'1 year':`${n} years`,gap:n=>n===1?'1 year apart':`${n.toLocaleString('en')} years apart`,other:'中文',left:'Move left',right:'Move right',reset:'Clear the table',snd:'Music and sound',purse:n=>`Gold coins: ${n}. Open rewards`,seat:'Seat',free:'Empty seat',sit:'Sit here',first:'Tap a guest first, then an empty chair.',same:'Clues say a little less now. Look at each guest’s region and field. Two guests who remember the same event sit side by side.',meal:n=>`Meal ${n}`,
  sh:'Tonight, seven guests',sp:"You arrange the seating in a world-famous royal dining hall. The guests come from different centuries, and strangers need something in common before they can talk. Put them in the right order and the party begins.",sgo:'Open the doors',
  intro:'<b>Tap a guest</b> to read a clue. <b>Drag them</b> to a chair, or from one chair to another. Neighbours must share <b>a time</b>, <b>a region</b> or <b>a field</b>.',
  dates:'Hint',more:'Continue',leave:'Leave seat',check:'Check seats',see:'See their lives',
@@ -692,11 +692,11 @@ en:{title:'Same Table',kt:'Time',kl:'Region',kf:'Field',nx:'Sits next to',kn:'Ne
  eh:(a,b)=>`From ${a} to ${b}`,et:'Meanwhile, in the world',
  ep:(n,y)=>`Seven lives across about ${y} years. `+(n?`You looked up ${n} of 7 dates.`:'You did it without looking up a single date.'),
  while:(a,b)=>`While ${a} and ${b} were both alive`,m1:'Within the four seas, all people are brothers.',m2:'From the Analects of Confucius.',bk:'Back',back:'Back to the table',gifts:'See your rewards',gmap:'See the guest map',es:'Sources and dates',
- en:"“c.” marks a date historians are not sure of. Newton's birth is given in today's calendar. England then used an older one, in which he was born on 25 December 1642.",ff:'The Chinese lettering is HanWangLiSu by Prof. Hann-Tzong Wang, a free font under the GNU GPL v2. The music is an original Baroque-style piece written for this game, played with the free Fluid R3 instruments.',
+ en:"“c.” marks a date historians are not sure of. Newton's birth is given in today's calendar. England then used an older one, in which he was born on 25 December 1642.",ff:'The Chinese lettering is HanWangLiSu by Prof. Hann-Tzong Wang, a free font under the GNU GPL v2. The music is an original Baroque-style piece written for this game, played with the free Fluid R3 instruments. The guests’ chatter and laughter are mixed from recordings on Freesound: group laughs by Corsica_S (CC BY 3.0), single laughs by sagetyrtle and Eneasz (CC0), and a crowd from Microsoft’s MS-SNSD collection.',
  rh:'Your dining hall',rk:'Keepsakes',tr:'Rewards',tg:'Guest map',gh:'Where your guests come from',gn:(n,a,c)=>`You have met ${n} of ${a} guests, from ${c} ${c===1?'region':'regions'}.`,g0:'Finish a meal and your guests will appear here, by region and by century.',gl:'By region',gc:'By century',gx:n=>n?`Guests from ${n} more ${n===1?'region are':'regions are'} still to come.`:'You have met someone from every region here.',gt:"Guests are grouped by where they were born or spent much of their life. These are parts of the world, not countries, and the dots are only a rough guide.",cen:c=>{const n=Math.abs(c),s=n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th';return`Born in the ${n}${s} century${c<0?' BC':''}`},close:'Close',buy:c=>`Buy for ${c} gold`,away:'Put it away',out:'Put it out',poor:n=>`You need ${n} more gold.`,
  lockh:'Not collected yet',lock:'Someone you have not met will leave you this after dinner.',
  d:{lamp:['Crystal chandelier','Hangs over the middle of the table.'],plant:['Potted plant','A little green for the corner.'],cat:['Palace cat','Sits by the table and hopes for fish.'],garland:['Flower garland','Fresh flowers across the windows.'],clock:['Gold wall clock','It runs a few centuries slow.'],parrot:['Parrot on a ring','Repeats whatever the guests say.'],dog:['Sleepy corgi','Naps through every dinner.'],tortoise:['Old tortoise','Older than most of the guests.'],mirror:['Sun mirror','Gold rays around a round mirror.'],bunting:['Party flags','Every meal feels like a birthday.'],lute:['Wooden lute','Hangs ready for the musicians.'],night:['Starry window','Dinner under the Moon.'],harp:['Gold harp','Somebody always plucks one string.'],peacock:['Palace peacock','Thinks the party is for him.'],table4:['Gold tablecloth','Warm gold linen with a red trim.'],mice:['Mouse band','Fiddle, drum and trumpet, paid in cheese.'],fireworks:['Fireworks window','A celebration outside every night.'],hall4:['Golden room','Golden walls and green drapes.'],hall5:['Lilac room','Lilac walls and plum drapes.'],glass:['Stained glass','Colours the light in the middle window.'],table2:['Blue tablecloth','Pale blue linen with a navy trim.'],table3:['Pink tablecloth','Soft pink linen with a green trim.'],hall2:['Rose room','Pink walls and navy drapes.'],hall3:['Midnight room','Deep blue walls and rose drapes.']}},
-zh:{title:'宴請親朋',kt:'年代',kl:'地區',kf:'行業',nx:'要坐在旁邊的是',kn:'坐在隔壁的兩位，要有一樣相同：',kt1:'點一下客人，看看要坐在誰的旁邊。',ck:p=>`另一位來自${p}的客人`,cf:w=>`另一位${w}`,ce:'同樣經歷過這件事的客人',yy:n=>`${n} 年`,gap:n=>`相隔 ${n} 年`,other:'EN',left:'向左移',right:'向右移',reset:'重新排座位',snd:'背景音樂',purse:n=>`金幣 ${n} 枚，打開獎賞`,seat:'座位',free:'空位',sit:'坐這裏',first:'先點一位客人，再點空椅子。',same:'由這一餐起，線索會少一點，記得看看客人的地區和行業。如果兩位客人提到同一件事，他們就坐在隔壁。',meal:n=>`第 ${n} 餐`,
+zh:{title:'宴請親朋',kt:'年代',kl:'地區',kf:'行業',nx:'要坐在旁邊的是',kn:'坐在隔壁的兩位，要有一樣相同：',kt1:'點一下客人，看看要坐在誰的旁邊。',ck:p=>`另一位來自${p}的客人`,cf:w=>`另一位${w}`,ce:'同樣經歷過這件事的客人',yy:n=>`${n} 年`,gap:n=>`相隔 ${n} 年`,other:'EN',left:'向左移',right:'向右移',reset:'重新排座位',snd:'音樂和聲音',purse:n=>`金幣 ${n} 枚，打開獎賞`,seat:'座位',free:'空位',sit:'坐這裏',first:'先點一位客人，再點空椅子。',same:'由這一餐起，線索會少一點，記得看看客人的地區和行業。如果兩位客人提到同一件事，他們就坐在隔壁。',meal:n=>`第 ${n} 餐`,
  sh:'今晚有七位貴客',sp:'你在世界聞名的皇家宴會廳負責安排座位。客人互不相識，要跟有共通點的人坐在一起，才有話題。座位排對了，這頓飯就熱鬧了。',sgo:'開門迎客',
  intro:'<b>點一位客人</b>看看線索，再把他<b>拖到椅子上</b>。坐下之後，也可以拖他去換位。坐在隔壁的兩個人，要<b>同年代</b>、<b>同地區</b>，或者是<b>同行</b>。',
  dates:'提示',more:'繼續',leave:'請客人離座',check:'看看合不合',see:'看看他們的一生',
@@ -711,7 +711,7 @@ zh:{title:'宴請親朋',kt:'年代',kl:'地區',kf:'行業',nx:'要坐在旁邊
  eh:(a,b)=>`從${a}到${b}`,et:'那時候的世界',
  ep:(n,y)=>`七個人的一生，橫跨大約 ${y} 年。`+(n?`你看了 ${n} 位客人的生卒年。`:'你一個年份都沒有看，真厲害！'),
  while:(a,b)=>`${a}和${b}都在世`,m1:'四海之內皆兄弟',m2:'無論來自哪個年代、哪個地方，坐下來就是一家人。',bk:'回到餐桌',back:'回到餐桌',gifts:'看看獎賞',gmap:'看看客人地圖',es:'資料來源',
- en:'有「約」字的年份，歷史學家也不太肯定。牛頓的生日用的是現在的曆法。當時英格蘭用舊曆，他的生日是 1642 年 12 月 25 日。',ff:'中文字型是王漢宗教授的「王漢宗中隸書」，以 GNU GPL v2 授權免費使用。背景音樂是為這個遊戲寫的巴洛克風格樂曲，用免費的 Fluid R3 音色演奏。',
+ en:'有「約」字的年份，歷史學家也不太肯定。牛頓的生日用的是現在的曆法。當時英格蘭用舊曆，他的生日是 1642 年 12 月 25 日。',ff:'中文字型是王漢宗教授的「王漢宗中隸書」，以 GNU GPL v2 授權免費使用。背景音樂是為這個遊戲寫的巴洛克風格樂曲，用免費的 Fluid R3 音色演奏。客人的談笑聲由 Freesound 的錄音混合而成：眾人的笑聲來自 Corsica_S（CC BY 3.0），單獨的笑聲來自 sagetyrtle 和 Eneasz（CC0），人羣的交談聲來自 Microsoft 的 MS-SNSD 聲音庫。',
  rh:'你的宴會廳',rk:'紀念品',tr:'獎賞',tg:'客人地圖',gh:'客人來自哪裏？',gn:(n,a,c)=>`${a} 位客人之中，你認識了 ${n} 位，來自 ${c} 個地區。`,g0:'吃完一餐，客人就會出現在這裏。可以看看他們來自哪個地區、哪個年代。',gl:'按地區',gc:'按年代',gx:n=>n?`還有 ${n} 個地區的客人未出現。`:'每個地區的客人，你都見過了！',gt:'分組看的是客人在哪一帶出生，或者在哪裏生活得最久。這是地理上的分區，不是國家。圓點只標出大概位置。',cen:c=>`${c<0?'公元前':'公元'} ${Math.abs(c)} 世紀出生`,close:'關上',buy:c=>`用 ${c} 枚金幣買`,away:'收起來',out:'擺出來',poor:n=>`還差 ${n} 枚金幣。`,
  lockh:'還未收到',lock:'有位你還未認識的客人，吃過飯後會把它送給你。',
  d:{lamp:['水晶吊燈','掛在長桌正上方，亮晶晶的。'],plant:['大葉盆栽','角落裏添一點綠。'],cat:['宮廷貓','坐在桌邊等魚吃。'],garland:['花環','窗前掛一串鮮花。'],clock:['金色掛鐘','走慢了幾百年。'],parrot:['鸚鵡','客人說甚麼，牠就學甚麼。'],dog:['愛睡的哥基','每一餐都從頭睡到尾。'],tortoise:['老烏龜','比大部分客人還要老。'],mirror:['太陽鏡子','圓鏡外面有一圈金光。'],bunting:['彩旗','掛起來，每一餐都像生日。'],lute:['魯特琴','掛在牆上，等音樂家來彈。'],night:['星夜窗','在月光下吃飯。'],harp:['金色豎琴','總有人忍不住撥一下。'],peacock:['宮廷孔雀','以為大家都是來看牠的。'],table4:['金色桌布','金黃色，配紅色花邊。'],mice:['老鼠樂隊','小提琴、鼓和小號，收費是芝士。'],fireworks:['煙花窗','窗外晚晚都在慶祝。'],hall4:['黃金廳','金黃牆壁，綠色布簾。'],hall5:['丁香廳','淡紫牆壁，深紫布簾。'],glass:['彩色玻璃窗','陽光照進來，滿室都是顏色。'],table2:['藍色桌布','淺藍色，配深藍花邊。'],table3:['粉紅桌布','粉紅色，配綠色花邊。'],hall2:['玫瑰廳','粉紅牆壁，深藍布簾。'],hall3:['午夜廳','深藍牆壁，玫瑰色布簾。']}}};
@@ -785,8 +785,12 @@ const tuneEl=new Audio('assets/music.mp3');tuneEl.loop=true;tuneEl.preload='none
 const music=()=>{if(snd&&!document.hidden){if(tuneEl.paused){const p=tuneEl.play();if(p)p.catch(()=>{})}}else tuneEl.pause()};
 let touched=false;
 for(const k of['pointerup','keydown'])addEventListener(k,e=>{if(!intro&&!(e.target.closest&&e.target.closest('#snd'))){touched=true;music()}});
-document.addEventListener('visibilitychange',()=>{if(touched)music()});
-$('snd').onclick=()=>{snd=!snd;touched=true;music();draw()};
+// The guests chat and laugh once when every seat is right, with the music turned down under them.
+const chatEl=new Audio('assets/chatter.mp3');chatEl.preload='auto';
+const hush=()=>{chatEl.pause();tuneEl.volume=.6},cheer=()=>{if(!snd)return;chatEl.currentTime=0;tuneEl.volume=.25;const p=chatEl.play();if(p)p.catch(hush)};
+chatEl.onended=hush;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();if(touched)music()});
+$('snd').onclick=()=>{snd=!snd;if(!snd)hush();touched=true;music();draw()};
 const inOrder=(a,b)=>Math.abs(S.g.indexOf(a)-S.g.indexOf(b))===1;
 // Pays for anything newly earned at this meal and returns how much that was.
 function pay(){
@@ -819,7 +823,7 @@ function check(){
   ps.forEach(p=>S.known[key(...p)]=fits(...p));
   const good=ps.filter(p=>fits(...p)).length;
   S.won=good===6;
-  const got=pay();if(S.won)hold();
+  const got=pay();if(S.won){hold();cheer()}
   msg=S.won?{k:'win',got}:{k:'score',n:[good,ps.length],got,slip:slip&&S.miss<3,ps:news.length?news:ps.filter(p=>!fits(...p))};
   draw();msg.slip=false;
 }
@@ -964,7 +968,7 @@ function open(id,v){
 // Keep every name on the timeline inside the page.
 function lay(){const W0=$('bars').clientWidth;for(const e of $('bars').querySelectorAll('span'))e.style.left=Math.max(0,Math.min(parseFloat(e.dataset.l)/100*W0,W0-e.offsetWidth))+'px'}
 addEventListener('resize',()=>{if(!$('end').hidden)lay()});
-function next(){open(null);meal();draw();later();$('card').focus({preventScroll:true})}
+function next(){hush();open(null);meal();draw();later();$('card').focus({preventScroll:true})}
 function end(){
   const L=t(),ord=S.g,tm=ord.slice().sort((a,b)=>GUESTS[a].b-GUESTS[b].b),lo=GUESTS[tm[0]].b,hi=Math.max(...ord.map(g=>GUESTS[g].d)),col=['#c5352f','#2d8d8a','#3f6fb5','#7f8c36','#e6a92f','#7a3560','#28427a'];
   const a=Math.floor(lo/50)*50,z=Math.ceil(hi/50)*50,step=z-a>2400?1000:z-a>1200?500:z-a>600?200:z-a>300?100:50,X=y=>(y-a)/(z-a)*100;
@@ -1037,7 +1041,7 @@ addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&$('en
 $('hit').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.c!==undefined){const p=[S.seats[+d.c],S.seats[+d.c+1]];if(S.known[key(...p)]===undefined&&!fits(...p))S.miss=(S.miss||0)+1;S.known[key(...p)]=fits(...p);sel=null;lit=true;
-    if([0,1,2,3,4,5].every(i=>status(i)===1)&&!S.won){S.won=true;hold();msg={k:'win',got:pay()}}else msg={k:'pair',ps:[p],got:pay()};draw()}
+    if([0,1,2,3,4,5].every(i=>status(i)===1)&&!S.won){S.won=true;hold();cheer();msg={k:'win',got:pay()}}else msg={k:'pair',ps:[p],got:pay()};draw()}
   else{const i=+d.seat,g=S.seats[i];if(g)pick(g);else if(sel)put(sel,i);else if(!S.won){const y=$('tray');y.classList.remove('hop');void y.offsetWidth;y.classList.add('hop')}}
 };
 $('tray').onclick=e=>{const b=e.target.closest('[data-g]');if(b)pick(b.dataset.g)};
